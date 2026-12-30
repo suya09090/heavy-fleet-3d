@@ -12,7 +12,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>중장비 운전 — 덤프·트레일러</title>
+<title>중장비 운전 — 덤프·트레일러·레미콘 3D</title>
 <script>
 /* ============================================================
    조기 오류 진단기 (첫 스크립트)
@@ -417,6 +417,91 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
 #bnBtns{flex-wrap:wrap;}
 #bnBtns .btn{min-width:110px;}
 
+/* ============================================================
+   v2.0 — 순위·기록 버튼 / 레코드 모달 / 후방 카메라 / 운전석(1인칭) HUD
+============================================================ */
+.t-rec-row{display:flex;justify-content:flex-end;padding:2px 0 0;flex:none;}
+.t-rec{min-height:44px;padding:0 14px;gap:6px;font-size:13px;}
+#mEnv{flex:none;font-size:11px;line-height:1;margin-left:2px;}
+
+/* ---------- 순위·기록 모달 ---------- */
+.rec-card{width:min(460px,100%);}
+.rec-nick-row{display:flex;align-items:center;gap:7px;margin:8px 0 6px;}
+.rec-nick-row label{flex:none;font-size:12.5px;font-weight:800;color:var(--muted);}
+.rec-nick-row input,#recFriendInput{flex:1;min-width:0;min-height:44px;border-radius:11px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.06);color:#fff;font-weight:800;font-size:14px;padding:0 10px;font-family:inherit;}
+.rec-nick-row input:focus,#recFriendInput:focus{outline:2px solid #38BDF8;outline-offset:1px;}
+.rec-nick-row .btn{flex:none;min-width:64px;padding:0 12px;min-height:44px;}
+.rec-stats{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 8px;}
+.rec-sec-h{font-size:12.5px;font-weight:800;color:var(--yellow);margin:10px 0 5px;letter-spacing:.02em;}
+.rec-best{display:flex;flex-direction:column;gap:3px;}
+.rec-best-row{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.05);font-size:12px;font-weight:700;}
+.rec-best-row.locked{opacity:.45;}
+.rec-best-row .rb-n{flex:none;width:26px;color:#7DD3FC;font-weight:800;font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:14px;}
+.rec-best-row .rb-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rec-best-row .rb-env{flex:none;font-size:11px;}
+.rec-best-row .rb-time{flex:none;font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:14px;font-weight:800;color:var(--yellow);}
+.rec-best-row .rb-time.none{color:var(--muted);font-weight:700;}
+.rec-friend-row{display:flex;gap:6px;align-items:center;}
+.rec-friend-row .btn{flex:none;min-height:44px;padding:0 10px;font-size:12.5px;}
+.rec-board{display:flex;flex-direction:column;gap:4px;margin-top:7px;}
+.rec-row{display:grid;grid-template-columns:34px 1fr 46px 62px 40px;align-items:center;gap:4px;padding:6px 8px;border-radius:9px;
+  background:rgba(255,255,255,.05);font-size:12px;font-weight:700;}
+.rec-row.head{background:transparent;color:var(--muted);font-size:10px;padding:2px 8px;}
+.rec-row.me{background:rgba(255,210,26,.14);border:1px solid rgba(255,210,26,.45);}
+.rec-row .rv{text-align:right;font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:13px;color:#E2E8F0;white-space:nowrap;}
+.rec-row .rn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;}
+.rec-row .rk{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:14px;font-weight:800;color:#7DD3FC;text-align:center;}
+.rec-row.me .rk{color:#FBBF24;}
+.rec-code-row{display:flex;gap:6px;margin-top:8px;}
+.rec-code{margin-top:6px;padding:8px;border-radius:9px;background:rgba(2,6,23,.7);border:1px solid rgba(56,189,248,.28);
+  font-family:ui-monospace,monospace;font-size:10.5px;color:#7DD3FC;word-break:break-all;line-height:1.4;}
+.rec-note{margin-top:9px;font-size:11px;color:var(--muted);font-weight:600;text-align:center;line-height:1.4;}
+
+/* ---------- R 기어 자동 후방 카메라 (PiP) ---------- */
+#rearCam{position:fixed;z-index:18;pointer-events:none;border-radius:12px;overflow:hidden;
+  border:2px solid rgba(255,210,26,.75);background:transparent;box-shadow:0 10px 26px rgba(0,0,0,.55), inset 0 0 0 2px rgba(2,6,23,.55);}
+#rearCam .rc-head{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:5px;padding:3px 7px;
+  background:linear-gradient(180deg,rgba(2,6,23,.78),rgba(2,6,23,0));font-size:10.5px;font-weight:800;color:#fff;letter-spacing:.02em;}
+#rearCam .rc-dot{width:7px;height:7px;border-radius:50%;background:#ff4d3a;box-shadow:0 0 8px #ff4d3a;animation:livedot 1s ease-in-out infinite;}
+#rearCam #rcDist{margin-left:auto;color:#FBBF24;font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:12px;}
+#rearCam #rcSteer{position:absolute;left:0;right:0;bottom:0;padding:2px 7px;font-size:10px;font-weight:800;color:#E2E8F0;
+  background:linear-gradient(0deg,rgba(2,6,23,.78),rgba(2,6,23,0));text-align:center;letter-spacing:.02em;}
+#rearCam canvas#rearGuide{position:absolute;inset:0;width:100%;height:100%;display:block;}
+#rearCam.active-glow{border-color:rgba(255,90,60,.9);}
+
+/* ---------- 운전석(1인칭) 오버레이 ---------- */
+#cockpit{position:fixed;inset:0;z-index:6;pointer-events:none;}
+#cockpit .cp-mirror{position:absolute;top:37%;width:66px;height:88px;border-radius:10px;border:2px solid rgba(180,200,220,.55);
+  background:linear-gradient(180deg,#7ba7cf 0%,#9fc2e0 38%,#3a434d 40%,#2a3038 100%);
+  box-shadow:0 6px 16px rgba(0,0,0,.5), inset 0 0 0 2px rgba(0,0,0,.35);overflow:hidden;opacity:.92;}
+#cockpit .cp-mirror::before{content:"";position:absolute;left:50%;top:40%;bottom:0;width:5px;margin-left:-2.5px;
+  background:repeating-linear-gradient(180deg,#ffd21a 0 8px,transparent 8px 16px);opacity:.85;}
+#cockpit .cp-mirror::after{content:attr(data-lb);position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:9.5px;font-weight:800;color:#E2E8F0;text-shadow:0 1px 2px #000;}
+#cockpit .cp-mirror.cp-l{left:max(6px,env(safe-area-inset-left));}
+#cockpit .cp-mirror.cp-r{right:max(6px,env(safe-area-inset-right));}
+#cockpit .cp-pillar{position:absolute;top:0;width:0;height:0;opacity:.55;}
+#cockpitDash{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 320px);
+  width:min(300px,66vw);padding:6px 10px 7px;border-radius:14px 14px 10px 10px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(16,28,44,.82),rgba(6,12,20,.9));border:1px solid rgba(56,189,248,.32);
+  box-shadow:0 8px 22px rgba(2,6,23,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+#cockpitDash .cp-top{display:flex;align-items:center;gap:8px;}
+#cockpitDash .cp-speed{display:flex;align-items:baseline;gap:3px;}
+#cockpitDash #cpSpeed{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:26px;font-weight:800;line-height:1;color:#38BDF8;text-shadow:0 0 10px rgba(56,189,248,.5);}
+#cockpitDash .cp-unit{font-size:9px;font-weight:800;color:#64748B;}
+#cockpitDash .cp-rpm-wrap{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;}
+#cockpitDash .cp-rpm-cap{display:flex;justify-content:space-between;font-size:8.5px;font-weight:800;color:#7DD3FC;letter-spacing:.08em;}
+#cockpitDash .cp-rpm{height:7px;border-radius:4px;background:rgba(148,163,184,.2);overflow:hidden;}
+#cockpitDash .cp-rpm i{display:block;height:100%;width:10%;background:linear-gradient(90deg,#38BDF8,#F59E0B,#ef4444);transition:width .08s linear;}
+#cockpitDash .cp-gear{flex:none;width:40px;height:36px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:1px solid rgba(56,189,248,.5);background:rgba(56,189,248,.12);line-height:1;}
+#cockpitDash .cp-gear span{font-size:7.5px;font-weight:800;color:#7DD3FC;}
+#cockpitDash .cp-gear b{font-size:19px;font-weight:800;color:#38BDF8;font-family:'Barlow Condensed',Pretendard,sans-serif;}
+#cockpitDash .cp-gear.rev{border-color:rgba(245,158,11,.85);background:rgba(245,158,11,.16);}
+#cockpitDash .cp-gear.rev b{color:#F59E0B;}
+#cockpitDash .cp-foot{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font-size:9px;font-weight:800;color:#94A3B8;letter-spacing:.03em;}
+#cockpitDash .cp-foot b{color:#FBBF24;}
+
 /* ---------- 넓은 화면 ---------- */
 @media (min-width:700px){
   #wheel{width:156px;height:156px;left:max(26px,env(safe-area-inset-left));bottom:26px;}
@@ -430,6 +515,8 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
   .ubtn .u-ic{font-size:16px;}
   .ubtn .u-lb{font-size:9.5px;}
   #missionCard{max-width:400px;}
+  #cockpit .cp-mirror{width:84px;height:104px;}
+  #cockpitDash{width:320px;bottom:calc(env(safe-area-inset-bottom) + 352px);}
   #hud{padding-left:max(16px,calc((100vw - 940px)/2));padding-right:max(16px,calc((100vw - 940px)/2));}
   .t-scroll{align-items:center;}
   .t-top,.t-hero,.t-list,.t-foot{width:min(620px,100%);}
@@ -485,10 +572,11 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
         <button type="button" id="tSettings" class="ibtn" aria-label="설정">⚙️</button>
       </div>
     </div>
+    <div class="t-rec-row"><button type="button" id="tRecords" class="ibtn t-rec" aria-label="순위·기록 열기">🏆 <b>순위·기록</b></button></div>
     <div class="t-hero">
       <div class="t-hazard"></div>
       <h1>중장비 운전</h1>
-      <p>덤프트럭 · 대형 트레일러 · 로우베드 3D 현장</p>
+      <p>덤프트럭 · 대형 트레일러 · 레미콘 · 야간/우천 3D 현장</p>
     </div>
     <div class="t-list" id="missionList"></div>
     <div class="t-foot">미션을 누르면 바로 현장으로 출발합니다 · 진행 상황은 자동 저장됩니다</div>
@@ -500,7 +588,7 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
   <!-- 좌상단: 슬림 운행 바 -->
   <div id="hudLeft">
     <div id="missionCard">
-      <div class="mcard-head"><span class="mcard-dot"></span><span id="mTag">배차 1</span><span id="mTitle">토사 상차·운반</span></div>
+      <div class="mcard-head"><span class="mcard-dot"></span><span id="mTag">배차 1</span><span id="mEnv" aria-label="환경">☀️</span><span id="mTitle">토사 상차·운반</span></div>
       <div class="mcard-row"><div class="mcard-bar"><i id="mBar"></i></div><b class="mcard-v" id="mVal">0%</b></div>
       <div class="mcard-steps" id="mSteps">…</div>
       <div class="mcard-foot"><span>운행 기록 <b id="mTime">00:00</b></span><span id="mWallet">₩ 0만 · Lv.1</span></div>
@@ -645,7 +733,31 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
     </div>
   </div>
   <div id="actions" role="toolbar" aria-label="장비 전환·조작"></div>
-  <div id="kbdHint" aria-hidden="true">W/↑ 엑셀 · S/↓ 브레이크 · A/D 핸들 · Shift 기어(D→N→R) · E 적재함/램프 · F 화물적재 · G 고정 · H 연결 · C 시점</div>
+  <div id="kbdHint" aria-hidden="true">W/↑ 엑셀 · S/↓ 브레이크 · A/D 핸들 · Shift 기어(D→N→R) · E 적재함/램프 · F 화물적재 · G 고정 · H 연결 · C 시점 · N 날씨</div>
+</div>
+
+<!-- 운전석(1인칭) 오버레이: 좌우 사이드미러 + 하단 대시보드 -->
+<div id="cockpit" hidden aria-hidden="true">
+  <div class="cp-mirror cp-l" data-lb="좌측 미러"></div>
+  <div class="cp-mirror cp-r" data-lb="우측 미러"></div>
+  <div id="cockpitDash">
+    <div class="cp-top">
+      <div class="cp-speed"><b id="cpSpeed">0</b><span class="cp-unit">km/h</span></div>
+      <div class="cp-rpm-wrap">
+        <div class="cp-rpm-cap"><span>RPM</span><span id="cpVeh">덤프트럭</span></div>
+        <div class="cp-rpm"><i id="cpRpm"></i></div>
+      </div>
+      <div class="cp-gear" id="cpGearBox"><span>기어</span><b id="cpGear">D</b></div>
+    </div>
+    <div class="cp-foot"><span>운전석 시점 · 1인칭</span><span id="cpAux">적재 <b>0%</b></span></div>
+  </div>
+</div>
+
+<!-- R 기어 자동 후방 카메라 (PiP) + 주차 가이드선 -->
+<div id="rearCam" hidden aria-live="polite">
+  <canvas id="rearGuide" aria-hidden="true"></canvas>
+  <div class="rc-head"><span class="rc-dot"></span><span>후방 카메라 · R</span><span id="rcDist">안전</span></div>
+  <div id="rcSteer">핸들 0°</div>
 </div>
 
 <!-- 기초반(튜토리얼) 스포트라이트 + 말풍선 -->
@@ -672,16 +784,54 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
       <div class="seg" id="setCam">
         <button type="button" data-cam="0">3인칭</button>
         <button type="button" data-cam="1">운전석</button>
-        <button type="button" data-cam="2">전경</button>
+        <button type="button" data-cam="2">항공뷰</button>
       </div>
     </div>
+    <div class="set-row"><span>🌦 날씨·시간대</span>
+      <div class="seg" id="setEnv">
+        <button type="button" data-env="day">맑음 낮</button>
+        <button type="button" data-env="night">야간</button>
+        <button type="button" data-env="rain">비</button>
+      </div>
+    </div>
+    <div class="set-row"><span>📹 후방 카메라 자동 (R)</span><button type="button" id="setRearCam" class="toggle">켜짐</button></div>
     <div class="set-block"><h3>🚛 덤프트럭 도색</h3><div class="swatches" id="paintDump"></div></div>
     <div class="set-block"><h3>🚚 트레일러 도색</h3><div class="swatches" id="paintTrailer"></div></div>
     <div class="set-stats" id="setStats"></div>
     <div class="card-btns">
+      <button type="button" id="setRecords" class="btn">🏆 순위·기록</button>
+    </div>
+    <div class="card-btns">
       <button type="button" id="setTitleBtn" class="btn">미션 목록으로</button>
       <button type="button" id="setResume" class="btn yellow">현장으로 돌아가기</button>
     </div>
+  </div>
+</div>
+
+<!-- 🏆 순위·기록 모달 -->
+<div id="records" class="modal" hidden>
+  <div class="card rec-card">
+    <div class="card-h"><h2>🏆 순위·기록</h2><button type="button" id="recClose" class="ibtn" aria-label="닫기">✕</button></div>
+    <div class="rec-nick-row">
+      <label for="recNick">기사 닉네임</label>
+      <input id="recNick" type="text" maxlength="16" placeholder="기사 닉네임 (1~16자)" autocomplete="off">
+      <button type="button" id="recNickSave" class="btn yellow">저장</button>
+    </div>
+    <div class="rec-stats" id="recStats"></div>
+    <div class="rec-sec-h">⏱ 배차별 최단 기록</div>
+    <div id="recBest" class="rec-best"></div>
+    <div class="rec-sec-h">🧑‍🤝‍🧑 친구 코드 · 순위 비교</div>
+    <div class="rec-friend-row">
+      <input id="recFriendInput" type="text" placeholder="친구 공유 코드 붙여넣기" autocomplete="off" aria-label="친구 공유 코드">
+      <button type="button" id="recFriendAdd" class="btn">친구 코드 추가</button>
+    </div>
+    <div id="recBoard" class="rec-board"></div>
+    <div class="rec-code-row">
+      <button type="button" id="recCopy" class="btn yellow">📋 공유 코드 복사</button>
+    </div>
+    <div id="recCodeBox" class="rec-code" hidden></div>
+    <div class="rec-note">실시간 글로벌 순위표(Google 시트 연동)는 추후 추가할 수 있어요</div>
+    <div class="card-btns"><button type="button" id="recClose2" class="btn">닫기</button></div>
   </div>
 </div>
 
@@ -760,6 +910,8 @@ const W={
   kingpinX:5.6, hitchX:-0.25, axleMid:-3.9, lts:9.5,
   truckSpawnM5:{x:-47,z:12,h:0},
   truckRideX:-0.2,      // 덤프트럭이 트레일러 데크에 고정되는 로컬 x
+  pour:{x:15,z:33,r:9},                 // v2.0 콘크리트 타설 구역
+  mixerSpawn:{x:-42,z:-20,h:0},         // v2.0 레미콘 믹서트럭 시작점(호퍼 패드 위)
 };
 function groundH(x,z){
   const dx=(x-W.hill.x)/W.hill.rx, dz=(z-W.hill.z)/W.hill.rz;
@@ -802,10 +954,19 @@ const store={
 const game={
   screen:'loading', active:'dump', camMode:0, mission:null,
   money:0, xp:0, sound:true, vibrate:true,
-  cleared:{}, paints:{dump:'yellow', trailer:'yellow'},
+  cleared:{}, paints:{dump:'yellow', trailer:'yellow', mixer:'orange'},
   t:0, titleT:0, inputLock:false, uiPaused:false,
   cargoCycle:0,
+  rearCam:true,                                    // v2.0 R 기어 후방 카메라 자동
+  records:{best:{}, runs:0, streak:0, nick:'초보 기사', friends:[]},
 };
+/* v2.0 환경 상태 (맑음 낮 / 야간 / 비) */
+const ENV={ mode:'day', night:false, rain:false };
+const ENV_LABEL={day:'맑음 낮', night:'야간', rain:'비'}; 
+const ENV_ICON={day:'☀️', night:'🌙', rain:'🌧️'};
+void ENV_ICON;
+/* v2.0 후방 카메라 상태 */
+const rear={ visible:false, curve:0, steerDeg:0, drawing:false, w:0, h:0, yawBend:0 }; 
 /* 조향 핸들(각도) + 오토 기어(D/R) + 페달 상태 */
 const WHEEL_MAX=200;          // 핸들 최대 회전각(±200°) — 오버스티어 방지
 const STEER_FULL_DEG=WHEEL_MAX; // 핸들 최대에서 조향 100%
@@ -1023,6 +1184,19 @@ function buildTextures(){
   TEX.decalDelivery=decalTexture({title:'납 품 구 역', sub:'DELIVERY ZONE', border:'#ffd21a', arrow:null});
   TEX.decalDock=decalTexture({title:'후진 정렬 주차', sub:'REVERSE PARKING BAY', border:'#ffd21a', arrow:'right', bay:true});
   TEX.decalParking=decalTexture({title:'', sub:'', border:'#e8eaec', linesOnly:true});
+  // v2.0 — 콘크리트 타설 구역 + 레미콘 드럼 나선 줄무늬
+  TEX.decalPour=decalTexture({title:'콘크리트 타설 구역', sub:'레미콘 믹서트럭 정차 → 자동 타설', border:'#ffd21a', circle:true, arrow:'down'});
+  TEX.signPour=signTexture('콘크리트 타설','CONCRETE POUR','#ff7a1f','#151005');
+  TEX.drum=makeTex(256,256,(g,w,h)=>{
+    g.fillStyle='#e6e9ec'; g.fillRect(0,0,w,h);
+    for(let i=-h;i<w+h;i+=72){
+      g.fillStyle='#e2551f'; g.beginPath(); g.moveTo(i,0); g.lineTo(i+26,0); g.lineTo(i+26+h,h); g.lineTo(i+h,h); g.closePath(); g.fill();
+      g.fillStyle='#2f6fb8'; g.beginPath(); g.moveTo(i+42,0); g.lineTo(i+52,0); g.lineTo(i+52+h,h); g.lineTo(i+42+h,h); g.closePath(); g.fill();
+    }
+    const rnd=rng(414); speckle(g,w,h,['rgba(150,150,146,.4)','rgba(92,98,106,.32)','rgba(255,255,255,.4)','rgba(170,124,80,.28)'],110,1,5,rnd);
+    g.fillStyle='rgba(42,48,56,.5)'; g.fillRect(0,0,w,10); g.fillRect(0,h-10,w,10);
+  });
+  TEX.drum.wrapS=THREE.RepeatWrapping; TEX.drum.wrapT=THREE.ClampToEdgeWrapping; TEX.drum.repeat.set(2,1);
 }
 function signTexture(title, sub, bg, fg){
   return makeTex(512,160,(g,w,h)=>{
@@ -1197,6 +1371,9 @@ const M={
   hazard:new THREE.MeshStandardMaterial({map:repTex(TEX.hazard,2,1),roughness:.6,metalness:.1}),
   treadMat:new THREE.MeshStandardMaterial({map:TEX.tread,roughness:.9,color:0xffffff}),
   hubMat:new THREE.MeshStandardMaterial({map:TEX.hub,roughness:.5,metalness:.4}),
+  // v2.0 — 야간/우천 조명용
+  lampHead:new THREE.MeshStandardMaterial({color:0xfff3c8,emissive:0xffdf8a,emissiveIntensity:0,roughness:.3}),
+  vbeacon:new THREE.MeshStandardMaterial({color:0xffae2a,emissive:0xff9a10,emissiveIntensity:1.2,roughness:.3}),
 };
 TEX.tread.repeat.set(8,1);
 
@@ -1233,7 +1410,8 @@ function cylMesh(mat,parent){ const m=new THREE.Mesh(CYL_UNIT,mat); m.castShadow
 /* ============================================================
    WORLD / ENVIRONMENT
 ============================================================ */
-const world={ clouds:[], beacons:[], gates:[], emb:0.35, mound:null, craneParts:null, craneTrolley:null, craneHook:null, craneCables:[], beltTex:null, hopperDirt:null };
+const world={ clouds:[], beacons:[], gates:[], emb:0.35, mound:null, craneParts:null, craneTrolley:null, craneHook:null, craneCables:[], beltTex:null, hopperDirt:null,
+  wetMats:[], lamps:[], rain:null, skyMat:null, sky:null, sunSpr:null, cloudMat:null, envLights:[] };
 
 function buildSky(){
   const skyMat=new THREE.ShaderMaterial({
@@ -1244,6 +1422,7 @@ function buildSky(){
   });
   const sky=new THREE.Mesh(new THREE.SphereGeometry(420,32,18), skyMat);
   sky.frustumCulled=false; sky.renderOrder=-10; scene.add(sky);
+  world.skyMat=skyMat; world.sky=sky;
 
   // sun glow sprite
   const sunTex=makeTex(128,128,(g,w,h)=>{
@@ -1253,9 +1432,11 @@ function buildSky(){
   });
   const sunSpr=new THREE.Sprite(new THREE.SpriteMaterial({map:sunTex, transparent:true, depthWrite:false, fog:false}));
   sunSpr.position.set(180, 250, 130); sunSpr.scale.set(110,110,1); scene.add(sunSpr);
+  world.sunSpr=sunSpr;
 
   // clouds
   const cloudMat=new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:0.92, fog:false});
+  world.cloudMat=cloudMat;
   const rnd=rng(7);
   for(let i=0;i<11;i++){
     const g=new THREE.Group();
@@ -1327,12 +1508,14 @@ function buildRoad(points, width, tex, widthTile){
   geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv,2));
   geo.setIndex(idx); geo.computeVertexNormals();
   const mat=new THREE.MeshStandardMaterial({map:tex, roughness:.92, metalness:0, side:THREE.DoubleSide});
+  mat.userData.baseRough=0.92; mat.userData.baseMetal=0; world.wetMats.push(mat);
   const mesh=new THREE.Mesh(geo, mat); mesh.receiveShadow=true; scene.add(mesh);
   return {curve, len};
 }
 
 function addPad(x,z,w,d,tex,rx,ry,y){
   const mat=new THREE.MeshStandardMaterial({map:repTex(tex, rx||w/4, ry||d/4), roughness:.92});
+  mat.userData.baseRough=0.92; mat.userData.baseMetal=0; world.wetMats.push(mat);
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d), mat);
   m.rotation.order='YXZ'; m.rotation.y=0; m.rotation.x=-Math.PI/2;
   m.position.set(x, y===undefined?0.022:y, z); m.receiveShadow=true; scene.add(m); return m;
@@ -1366,6 +1549,7 @@ function buildSite(){
   addPad(-46, 13, 20, 13, TEX.concrete, 6, 4);                         // parking
   addPad(-12, 25.5, 30, 11, TEX.concrete, 9, 3.4);                     // storage yard
   addPad(-49, 31, 12, 8, TEX.concrete, 4, 2.6);                        // office
+  addPad(W.pour.x, W.pour.z, 18, 10, TEX.concrete, 6, 3.5);             // v2.0 콘크리트 타설 구역
   // unload dirt circle
   const ug=new THREE.CircleGeometry(W.unload.r, 44);
   const um=new THREE.Mesh(ug, new THREE.MeshStandardMaterial({map:repTex(TEX.dirt, 5, 5), roughness:.95, color:0xcaa178}));
@@ -1378,12 +1562,14 @@ function buildSite(){
   addDecal(TEX.decalDelivery, 31, -19.5, 9, 3.6, 0, 0.07);
   addDecal(TEX.decalDock, 44.3, -10, 13.6, 7.6, 0, 0.08);
   addDecal(TEX.decalParking, -46, 13, 18, 11.5, 0, 0.07);
+  addDecal(TEX.decalPour, W.pour.x, W.pour.z, 15, 8, 0, 0.075);
 
   // ---- signs
   addSignPost(TEX.signHopper, -38.5, -25.5, 0.75, 4.0, 1.25, 3.2);
-  addSignPost(TEX.signUnload, 17.2, 30.5, -0.55, 4.0, 1.25, 3.2);
+  addSignPost(TEX.signUnload, 37.2, 33.6, -0.7, 4.0, 1.25, 3.2);
   addSignPost(TEX.signCargo, -21.5, 18.6, 0.55, 4.2, 1.25, 3.4);
   addSignPost(TEX.signPark, -48.5, 6.5, 0.25, 3.6, 1.15, 3.0);
+  addSignPost(TEX.signPour, W.pour.x-9.6, W.pour.z+5.6, -0.5, 4.0, 1.25, 3.2);
 
   buildHopper();
   buildGantry();
@@ -1394,6 +1580,66 @@ function buildSite(){
   buildMarkers();
   buildGuides();
   buildRoadSamples();
+  buildSiteLights();
+  buildRain();
+}
+
+/* ---- v2.0 현장 가로등·투광등 + 빗줄기 ---- */
+function buildSiteLights(){
+  const g=new THREE.Group(); scene.add(g); world.lampGroup=g;
+  const glowTex=makeTex(128,128,(c,w,h)=>{
+    const grd=c.createRadialGradient(64,64,3,64,64,62);
+    grd.addColorStop(0,'rgba(255,236,170,.95)'); grd.addColorStop(.4,'rgba(255,214,120,.42)'); grd.addColorStop(1,'rgba(255,200,90,0)');
+    c.fillStyle=grd; c.fillRect(0,0,w,h);
+  });
+  const defs=[
+    {x:-26.2,z:-27.2,h:7.2,ry:0.6}, {x:-7.5,z:-6.2,h:7.2,ry:2.0}, {x:24.5,z:-24.2,h:7.2,ry:0.4},
+    {x:6.0,z:26.0,h:7.2,ry:2.6}, {x:24.0,z:39.5,h:7.4,ry:3.6}, {x:-52.0,z:5.2,h:7.0,ry:0.2}, {x:42.0,z:-26.4,h:7.2,ry:1.1},
+  ];
+  for(const d of defs){
+    const lg=new THREE.Group(); lg.position.set(d.x,0,d.z); lg.rotation.y=d.ry; g.add(lg);
+    cy(0.13,0.17,d.h,M.steelD,0,d.h/2,0,lg,8);
+    bx(0.12,0.12,1.5,M.steelD,0,d.h,0.75,lg);
+    const head=bx(0.5,0.16,0.7,M.lampHead,0,d.h-0.08,1.45,lg);
+    const spr=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, fog:false, opacity:0.85}));
+    spr.position.set(0,d.h-0.25,1.45); spr.scale.set(4.2,4.2,1); lg.add(spr);
+    const spr2=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, fog:false, opacity:0.5}));
+    spr2.position.set(0,0.15,1.45); spr2.scale.set(7.5,1.6,1); lg.add(spr2);
+    world.lamps.push({g:lg, spr, spr2, head});
+  }
+  // 투광등(타설 구역·호퍼) — 야간에만 켜지는 포인트 라이트
+  for(const [x,y,z,col] of [[W.pour.x-1,6.4,W.pour.z+1,0xffdca0],[W.hopper.x,5.4,W.hopper.z,0xffdca0],[14,8.2,10,0xffe6c0]]){
+    const pl=new THREE.PointLight(col, 0, 46, 1.4);
+    pl.position.set(x,y,z); pl.visible=false; scene.add(pl); world.envLights.push(pl);
+  }
+  applyEnvironment(ENV.mode, true);
+}
+function buildRain(){
+  const N=760;
+  const pos=new Float32Array(N*2*3); const drops=[];
+  const rnd=rng(909);
+  for(let i=0;i<N;i++){
+    drops.push({x:(rnd()-0.5)*64, y:rnd()*26, z:(rnd()-0.5)*64, len:2.0+rnd()*2.2, spd:24+rnd()*14});
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  const mat=new THREE.LineBasicMaterial({color:0xd6e8fb, transparent:true, opacity:0.58, fog:false});
+  const obj=new THREE.LineSegments(geo,mat); obj.frustumCulled=false; obj.visible=false; scene.add(obj);
+  world.rain={obj, geo, drops, pos, N};
+}
+function updateRain(dt){
+  const r=world.rain; if(!r || !ENV.rain) return;
+  const cx=camera.position.x, cz=camera.position.z, cy0=camera.position.y;
+  const p=r.pos, drops=r.drops;
+  for(let i=0;i<r.N;i++){
+    const d=drops[i];
+    d.y-=d.spd*dt; d.x-=1.2*dt;
+    if(d.y<0){ d.y=22+Math.random()*6; d.x=(Math.random()-0.5)*64; d.z=(Math.random()-0.5)*64; }
+    const wx=cx+d.x, wy=Math.max(0.05, d.y - Math.max(0, cy0-12)*0.15), wz=cz+d.z;
+    p[i*6]=wx; p[i*6+1]=wy; p[i*6+2]=wz;
+    p[i*6+3]=wx-0.22; p[i*6+4]=wy+d.len; p[i*6+5]=wz+0.08;
+  }
+  r.geo.attributes.position.needsUpdate=true;
 }
 function buildGuides(){
   const g=new THREE.Group(); g.visible=false; scene.add(g);
@@ -1656,7 +1902,7 @@ function buildFenceAndTrees(){
   });
 
   // rocks
-  const rockPos=[[-50,-30,1.2],[-36,36,0.9],[50,38,1.1],[46,-36,0.8],[-8,-32,0.7],[16,34,0.8],[30,-30,0.9],[-56,16,0.7],[62,-12,1.3],[-20,-40,0.8]];
+  const rockPos=[[-50,-30,1.2],[-36,36,0.9],[50,38,1.1],[46,-36,0.8],[-8,-32,0.7],[10,41.4,0.8],[30,-30,0.9],[-56,16,0.7],[62,-12,1.3],[-20,-40,0.8]];
   rockPos.forEach((p,i)=>{ const r=new THREE.Mesh(new THREE.DodecahedronGeometry(p[2],0), M.rock); r.position.set(p[0], p[2]*0.55, p[1]); r.rotation.set(i*0.7,i*1.3,i*0.4); r.castShadow=true; r.receiveShadow=true; scene.add(r); });
 
   // traffic cones along roads and bays
@@ -1701,6 +1947,7 @@ const MARKER_DEFS={
   ramp:{x:-41.6, z:12, label:'램프로 덤프 상차'},
   delivery:{x:40, z:-13, label:'납품 구역'},
   dock:{x:W.dockPark.x, z:W.dockPark.z, label:'후진 정렬 주차'},
+  pour:{x:W.pour.x, z:W.pour.z, label:'콘크리트 타설'},
 };
 const markers={};
 let markerSig='';
@@ -1994,7 +2241,9 @@ function buildTruckModel(){
   const seat=new THREE.Object3D(); seat.position.set(3.15,3.08,-0.58); body.add(seat);
   const seatTarget=new THREE.Object3D(); seatTarget.position.set(10,-1.0,0); seat.add(seatTarget);
 
-  return {root, body, paint, bed, bedRoot, tailgate, heaps, pourPoint, cyls, wheels, frontPivots, seat, seatTarget};
+  const model={root, body, paint, bed, bedRoot, tailgate, heaps, pourPoint, cyls, wheels, frontPivots, seat, seatTarget};
+  addHeadlights(body, model, 4.46, 1.46, 0.86);
+  return model;
 }
 
 function buildTractorModel(){
@@ -2070,7 +2319,9 @@ function buildTractorModel(){
   }
   const seat=new THREE.Object3D(); seat.position.set(3.12,3.02,-0.58); body.add(seat);
   const seatTarget=new THREE.Object3D(); seatTarget.position.set(10,-1.0,0); seat.add(seatTarget);
-  return {root, body, paint, wheels, frontPivots, seat, seatTarget};
+  const model={root, body, paint, wheels, frontPivots, seat, seatTarget};
+  addHeadlights(body, model, 4.48, 1.46, 0.85);
+  return model;
 }
 
 function buildTrailerModel(){
@@ -2141,6 +2392,203 @@ function buildTrailerModel(){
 }
 
 /* ============================================================
+   v2.0 — CONCRETE MIXER TRUCK (레미콘 믹서트럭)
+============================================================ */
+function buildMixerModel(){
+  const root=new THREE.Group(); root.rotation.order='YXZ'; scene.add(root);
+  const body=new THREE.Group(); root.add(body);
+  const paint=new THREE.MeshStandardMaterial({color:PAINT[game.paints.mixer].hex, roughness:.42, metalness:.3});
+
+  // chassis
+  bx(8.2,0.3,0.2,M.steelD,0.15,1.02,0.42,body); bx(8.2,0.3,0.2,M.steelD,0.15,1.02,-0.42,body);
+  for(const cx of [-3.6,-1.8,0,1.8,3.4]) bx(0.2,0.24,0.86,M.steelD,cx,0.98,0,body);
+  // front bumper & grille
+  bx(0.3,0.52,2.62,M.steelD,4.4,1.0,0,body);
+  bx(0.32,0.22,2.5,M.dark,4.46,0.7,0,body);
+  bx(0.22,0.16,0.3,M.red,4.5,0.92,-0.85,body); bx(0.22,0.16,0.3,M.red,4.5,0.92,0.85,body);
+  bx(0.1,0.72,1.5,M.dark,4.32,2.02,0,body);
+  for(let i=0;i<4;i++) bx(0.05,0.07,1.34,M.chrome,4.37,1.78+i*0.16,0,body);
+  cy(0.12,0.12,0.05,M.chrome,4.38,2.32,0,body,12).rotation.z=Math.PI/2;
+  for(const z of [-0.86,0.86]){
+    bx(0.12,0.38,0.58,M.chrome,4.3,1.44,z,body);
+    bx(0.06,0.27,0.42,M.headlight,4.37,1.44,z,body);
+    bx(0.07,0.14,0.3,M.amber,4.36,1.15,z,body);
+  }
+  // cab
+  bx(2.26,2.1,2.42,paint,3.08,2.5,0,body);
+  bx(2.02,0.16,2.32,paint,2.98,3.6,0,body);
+  bx(1.2,0.26,2.2,paint,2.42,3.84,0,body,0,0,0.14);
+  bx(0.09,0.98,2.06,M.glass,4.16,2.98,0,body,0,0,-0.1);
+  bx(0.1,0.09,2.2,M.dark,4.19,3.49,0,body);
+  bx(0.1,0.1,1.4,M.dark,4.3,2.0,0,body);
+  for(const z of [-0.45,0.45]) bx(0.03,0.52,0.045,M.dark,4.23,2.66,z,body,0,0,0.45);
+  for(const s of [-1,1]){
+    bx(1.05,0.74,0.05,M.glass,3.28,2.94,s*1.215,body);
+    bx(0.03,1.95,0.035,M.dark,2.58,2.45,s*1.22,body);
+    bx(0.03,1.95,0.035,M.dark,3.67,2.45,s*1.22,body);
+    bx(0.26,0.07,0.05,M.chrome,2.77,2.3,s*1.24,body);
+    bx(0.62,0.07,0.3,M.steelD,3.18,0.86,s*1.33,body);
+    bx(0.62,0.07,0.3,M.steelD,3.18,1.28,s*1.33,body);
+    bx(0.05,0.05,0.62,M.dark,3.93,3.14,s*1.55,body);
+    bx(0.09,0.48,0.28,M.dark,4.0,3.02,s*1.86,body);
+    bx(0.02,0.4,0.2,M.mirror,4.05,3.02,s*1.86,body);
+    bx(0.08,0.24,0.18,M.dark,4.0,2.6,s*1.8,body);
+    bx(0.02,0.17,0.12,M.mirror,4.05,2.6,s*1.8,body);
+  }
+  for(let i=0;i<5;i++) bx(0.07,0.08,0.13,M.amber,4.05,3.74,-0.8+i*0.4,body);
+  cy(0.09,0.12,0.17,M.vbeacon,3.45,3.86,0.55,body,10); cy(0.14,0.14,0.06,M.dark,3.45,3.75,0.55,body,10);
+  // exhaust stack (right side of cab)
+  cy(0.1,0.1,2.0,M.chrome,1.86,3.15,0.86,body,10);
+  cy(0.155,0.155,1.05,M.steelD,1.86,2.9,0.86,body,10);
+  const exhTop=cy(0.11,0.1,0.36,M.chrome,1.72,4.24,0.86,body,10); exhTop.rotation.z=0.7;
+  // fuel tank + air tanks
+  const fuel=cy(0.4,0.4,1.25,M.chrome,1.15,0.78,-1.12,body,14); fuel.rotation.z=Math.PI/2;
+  bx(0.07,0.86,0.9,M.dark,0.75,0.78,-1.12,body); bx(0.07,0.86,0.9,M.dark,1.55,0.78,-1.12,body);
+
+  // ---- mixer subframe & pedestals
+  bx(5.2,0.24,2.2,M.steelD,-1.55,1.3,0,body);
+  for(const sx of [0.7,-3.5]){
+    bx(0.55,1.3,1.5,M.steelD,sx,1.95,0,body);
+    const ring=cy(0.62,0.62,0.28,M.steel,sx,2.72,0,body,18); ring.rotation.z=Math.PI/2;
+  }
+  for(const s of [-1,1]){ bx(4.9,0.09,0.09,M.yellowP,-1.55,1.48,s*1.12,body); }
+  // ---- drum (tilted, spinning)
+  const drumG=new THREE.Group(); drumG.position.set(-1.35,3.02,0); drumG.rotation.z=0.17; body.add(drumG);
+  const spin=new THREE.Group(); drumG.add(spin);
+  const dGeo=new THREE.CylinderGeometry(1.62,1.12,4.6,30,1,false); dGeo.rotateZ(Math.PI/2);
+  const dMat=new THREE.MeshStandardMaterial({map:TEX.drum, roughness:.5, metalness:.28});
+  const drumMesh=new THREE.Mesh(dGeo,[dMat,M.steelD,M.steelD]); drumMesh.castShadow=true; drumMesh.receiveShadow=true; spin.add(drumMesh);
+  // rotating ribs (make spin obvious without relying on texture)
+  for(let k=0;k<3;k++){
+    const a=k/3*TAU;
+    const rib=bx(4.1,0.07,0.2,M.steelD,0,Math.cos(a)*1.32,Math.sin(a)*1.32,spin); rib.rotation.x=a;
+    const rib2=bx(0.5,0.1,0.32,M.yellowP,-1.95,Math.cos(a)*1.34,Math.sin(a)*1.34,spin); rib2.rotation.x=a;
+  }
+  // rear opening rim & funnel
+  const rim=cy(1.78,1.64,0.42,M.dark,-2.5,0,0,drumG,24,true); rim.rotation.z=Math.PI/2;
+  const rim2=cy(1.9,1.9,0.12,M.steelD,-2.28,0,0,drumG,24,true); rim2.rotation.z=Math.PI/2;
+  const capF=cy(1.16,1.16,0.24,M.steelD,2.36,0,0,drumG,22); capF.rotation.z=Math.PI/2;
+  // ---- charging hopper (front top) + water tank + ladder
+  const hop=cy(0.55,1.05,0.85,M.steelD,0.95,4.42,0,body,4); hop.rotation.y=Math.PI/4;
+  bx(1.5,0.14,1.5,M.hazard,0.95,4.86,0,body);
+  for(const s of [-1,1]){ bx(0.12,1.6,0.12,M.steelD,0.95,3.6,s*0.55,body); }
+  const wt=cy(0.36,0.36,1.3,M.chrome,-0.6,1.08,1.16,body,14); wt.rotation.z=Math.PI/2;
+  bx(0.08,0.78,0.78,M.dark,-1.25,1.08,1.16,body); bx(0.08,0.78,0.78,M.dark,0.05,1.08,1.16,body);
+  // ladder (left rear)
+  for(const z of [-1.32,-0.92]) bx(0.06,3.2,0.06,M.steel,-3.0,2.35,z,body);
+  for(let i=0;i<8;i++) bx(0.05,0.05,0.44,M.steel,-3.0,0.95+i*0.4,-1.12,body);
+  // rear bumper, lights, plate, mudflaps
+  bx(0.25,0.35,2.5,M.steelD,-4.34,1.08,0,body);
+  for(const s of [-1,1]){
+    bx(0.07,0.2,0.42,M.tail,-4.48,0.96,s*0.95,body);
+    bx(0.07,0.12,0.22,M.amber,-4.48,0.96,s*0.6,body);
+    bx(0.06,0.1,0.14,M.white,-4.48,0.78,s*0.95,body);
+    bx(0.05,0.56,0.52,M.rubber,-3.9,0.62,s*1.2,body);
+    bx(2.6,0.14,0.3,M.dark,-2.6,1.27,s*1.46,body);
+  }
+  bx(0.13,0.13,2.3,M.steel,-4.5,0.56,0,body);
+  const plate=new THREE.Mesh(new THREE.PlaneGeometry(0.72,0.26), new THREE.MeshStandardMaterial({map:TEX.plate, roughness:.6}));
+  plate.position.set(-4.52,0.8,0.3); plate.rotation.y=-Math.PI/2; body.add(plate);
+  // ---- discharge chute (pivots at rear)
+  const chuteG=new THREE.Group(); chuteG.position.set(-3.6,2.35,0); body.add(chuteG);
+  bx(3.4,0.16,0.72,M.steel,-1.7,0,0,chuteG);
+  bx(3.4,0.34,0.06,M.steelD,-1.7,0.2,0.38,chuteG); bx(3.4,0.34,0.06,M.steelD,-1.7,0.2,-0.38,chuteG);
+  bx(0.5,0.2,0.86,M.hazard,0,0,0,chuteG);
+  bx(1.1,0.12,0.56,M.steelD,-3.9,-0.12,0,chuteG);
+  const chuteEnd=new THREE.Object3D(); chuteEnd.position.set(-4.25,0.02,0); chuteG.add(chuteEnd);
+  const chuteRim=cy(0.42,0.42,0.5,M.dark,-0.3,0,0,chuteG,12,true); chuteRim.rotation.z=Math.PI/2;
+
+  // wheels
+  const wheels=[]; const frontPivots=[];
+  for(const z of [-1.15,1.15]){
+    const p=new THREE.Group(); p.position.set(2.9,0.62,z); root.add(p);
+    const w=makeWheel(0.62,0.42); p.add(w); frontPivots.push(p); wheels.push(w);
+  }
+  for(const ax of [-2.0,-3.1]) for(const z of [-1.24,-0.92,0.92,1.24]){
+    const w=makeWheel(0.62,0.32); w.position.set(ax,0.62,z); root.add(w); wheels.push(w);
+  }
+  const seat=new THREE.Object3D(); seat.position.set(3.18,3.12,-0.58); body.add(seat);
+  const seatTarget=new THREE.Object3D(); seatTarget.position.set(10,-1.0,0); seat.add(seatTarget);
+
+  const model={root, body, paint, wheels, frontPivots, seat, seatTarget, drumG, spin, drumMesh, chuteG, chuteEnd, hopperPt:new THREE.Vector3(0.95,4.8,0)};
+  addHeadlights(body, model, 4.42, 1.46, 0.86);
+  return model;
+}
+
+/* ============================================================
+   v2.0 — HEADLIGHTS / ENVIRONMENT (낮 · 야간 · 비)
+============================================================ */
+function addHeadlights(body, model, x, y, zHalf, color){
+  const heads={lights:[],cones:[],targets:[],on:false};
+  const coneGeo=new THREE.ConeGeometry(3.2, 22, 16, 1, true);
+  coneGeo.rotateZ(Math.PI/2); coneGeo.translate(11,0,0);   // 뾰족한 꼭짓점이 전조등, 앞(+X)으로 퍼짐
+  for(const s of [-1,1]){
+    const sp=new THREE.SpotLight(color||0xfff0c8, 0, 64, 0.55, 0.55, 1.25);
+    sp.position.set(x, y, s*zHalf);
+    sp.target.position.set(x+24, -1.6, s*zHalf*2.6);
+    body.add(sp); body.add(sp.target);
+    const cm=new THREE.MeshBasicMaterial({color:0xfff2c8, transparent:true, opacity:0.075, depthWrite:false, blending:THREE.AdditiveBlending, side:THREE.DoubleSide, fog:false});
+    const cone=new THREE.Mesh(coneGeo, cm);
+    cone.position.set(x+0.1, y, s*zHalf);
+    cone.rotation.y=s*0.07;
+    cone.renderOrder=3; cone.visible=false; body.add(cone);
+    heads.lights.push(sp); heads.cones.push(cone); heads.targets.push(sp.target);
+  }
+  model.heads=heads; return heads;
+}
+function setHeadlights(model, on, power){
+  if(!model || !model.heads) return;
+  model.heads.on=!!on;
+  const pw=power===undefined?1:power;
+  for(const l of model.heads.lights){ l.intensity = on ? 150*pw : 0; l.visible = !!on; }
+  for(const c of model.heads.cones) c.visible=!!on;
+}
+const ENV_CFG={
+  day:{ top:0x2d7fdc, mid:0xa9d9ff, bot:0xeaf5ff, fog:0xcfe6fb, fogN:120, fogF:340, hemi:1.1, hemiSky:0xc4e4ff, hemiGnd:0x8a6b46, sun:2.55, sunCol:0xfff1d6, fill:0.45, exp:1.06, cloud:0xffffff, cloudOp:0.92, sunSpr:true, lights:false, head:0, wet:false },
+  night:{ top:0x040a18, mid:0x0b1a33, bot:0x18263f, fog:0x0a1426, fogN:42, fogF:210, hemi:0.36, hemiSky:0x5b78b0, hemiGnd:0x1c1a18, sun:0.34, sunCol:0x8fa8d8, fill:0.14, exp:1.0, cloud:0x2a3448, cloudOp:0.72, sunSpr:false, lights:true, lp:1, head:1, wet:false },
+  rain:{ top:0x353f4d, mid:0x6a7889, bot:0x9fabb8, fog:0x7f8b99, fogN:48, fogF:220, hemi:0.68, hemiSky:0xb9c6d6, hemiGnd:0x5e5b55, sun:0.56, sunCol:0xd8e2ee, fill:0.26, exp:0.95, cloud:0x7b8696, cloudOp:0.96, sunSpr:false, lights:true, lp:0.3, head:0.7, wet:true },
+};
+function applyEnvironment(mode, silent){
+  mode=(mode==='night'||mode==='rain')?mode:'day';
+  const c=ENV_CFG[mode];
+  ENV.mode=mode; ENV.night=(mode==='night'); ENV.rain=(mode==='rain');
+  try{
+    if(world.skyMat){
+      world.skyMat.uniforms.top.value.setHex(c.top);
+      world.skyMat.uniforms.mid.value.setHex(c.mid);
+      world.skyMat.uniforms.bot.value.setHex(c.bot);
+    }
+    if(world.sunSpr) world.sunSpr.visible=c.sunSpr;
+    if(world.cloudMat){ world.cloudMat.color.setHex(c.cloud); world.cloudMat.opacity=c.cloudOp; }
+    scene.fog.color.setHex(c.fog); scene.fog.near=c.fogN; scene.fog.far=c.fogF;
+    hemi.intensity=c.hemi; hemi.color.setHex(c.hemiSky); hemi.groundColor.setHex(c.hemiGnd);
+    sun.intensity=c.sun; sun.color.setHex(c.sunCol);
+    fillLight.intensity=c.fill;
+    renderer.toneMappingExposure=c.exp;
+    for(const l of world.envLights){ l.intensity = c.lights ? 190*(c.lp===undefined?1:c.lp) : 0; l.visible = c.lights; }
+    M.lampHead.emissiveIntensity = c.lights ? 3.4 : 0;
+    for(const l of world.lamps){ l.spr.visible=c.lights; l.spr2.visible=c.lights; }
+    for(const m of world.wetMats){
+      const b=m.userData;
+      m.roughness = c.wet ? 0.28 : (b.baseRough!==undefined?b.baseRough:0.92);
+      m.metalness = c.wet ? 0.22 : (b.baseMetal!==undefined?b.baseMetal:0);
+      m.needsUpdate=true;
+    }
+    if(world.rain) world.rain.obj.visible=ENV.rain;
+    setHeadlights(truck.model, c.head>0, c.head||1);
+    setHeadlights(tractor.model, c.head>0, c.head||1);
+    setHeadlights(mixer.model, c.head>0, c.head||1);
+    document.documentElement.dataset.env=mode;
+    refreshSetEnv();
+    if(!silent && typeof game!=='undefined' && game.screen==='play') toast('환경: '+ENV_ICON[mode]+' '+ENV_LABEL[mode], 1600);
+    if(typeof game!=='undefined' && game.screen==='play') updateHUD(true);
+  }catch(e){}
+}
+function refreshSetEnv(){
+  document.querySelectorAll('#setEnv button').forEach(b=>b.classList.toggle('on', b.dataset.env===ENV.mode));
+}
+
+/* ============================================================
    MACHINE STATES
 ============================================================ */
 const truck={
@@ -2159,6 +2607,15 @@ const trailer={
   rampDown:false, rampT:0, coupled:true, spin:0,
   cargo:null, straps:null, cargoAnim:null,
   model:null,
+};
+/* v2.0 — 레미콘 믹서트럭 상태 */
+const MIXER_CFG={wb:5.1, maxF:13.5, maxR:5.0, acc:5.8, revAcc:4.2, maxSteer:0.58, wr:0.62};
+const mixer={
+  x:W.mixerSpawn.x, z:W.mixerSpawn.z, h:W.mixerSpawn.h, y:0, pitch:0, roll:0,
+  v:0, steer:0, spin:0, accel:0, prevV:0, yawRate:0,
+  load:0, loading:false, loadProg:0, pouring:false, pourZone:0,
+  drumSpin:0, drumDir:1, chuteDown:false, chuteT:0, pourEmit:0,
+  model:null, root:null,
 };
 
 /* ============================================================
@@ -2196,6 +2653,16 @@ function spawnDust(x,y,z){
     (Math.random()-0.5)*0.9, 0.35+Math.random()*0.5, (Math.random()-0.5)*0.9,
     0.7+Math.random()*0.5, c, c*0.9, c*0.76, 0.35);
 }
+/* v2.0 — 회색 콘크리트 배출/충전 파티클 */
+function spawnConcreteStream(x,y,z,n,spread,vyBase,vyVar,vxBias,vzBias,grav){
+  for(let k=0;k<n;k++){
+    const a=Math.random()*TAU, rr=Math.sqrt(Math.random())*spread;
+    const c=0.55+Math.random()*0.16;
+    spawnParticle(x+Math.cos(a)*rr, y+Math.random()*0.18, z+Math.sin(a)*rr,
+      (Math.random()-0.5)*1.0+vxBias, vyBase-Math.random()*vyVar, (Math.random()-0.5)*1.0+vzBias,
+      0.5+Math.random()*0.45, c, c*1.005, c*1.02, grav===undefined?-9.8:grav);
+  }
+}
 function updateParticles(dt){
   let any=false;
   for(let i=0;i<PMAX;i++){
@@ -2217,6 +2684,8 @@ function updateParticles(dt){
 ============================================================ */
 const sound={
   ctx:null, master:null, on:true, nodes:null, noiseBuf:null, beepT:0, pourG:0,
+  stats:{engineTicks:0, reverseBeeps:0, hydraulic:0, airBrake:0, rainTicks:0, pouringTicks:0},
+  _beepOn:false,
   ensure(){
     if(this.ctx) return;
     const AC=window.AudioContext||window.webkitAudioContext;
@@ -2257,12 +2726,30 @@ const sound={
       const rf=ctx.createBiquadFilter(); rf.type='bandpass'; rf.frequency.value=640; rf.Q.value=0.6;
       const rg=ctx.createGain(); rg.gain.value=0;
       rs.connect(rf); rf.connect(rg); rg.connect(this.master); rs.start();
-      this.nodes={o1,o2,o3,lp,chug,lfo,eng,hg,pg,bg,pf,rf,rg};
+      // v2.0 rain hiss (비 오는 날 빗소리)
+      const rn=ctx.createBufferSource(); rn.buffer=buf; rn.loop=true;
+      const rf2=ctx.createBiquadFilter(); rf2.type='highpass'; rf2.frequency.value=2300; rf2.Q.value=0.4;
+      const rainG=ctx.createGain(); rainG.gain.value=0;
+      rn.connect(rf2); rf2.connect(rainG); rainG.connect(this.master); rn.start();
+      this.nodes={o1,o2,o3,lp,chug,lfo,eng,hg,pg,bg,pf,rf,rg,rainG};
     }catch(e){ this.ctx=null; }
   },
   resume(){ if(this.ctx && this.ctx.state==='suspended'){ this.ctx.resume().catch(()=>{}); } },
   setOn(b){ this.on=b; if(this.master && this.ctx){ try{ this.master.gain.setTargetAtTime(b?0.8:0, this.ctx.currentTime, 0.04); }catch(e){} } },
   update(dt, info){
+    info=info||{};
+    this.stats.engineTicks++;
+    // 후진 부저 펄스 타이머(오디오 컨텍스트가 없어도 트리거 카운트)
+    let beepOn=false;
+    if(info.reverse){
+      this.beepT+=dt;
+      beepOn=((this.beepT % 0.72) < 0.36);
+      if(beepOn && !this._beepOn) this.stats.reverseBeeps++;
+    } else this.beepT=0;
+    this._beepOn=beepOn;
+    if((info.hydraulic||0)>0.05) this.stats.hydraulic++;
+    if((info.pouring||0)>0.05) this.stats.pouringTicks++;
+    if((info.rain||0)>0.05) this.stats.rainTicks++;
     if(!this.ctx || !this.nodes) return;
     const t=this.ctx.currentTime; const n=this.nodes;
     const base=32 + info.rpm*64;
@@ -2273,16 +2760,22 @@ const sound={
       n.lfo.frequency.setTargetAtTime(clamp(base*0.42, 7, 48), t, 0.08);
       n.lp.frequency.setTargetAtTime(330 + info.rpm*900, t, 0.08);
       n.eng.gain.setTargetAtTime(0.05 + info.rpm*0.085, t, 0.08);
-      n.hg.gain.setTargetAtTime(info.hydraulic*0.085, t, 0.06);
-      n.pg.gain.setTargetAtTime(info.pouring*0.15, t, 0.05);
-      this.beepT += dt;
-      let beep=0;
-      if(info.reverse){ if((this.beepT % 0.72) < 0.36) beep=0.07; } else this.beepT=0;
-      n.bg.gain.setTargetAtTime(beep, t, 0.012);
+      n.hg.gain.setTargetAtTime((info.hydraulic||0)*0.085, t, 0.06);
+      n.pg.gain.setTargetAtTime((info.pouring||0)*0.15, t, 0.05);
+      n.bg.gain.setTargetAtTime((info.reverse && beepOn)?0.07:0, t, 0.012);
       const rough=info.rough||0;
       n.rg.gain.setTargetAtTime(rough*0.22, t, 0.05);
       n.rf.frequency.setTargetAtTime(460 + rough*640, t, 0.08);
+      if(n.rainG) n.rainG.gain.setTargetAtTime((info.rain||0)*0.11, t, 0.35);
     }catch(e){}
+  },
+  /* v2.0 에어브레이크 배기 — 주행 중 브레이크로 정차 시 '칡!' */
+  airBrake(){
+    this.stats.airBrake++;
+    if(!this.ctx || !this.master) return;
+    this.burst(0.42, 3400, 0.30, 'highpass');
+    this.blip(170, 0.14, 'sine', 0.12);
+    this.burst(0.2, 900, 0.12, 'lowpass', 0.02);
   },
   blip(freq, dur, type, vol, delay){
     if(!this.ctx || !this.master) return;
@@ -2305,7 +2798,7 @@ const sound={
       s.connect(f); f.connect(g); g.connect(this.master); s.start(t); s.stop(t+(dur||0.3)+0.05);
     }catch(e){}
   },
-  hydraulic(){ this.burst(0.55, 1400, 0.14, 'bandpass'); },
+  hydraulic(){ this.stats.hydraulic++; this.burst(0.55, 1400, 0.14, 'bandpass'); },
   clunk(){ this.burst(0.22, 220, 0.3, 'lowpass'); this.blip(72, 0.25, 'sine', 0.26); },
   horn(){ this.blip(370, 0.55, 'sawtooth', 0.085); this.blip(440, 0.55, 'sawtooth', 0.085); },
   click(){ this.blip(880, 0.06, 'square', 0.06); },
@@ -2398,7 +2891,7 @@ function isPavedAt(x,z){
 }
 const hitFlashEl=$('hitFlash');
 function updateHapticsFx(dt){
-  const act=game.active==='dump' ? truck : tractor;
+  const act=game.active==='dump' ? truck : (game.active==='mixer' ? mixer : tractor);
   const sp=Math.abs(act.v);
   const canDrive=game.screen==='play' && !dockAssist && !game.inputLock;
   const off=canDrive && sp>2.2 && !isPavedAt(act.x, act.z);
@@ -2518,6 +3011,39 @@ function stepTruck(dt, inp){
   if(tk.secured){ inp=ZERO_IN; tk.v=0; return; }
   if(tk.loading){ inp=ZERO_IN; tk.v=damp(tk.v,0,10,dt); }
   stepDrive(tk, dt, inp, TRUCK_CFG);
+}
+/* v2.0 — 레미콘 믹서트럭 주행(충전·타설 중에는 정지 고정) */
+function stepMixer(dt, inp){
+  const mx=mixer;
+  if(mx.loading || mx.pouring){ inp=ZERO_IN; mx.v=damp(mx.v,0,10,dt); }
+  stepDrive(mx, dt, inp, MIXER_CFG);
+}
+function resolveMixer(step){
+  const mx=mixer;
+  const playing=game.screen==='play';
+  const x0=mx.x, z0=mx.z;
+  mx.x=clamp(mx.x,-58,58); mx.z=clamp(mx.z,-42,42);
+  if(mx.x!==x0 || mx.z!==z0){
+    if(playing && game.active==='mixer'){
+      let nx=0, nz=0;
+      if(mx.x!==x0) nx = x0>mx.x ? 1 : -1;
+      if(mx.z!==z0) nz = z0>mx.z ? 1 : -1;
+      const nl=Math.hypot(nx,nz)||1; nx/=nl; nz/=nl;
+      const f0=fwd(mx.h);
+      onCrash((f0.x*nx + f0.z*nz)*mx.v);
+    }
+    mx.v*=0.25;
+  }
+  const f=fwd(mx.h);
+  let p=[0,0];
+  for(const off of [3.4,0,-3.4]){ const q=pushOut(mx.x+f.x*off, mx.z+f.z*off, off===0?1.9:1.45); p[0]+=q[0]; p[1]+=q[1]; }
+  const pm=Math.hypot(p[0],p[1]);
+  if(pm>0.001){
+    if(playing && game.active==='mixer') onCrash(mx.v);
+    const k=Math.min(1, 1.2/pm); mx.x+=p[0]*k; mx.z+=p[1]*k; mx.v*=0.8;
+  }
+  mx.x=clamp(mx.x,-58,58); mx.z=clamp(mx.z,-42,42);
+  mx.y=groundH(mx.x,mx.z); mx.pitch=terrainPitchAt(mx.x,mx.z,mx.h,2.8); mx.roll=0;
 }
 function stepRig(dt, inp){
   const tr=tractor, ts=trailer;
@@ -2742,6 +3268,7 @@ function resolvePhysics(step){
   tr.y=groundH(tr.x,tr.z); ts.y=groundH(ts.x,ts.z);
   syncTruckWithTrailer(step);
   if(playing && game.active==='dump' && !tk.secured && !tk.snap) collideTruckWithTrailer(tk);
+  resolveMixer(step);
 }
 /* 덤프트럭 ↔ 트레일러(적재함 몸체) 접촉 — 데크 밖에서 옆·앞쪽을 들이받았을 때 */
 function collideTruckWithTrailer(tk){
@@ -2841,8 +3368,8 @@ function updateMechanics(dt){
     ts.model.rampGroups[0].rotation.z=ra; ts.model.rampGroups[1].rotation.z=ra;
   }
   // ---- trailer reverse flag (mission 4)
-  const M=game.mission;
-  if(M && M.id==='m4' && inDeliveryPad(ts.x, ts.z, 2.5, 2.5) && tr.v < -0.5) M.reversed=true;
+  const MS=game.mission;
+  if(MS && MS.id==='m4' && inDeliveryPad(ts.x, ts.z, 2.5, 2.5) && tr.v < -0.5) MS.reversed=true;
   // ---- trailer t motor cycle
   if(ts.cargoAnim){
     const a=ts.cargoAnim; a.t+=dt;
@@ -2889,13 +3416,71 @@ function updateMechanics(dt){
   const bl=0.6+0.5*Math.abs(Math.sin(game.t*4.2));
   for(const m of world.beacons) m.emissiveIntensity=1.2+bl*1.8;
   if(truck.model) truck.model.paint.emissiveIntensity=0;
+  // v2.0 — 비히클 경광등 점통(야간에 더 밝고 빠르게)
+  M.vbeacon.emissiveIntensity = ENV.night ? (0.6+3.0*Math.abs(Math.sin(game.t*9.0))) : (0.9+1.4*Math.abs(Math.sin(game.t*4.6)));
+  // v2.0 — 레미콘 믹서트럭 충전·타설·드럼·슈트
+  updateMixer(dt);
   // ---- crane animation
   updateCrane(dt);
 }
 
+/* v2.0 — 레미콘 믹서트럭 메커니즘 */
+function updateMixer(dt){
+  const mx=mixer;
+  // ---- 호퍼에서 레미콘 충전
+  if(!mx.loading && !mx.pouring && mx.load<0.995 && Math.abs(mx.v)<0.65 && dist(mx.x,mx.z,W.hopper.x,W.hopper.z)<4.4 && Math.cos(mx.h)>0.8){
+    mx.loading=true; mx.loadProg=mx.load; mx.chuteDown=false;
+    sound.hydraulic();
+    toast('레미콘 배처 호퍼에서 충전을 시작합니다…');
+  }
+  if(mx.loading){
+    mx.loadProg += dt/2.6;
+    mx.load = Math.min(1, mx.loadProg);
+    spawnConcreteStream(W.hopper.x, 4.9, W.hopper.z, Math.min(7, Math.ceil(dt*120)), 0.45, -2.4, 1.4, 0, 0, -9.8);
+    if(mx.loadProg>=1){ mx.loading=false; mx.loadProg=1; mx.load=1; sound.clunk(); toast('레미콘 충전 완료! 타설 구역으로 이동하세요 🚛'); emit('mixerLoaded'); }
+  }
+  // ---- 타설 구역에서 자동 타설(드럼 역회전 + 슈트 배출)
+  const inZone = dist(mx.x,mx.z,W.pour.x,W.pour.z) < W.pour.r;
+  mx.pourZone = inZone ? 1 : 0;
+  if(!mx.loading && mx.load>0.01 && Math.abs(mx.v)<0.6 && inZone){
+    if(!mx.pouring){ mx.pouring=true; mx.chuteDown=true; toast('콘크리트 타설 시작! 드럼 역회전 · 슈트 배출'); }
+  }
+  if(mx.pouring){
+    if(!inZone || mx.load<=0.0005 || Math.abs(mx.v)>1.2){
+      mx.pouring=false;
+      if(mx.load>0.0005 && !inZone) mx.chuteDown=false;
+    } else {
+      mx.load -= Math.min(mx.load, dt/3.2);
+      if(mx.root && mx.model){
+        mx.root.updateMatrixWorld(true);
+        mx.model.chuteEnd.getWorldPosition(_v1);
+        const f=fwd(mx.h);
+        spawnConcreteStream(_v1.x, _v1.y, _v1.z, Math.min(10, Math.ceil(dt*150)), 0.38, -1.2, 1.2, -f.x*1.5, -f.z*1.5, -9.8);
+      }
+      if(mx.load<=0.0005){
+        mx.load=0; mx.pouring=false; mx.chuteDown=false;
+        sound.clunk(); toast('콘크리트 타설 완료!');
+        emit('mixerPoured',{inZone:true});
+      }
+    }
+  }
+  // ---- 슈트 각도 애니메이션(접힘 → 전개)
+  const ct = (mx.chuteDown||mx.pouring) ? 1 : 0;
+  mx.chuteT += (ct-mx.chuteT)*(1-Math.exp(-4*dt));
+  if(Math.abs(mx.chuteT-ct)<0.002) mx.chuteT=ct;
+  // ---- 드럼 회전(주행·충전: 정회전 / 타설: 역회전)
+  const dir = mx.pouring ? -1 : 1;
+  const spd = mx.pouring ? 1.8 : (0.75 + Math.min(1,Math.abs(mx.v)/MIXER_CFG.maxF)*1.7 + (mx.loading?1.4:0));
+  mx.drumDir=dir;
+  mx.drumSpin += dt*spd*dir;
+  if(mx.model){
+    mx.model.spin.rotation.x = mx.drumSpin;
+    mx.model.chuteG.rotation.z = lerp(-0.62, 0.38, smooth(mx.chuteT));
+  }
+}
+
 function nextCargoType(){
-  if(game.mission && game.mission.id==='m3') return 'container';
-  if(game.mission && game.mission.id==='m4') return 'container';
+  if(game.mission && (game.mission.id==='m3' || game.mission.id==='m4' || game.mission.id==='m7')) return 'container';
   if(game.mission && game.mission.id==='m5') return 'transformer';
   const t=CARGO_CYCLE[game.cargoCycle % CARGO_CYCLE.length];
   game.cargoCycle++;
@@ -3167,6 +3752,13 @@ function doAction(act){
       break;
     }
     case 'horn': sound.horn(); break;
+    case 'mixerChute': {
+      if(mixer.loading){ toast('레미콘 충전 중…'); break; }
+      if(mixer.pouring){ toast('타설 중입니다 — 잠시 기다려 주세요'); break; }
+      mixer.chuteDown=!mixer.chuteDown; sound.hydraulic();
+      toast(mixer.chuteDown ? '배출 슈트를 내렸습니다 — 타설 구역에서 정지하면 자동 타설돼요' : '배출 슈트를 접었습니다');
+      break;
+    }
     case 'ramp': doRamp(); break;
     case 'secureDump': doSecureDump(); break;
     case 'loadCargo': startCraneLoad(); break;
@@ -3200,8 +3792,13 @@ const MISSIONS=[
   {id:'m3', n:3, title:'컨테이너 트레일러 이송', desc:'화물 상차 구역에서 40피트 컨테이너를 적재·고정해 납품 구역으로 이송', reward:50, xp:100, eq:'trailer'},
   {id:'m4', n:4, title:'정밀 후진 주차', desc:'컨테이너를 싣고 S자 진입로를 지나 하역 도크에 굴절 트레일러를 후진 정렬 주차', reward:70, xp:130, eq:'trailer'},
   {id:'m5', n:5, title:'덤프 트레일러 이송', desc:'덤프트럭을 로우베드 트레일러에 직접 올려 결박 → 이송 → 고정 해제 후 하차', reward:120, xp:220, eq:'trailer'},
+  {id:'m6', n:6, title:'레미콘 콘크리트 타설', desc:'믹서트럭으로 호퍼에서 레미콘을 충전하고 타설 구역에서 드럼을 역회전시켜 쏟아내기', reward:80, xp:150, eq:'mixer', env:'day'},
+  {id:'m7', n:7, title:'야간 컨테이너 긴급 이송', desc:'야간 현장 — 헤드라이트를 켜고 40피트 컨테이너를 적재·결박해 납품 구역으로 이송', reward:95, xp:170, eq:'trailer', env:'night'},
+  {id:'m8', n:8, title:'우천 토사 긴급 반출', desc:'비 오는 현장 — 덤프트럭으로 토사를 2회 왕복 운반', reward:110, xp:190, eq:'dump', env:'rain'},
+  {id:'m9', n:9, title:'야간 레미콘 연속 타설', desc:'야간 현장 — 2회 연속 타설 · 240초 내 완료 시 시간 보너스 +30만', reward:125, xp:220, eq:'mixer', env:'night', timeLimit:240, bonus:30},
+  {id:'m10', n:10, title:'폭우 종합 마스터 배차', desc:'폭우 속 — 덤프트럭을 로우베드 트레일러에 상차·결박·이송 후 하차 (고액 보상)', reward:200, xp:350, eq:'trailer', env:'rain'},
 ];
-const SANDBOX_DEF={id:'sandbox', n:0, title:'자유 운용', desc:'호퍼 상차 · 화물 적재 · 덤프트럭 트레일러 상차/결박까지 자유롭게 운용', reward:0, xp:0, eq:'dump'};
+const SANDBOX_DEF={id:'sandbox', n:0, title:'자유 운용', desc:'덤프 · 트레일러 · 믹서트럭, 야간·우천까지 자유롭게 운용', reward:0, xp:0, eq:'dump'};
 
 function resetTruck(x,z,h){
   const tk=truck;
@@ -3211,6 +3808,13 @@ function resetTruck(x,z,h){
   tk.onDeck=false; tk.onZone=false; tk.onTrailer=false; tk.secured=false; tk.snap=null; tk.dumpLocal=null;
   tk.pitch=terrainPitchAt(x,z,h,2.8); tk.roll=0;
   if(trailer.tieGroup) trailer.tieGroup.visible=false;
+}
+function resetMixer(x,z,h){
+  const mx=mixer;
+  mx.x=x; mx.z=z; mx.h=h; mx.y=groundH(x,z); mx.v=0; mx.steer=0; mx.accel=0; mx.prevV=0; mx.yawRate=0;
+  mx.load=0; mx.loading=false; mx.loadProg=0; mx.pouring=false; mx.chuteDown=false; mx.chuteT=0; mx.pourEmit=0;
+  mx.drumSpin=0; mx.drumDir=1;
+  mx.pitch=terrainPitchAt(x,z,h,2.8); mx.roll=0;
 }
 function resetRig(tx,tz,th){
   const ts=trailer, tr=tractor;
@@ -3227,7 +3831,10 @@ function setupMission(id){
   resetRig(W.spawnRig.x, W.spawnRig.z, W.spawnRig.h);
   if(trailer.tieGroup) trailer.tieGroup.visible=false;
   M.reversed=false; M.done=false;
-  if(id==='m1' || id==='m2' || id==='m3' || id==='m4'){
+  // v2.0 — 장비 배치 초기화 (믹서 배차가 아니면 믹서는 차고에 대기)
+  if(id==='m6' || id==='m9') resetMixer(W.mixerSpawn.x, W.mixerSpawn.z, W.mixerSpawn.h);
+  else resetMixer(-54, 14.5, 0);
+  if(id==='m1' || id==='m2' || id==='m3' || id==='m4' || id==='m8'){
     resetTruck(W.spawnTruck.x, W.spawnTruck.z, W.spawnTruck.h);
   }
   if(id==='m3'){
@@ -3236,9 +3843,15 @@ function setupMission(id){
   if(id==='m4'){
     const c=attachCargoInstant('container'); c.secured=true; if(trailer.straps) trailer.straps.visible=true;
   }
-  if(id==='m5'){
+  if(id==='m5' || id==='m10'){
     resetTruck(W.truckSpawnM5.x, W.truckSpawnM5.z, W.truckSpawnM5.h);
     trailer.rampDown=false; trailer.rampT=0;
+  }
+  if(id==='m6' || id==='m9'){
+    resetTruck(W.truckSpawnM5.x, W.truckSpawnM5.z, W.truckSpawnM5.h);
+  }
+  if(id==='m7'){
+    resetTruck(W.truckSpawnM5.x, W.truckSpawnM5.z, W.truckSpawnM5.h);
   }
   world.emb=0.35;
   M.startT=performance.now();
@@ -3255,10 +3868,12 @@ function startMission(id){
   hideToast();
   tutStop();
   setGear('D', true); wheel.deg=0; fx.offRoad=false; fx.offRoadT=0; fx.rumble=0; fx.trauma=0; fx.flash=0;
+  applyEnvironment('day', true);
   if(id==='tutorial'){
     game.mission={id:'tutorial', phase:0, startT:performance.now(), done:false};
     resetRig(W.spawnRig.x, W.spawnRig.z, W.spawnRig.h);
     resetTruck(-22, -20, 0);      // 호퍼 상차 영역을 벗어난 도로 위(튜토리얼 전용 시작점)
+    resetMixer(-54, 14.5, 0);
     clearCargo(true);
     crane.active=false; if(crane.group){ scene.remove(crane.group); crane.group=null; }
     game.cargoCycle=0;
@@ -3270,6 +3885,7 @@ function startMission(id){
     game.mission={id:'sandbox', phase:0, startT:performance.now(), done:false};
     resetRig(W.spawnRig.x, W.spawnRig.z, W.spawnRig.h);
     resetTruck(W.spawnTruck.x, W.spawnTruck.z, W.spawnTruck.h);
+    resetMixer(W.mixerSpawn.x, W.mixerSpawn.z, W.mixerSpawn.h);
     clearCargo(true);
     crane.active=false; if(crane.group){ scene.remove(crane.group); crane.group=null; }
     game.cargoCycle=0;
@@ -3279,10 +3895,11 @@ function startMission(id){
   } else {
     const def=MISSIONS.find(m=>m.id===id) || MISSIONS[0];
     game.mission={id:def.id, def, phase:0, round:1, startT:performance.now(), reversed:false, done:false, bonus:0};
+    if(def.env) applyEnvironment(def.env, true);
     setupMission(def.id);
     setActive(def.eq, true);
     cam.modeReset(def.eq);
-    toast('배차 '+def.n+' 출발 — '+def.title);
+    toast('배차 '+def.n+' 출발 — '+ENV_ICON[ENV.mode]+' '+def.title);
   }
   setCamMode(0, true);
   updateHUD(true);
@@ -3292,10 +3909,8 @@ function setActive(eq, silent){
   game.active=eq;
   setGear('D', true);
   renderActions();
-  cam.orbitYaw = eq==='dump'?0:-0.55; cam.snap=true;
-  cam.dist = eq==='dump'?26:38;
-  cam.pitch = eq==='dump'?0.46:0.5;
-  if(!silent && game.screen==='play') toast(eq==='dump'?'🚛 덤프트럭으로 전환':'🚚 대형 트레일러로 전환');
+  cam.modeReset(eq);
+  if(!silent && game.screen==='play') toast(eq==='dump'?'🚛 덤프트럭으로 전환':(eq==='mixer'?'🥌 레미콘 믹서트럭으로 전환':'🚚 대형 트레일러로 전환'));
   updateHUD(true);
 }
 function emit(ev, data){
@@ -3313,7 +3928,7 @@ function missionEvent(M, ev, data){
       else { M.phase=0; toast('성토장 밖이었어요! 다시 호퍼에서 상차하세요'); }
     }
   }
-  else if(id==='m2'){
+  else if(id==='m2' || id==='m8'){
     if(ev==='truckLoaded'){
       if(M.phase===0) M.phase=1;
       else if(M.phase===2) M.phase=3;
@@ -3328,16 +3943,32 @@ function missionEvent(M, ev, data){
       }
     }
   }
-  else if(id==='m3'){
+  else if(id==='m3' || id==='m7'){
     if(ev==='cargoLoaded' && M.phase===0){ M.phase=1; toast('화물 적재 완료! [화물 고정]을 눌러 결박하세요'); }
     else if(ev==='cargoSecured' && M.phase===1){ M.phase=2; toast('결박 완료! 납품 구역으로 이송하세요 🚚'); }
   }
   else if(id==='m4'){
     // container secured from start
   }
-  else if(id==='m5'){
+  else if(id==='m5' || id==='m10'){
     if(ev==='truckBoarded' && M.phase===0){ M.phase=1; toast('데크 위 진입! 중앙에 정차한 뒤 [덤프 고정]을 누르세요'); }
     else if(ev==='dumpSecured' && M.phase<=1){ M.phase=2; toast('결박 완료! 납품 구역으로 이송하세요 🚚'); }
+  }
+  else if(id==='m6'){
+    if(ev==='mixerLoaded' && M.phase===0){ M.phase=1; toast('레미콘 충전 완료! 타설 구역으로 이동하세요'); }
+    else if(ev==='mixerPoured' && M.phase===1){ completeMission(); }
+    else if(ev==='mixerPoured' && M.phase===0){ completeMission(); }
+  }
+  else if(id==='m9'){
+    if(ev==='mixerLoaded'){
+      if(M.phase===0) M.phase=1;
+      else if(M.phase===2) M.phase=3;
+    }
+    else if(ev==='mixerPoured'){
+      if(M.phase===1){ M.phase=2; M.round=2; toast('1회차 타설 완료! 다시 호퍼로 가서 2회차 레미콘을 충전하세요'); }
+      else if(M.phase===3) completeMission();
+      else if(M.phase===0) completeMission();
+    }
   }
 }
 function missionTick(dt){
@@ -3349,8 +3980,8 @@ function missionTick(dt){
     if(M.phase===1 && M.reversed){ M.phase=2; }
     if(M.phase>=1 && dockReady()) completeMission();
   }
-  if(id==='m3' && M.phase===2 && trailerArrived() && trailer.cargo && trailer.cargo.secured){ completeMission(); }
-  if(id==='m5'){
+  if((id==='m3' || id==='m7') && M.phase===2 && trailerArrived() && trailer.cargo && trailer.cargo.secured){ completeMission(); }
+  if(id==='m5' || id==='m10'){
     if(M.phase===2 && trailerArrived() && truck.secured){ M.phase=3; M.docked=true; toast('도착! [덤프 고정 해제] → [램프 내리기] 후 덤프트럭으로 하차하세요'); }
     else if(M.phase===3 && M.docked && !truck.secured && !truck.onZone){ completeMission(); }
   }
@@ -3368,6 +3999,15 @@ function completeMission(){
   store.set('hf_money', game.money);
   store.set('hf_xp', game.xp);
   store.set('hf_clear_'+def.id, '1');
+  // v2.0 — 최단 기록·완주 횟수 저장
+  const prevBest=game.records.best[def.id];
+  const isBest=(prevBest===undefined || elapsed<prevBest);
+  if(isBest) game.records.best[def.id]=+elapsed.toFixed(2);
+  game.records.runs=(game.records.runs||0)+1;
+  game.records.streak=(game.records.streak||0)+1;
+  store.set('hf_best_'+def.id, game.records.best[def.id]);
+  store.set('hf_runs', game.records.runs);
+  store.set('hf_streak', game.records.streak);
   updateStatsUI(); renderMissions();
   sound.fanfare();
   let lines=`<div class="bn-line"><span>기본 보상</span><b>+${def.reward}만원</b></div>`;
@@ -3375,9 +4015,11 @@ function completeMission(){
   lines+=`<div class="bn-line"><span>경험치</span><b>+${def.xp} XP</b></div>`;
   lines+=`<div class="bn-line total"><span>누적 수입</span><b>₩ ${game.money}만원</b></div>`;
   $('bnTitle').textContent=def.title+' 완료!';
-  $('bnSub').textContent='미션 '+def.n+' / 5 완료' + (def.id==='m2' ? ' · 소요 시간 '+fmtTime(elapsed) : '');
+  $('bnSub').textContent='미션 '+def.n+' / 10 완료 · 소요 시간 '+fmtTime(elapsed)+(isBest?' · 최단 기록!':'');
+  if(isBest) lines+=`<div class="bn-line"><span>🏆 배차 ${def.n} 최단 기록</span><b>${fmtTime(elapsed)}</b></div>`;
   $('bnLines').innerHTML=lines;
-  $('bnStars').textContent = (def.id==='m2' && !bonus) ? '★★☆' : '★★★';
+  $('bnStars').textContent = ((def.id==='m2' || def.id==='m9') && !bonus) ? '★★☆' : '★★★';
+  if(typeof renderRecords==='function' && !$('records').hidden) renderRecords();
   const btns=$('bnBtns'); btns.innerHTML='';
   const next=MISSIONS.find(m=>m.n===def.n+1);
   if(next){ const b=document.createElement('button'); b.type='button'; b.className='btn yellow'; b.textContent='다음 미션 ▶'; b.onclick=()=>{ closeBanner(); startMission(next.id); }; btns.appendChild(b); }
@@ -3512,9 +4154,10 @@ function missionInfo(){
   }
   if(M.id==='sandbox'){
     const cn = trailer.cargo ? trailer.cargo.name : (crane.active ? CARGO[crane.type].name : null);
-    return {tag:'자유 운용', title:'자유 운용 모드',
-      steps:'호퍼 상차 · 화물 적재 · [덤프 고정]으로 덤프 트레일러 상차까지 자유롭게!'+(cn?(' · 화물: '+cn):''),
-      prog:0, markers:['hopper','cargo','unload','delivery']};
+    const mxTxt = (mixer.loading?(' · 레미콘 충전 '+Math.round(clamp(mixer.loadProg,0,1)*100)+'%'):(mixer.pouring?' · 타설 중':(mixer.load>0.05?(' · 레미콘 '+Math.round(mixer.load*100)+'%'):'')));
+    return {tag:'자유 운용', title:'자유 운용',
+      steps:'덤프 · 트레일러 · 믹서트럭, [설정]에서 야간/비 전환까지 자유롭게!'+(cn?(' · 화물: '+cn):'')+mxTxt,
+      prog:0, markers:['hopper','cargo','unload','delivery','pour']};
   }
   const pct=Math.round(clamp(truck.loadProg,0,1)*100);
   switch(M.id){
@@ -3557,11 +4200,51 @@ function missionInfo(){
       if(M.phase===2) return {tag:'배차 5', title:'덤프 트레일러 이송', steps:'③ 트레일러로 납품 구역까지 이송하세요', prog:0.5, markers:['delivery']};
       return {tag:'배차 5', title:'덤프 트레일러 이송', steps:'④ [덤프 고정 해제] → [램프 내리기] → 덤프트럭으로 후진 하차', prog:0.8, markers:['delivery']};
     }
+    case 'm6': {
+      if(M.phase===0) return {tag:'배차 6', title:'레미콘 콘크리트 타설',
+        steps: mixer.loading? ('① 배처 호퍼에서 레미콘 충전 중… '+Math.round(clamp(mixer.loadProg,0,1)*100)+'%') : '① [믹서]로 갈아타 호퍼 아래에 정차하면 레미콘이 자동 충전돼요',
+        prog: mixer.loading? mixer.loadProg*0.5 : 0, markers:['hopper']};
+      return {tag:'배차 6', title:'레미콘 콘크리트 타설',
+        steps: mixer.pouring? ('② 타설 중… 남은 레미콘 '+Math.round(mixer.load*100)+'%') : '② 타설 구역으로 이동해 정차하면 드럼 역회전·슈트 배출로 자동 타설',
+        prog: 0.5+0.5*(1-mixer.load), markers:['pour']};
+    }
+    case 'm7': {
+      if(M.phase===0) return {tag:'배차 7', title:'야간 컨테이너 긴급 이송', steps:'① 🌙 야간 — 화물 상차 구역에 트레일러를 정렬 주차하고 [화물 적재]', prog: crane.active? crane.t/crane.dur*0.3 : 0, markers:['cargo']};
+      if(M.phase===1) return {tag:'배차 7', title:'야간 컨테이너 긴급 이송', steps:'② [화물 고정]을 눌러 컨테이너를 결박하세요', prog:0.5, markers:['cargo']};
+      return {tag:'배차 7', title:'야간 컨테이너 긴급 이송', steps:'③ 납품 구역으로 이송해 정차하세요', prog:0.75, markers:['delivery']};
+    }
+    case 'm8': {
+      const el=(performance.now()-M.startT)/1000;
+      let s;
+      if(M.phase===0) s='① 1회차: 🌧 우천 — 토사 호퍼 아래에 정차해 상차';
+      else if(M.phase===1) s='② 1회차: 성토장에서 [적재함 들기]로 하차';
+      else if(M.phase===2) s='③ 2회차: 다시 호퍼로 가서 상차';
+      else s='④ 2회차: 성토장에서 하차하면 완료!';
+      return {tag:'배차 8', title:'우천 토사 긴급 반출', steps: s+' · ⏱ '+fmtTime(el), prog: M.phase/4, markers: (M.phase===0||M.phase===2)? ['hopper'] : ['unload']};
+    }
+    case 'm9': {
+      const el=(performance.now()-M.startT)/1000;
+      let s;
+      if(M.phase===0) s='① 1회차: 🌙 야간 — 호퍼에서 레미콘 충전';
+      else if(M.phase===1) s='② 1회차: 타설 구역으로 이동해 자동 타설';
+      else if(M.phase===2) s='③ 2회차: 다시 호퍼로 가서 레미콘 충전';
+      else s='④ 2회차: 타설 구역에서 타설하면 완료!';
+      return {tag:'배차 9', title:'야간 레미콘 연속 타설', steps: s+' · ⏱ '+fmtTime(el), prog: M.phase/4,
+        markers: (M.phase===0||M.phase===2)? ['hopper'] : ['pour']};
+    }
+    case 'm10': {
+      if(M.phase===0) return {tag:'배차 10', title:'폭우 종합 마스터 배차', steps:'① 🌧 폭우 — [램프 내리기] → 덤프트럭으로 갈아타 램프로 올라가세요', prog:0, markers:['ramp']};
+      if(M.phase===1) return {tag:'배차 10', title:'폭우 종합 마스터 배차', steps: truck.snap? '② 덤프 정렬·결박 중…' : '② 데크 중앙에 정차 후 [덤프 고정]으로 결박하세요', prog:0.25, markers:['ramp']};
+      if(M.phase===2) return {tag:'배차 10', title:'폭우 종합 마스터 배차', steps:'③ 트레일러로 납품 구역까지 이송하세요', prog:0.5, markers:['delivery']};
+      return {tag:'배차 10', title:'폭우 종합 마스터 배차', steps:'④ [덤프 고정 해제] → [램프 내리기] → 덤프트럭으로 후진 하차', prog:0.8, markers:['delivery']};
+    }
   }
   return {tag:'중장비', title:'중장비 운전', steps:'', prog:0, markers:[]};
 }
 function statusInfo(){
   const tk=truck, ts=trailer;
+  if(mixer.loading) return {text:`레미콘 충전 중… ${Math.round(clamp(mixer.loadProg,0,1)*100)}%`, prog:clamp(mixer.loadProg,0,1)};
+  if(mixer.pouring) return {text:`콘크리트 타설 중… ${Math.round((1-mixer.load)*100)}%`, prog:1-mixer.load};
   if(tk.loading) return {text:`토사 상차 중… ${Math.round(clamp(tk.loadProg,0,1)*100)}%`, prog:clamp(tk.loadProg,0,1)};
   if(tk.bedAngle>0.5 && tk.cargo>0.001) return {text:`흙 하차 중… ${Math.round((1-tk.cargo/3)*100)}%`, prog:1-tk.cargo/3};
   if(crane.active) return {text:`크레인 적재 중… ${Math.round(clamp(crane.t/crane.dur,0,1)*100)}%`, prog:clamp(crane.t/crane.dur,0,1)};
@@ -3575,9 +4258,9 @@ const HUD={steps:'', tag:'', title:''};
 let dockAssist=null;
 function updateGauge(){
   const tk=truck, ts=trailer, tr=tractor;
-  const isD=game.active==='dump';
-  const act=isD?tk:tr;
-  const load=isD ? clamp(tk.cargo/3, 0, 1) : (ts.cargo ? 1 : 0);
+  const isD=game.active==='dump', isM=game.active==='mixer';
+  const act=isD?tk:(isM?mixer:tr);
+  const load=isD ? clamp(tk.cargo/3, 0, 1) : (isM ? clamp(mixer.load, 0, 1) : (ts.cargo ? 1 : 0));
   $('gLoad').textContent='적재 '+Math.round(load*100)+'%';
   const segs=$('gLoadBar').children, on=Math.round(load*segs.length);
   for(let i=0;i<segs.length;i++) segs[i].classList.toggle('on', i<on);
@@ -3585,16 +4268,19 @@ function updateGauge(){
   $('gGear').textContent=ctrl.gear;
   $('gGearBox').classList.toggle('rev', ctrl.gear==='R');
   $('gGearBox').classList.toggle('neutral', ctrl.gear==='N');
-  const deg=isD ? tk.bedAngle*180/Math.PI : ts.rampT*22;
+  const deg=isD ? tk.bedAngle*180/Math.PI : (isM ? mixer.chuteT*40 : ts.rampT*22);
   $('gBed').style.transform='rotate('+(-deg).toFixed(1)+'deg)';
-  const hasDirt=isD ? tk.cargo>0.05 : !!ts.cargo;
+  const hasDirt=isD ? tk.cargo>0.05 : (isM ? mixer.load>0.05 : !!ts.cargo);
   $('gDirt').style.opacity=hasDirt?'1':'0';
   $('gDirt').style.transform='scaleX('+clamp(load,0.15,1).toFixed(2)+')';
-  const slope=Math.round((isD ? tk.pitch : terrainPitchAt(tr.x, tr.z, tr.h, 3.2))*180/Math.PI);
+  const slope=Math.round((isD ? tk.pitch : terrainPitchAt(act.x, act.z, act.h, 3.2))*180/Math.PI);
   $('gAuxV').textContent=(slope>0?'+':'')+slope+'°';
   if(isD){
     $('gAux3K').textContent='적재함'; $('gAux3V').textContent=Math.round(deg)+'°';
     $('gAux2V').textContent=tk.secured?'결박됨':(tk.snap?'정렬 중':(tk.loading?'상차 중':'해제'));
+  } else if(isM){
+    $('gAux3K').textContent='드럼'; $('gAux3V').textContent=mixer.pouring?'역회전':((mixer.chuteDown||mixer.chuteT>0.5)?'슈트 내림':'회전');
+    $('gAux2V').textContent=mixer.loading?'충전 중':(mixer.pouring?'타설 중':(mixer.load>0.05?'적재됨':'비어있음'));
   } else {
     $('gAux3K').textContent='램프'; $('gAux3V').textContent=ts.rampDown?'내림':'올림';
     $('gAux2V').textContent=ts.cargo ? (ts.cargo.secured?'고정':'미고정') : (tk.secured?'덤프':'없음');
@@ -3615,21 +4301,23 @@ function updateHUD(force){
   const M=game.mission;
   const elSec=(M && M.startT) ? (performance.now()-M.startT)/1000 : 0;
   $('mTime').textContent=fmtTime(elSec);
-  $('camLbl').textContent=['3인칭','운전석','전경'][game.camMode];
-  const ed=$('eqDump'), et=$('eqTrailer');
+  $('camLbl').textContent=['3인칭','운전석','항공뷰'][game.camMode];
+  const mEnv=$('mEnv'); if(mEnv && mEnv.textContent!==ENV_ICON[ENV.mode]) mEnv.textContent=ENV_ICON[ENV.mode];
+  const ed=$('eqDump'), et=$('eqTrailer'), em=$('eqMixer');
   if(ed) ed.classList.toggle('on', game.active==='dump');
   if(et) et.classList.toggle('on', game.active==='trailer');
+  if(em) em.classList.toggle('on', game.active==='mixer');
   setMarkersList(info.markers);
   updateActions();
   updateGauge();
   const st=statusInfo();
   if(st){ $('statusChip').hidden=false; $('statusText').textContent=st.text; $('statusBar').style.width=Math.round(st.prog*100)+'%'; }
   else $('statusChip').hidden=true;
-  const blocked=(game.active==='dump' && (truck.secured||truck.loading||!!truck.snap)) || (game.active==='trailer' && (crane.active||!!truck.snap||!!trailer.cargoAnim||game.inputLock||!!dockAssist)) || game.inputLock;
+  const blocked=(game.active==='dump' && (truck.secured||truck.loading||!!truck.snap)) || (game.active==='trailer' && (crane.active||!!truck.snap||!!trailer.cargoAnim||game.inputLock||!!dockAssist)) || (game.active==='mixer' && (mixer.loading||mixer.pouring)) || game.inputLock;
   $('wheel').classList.toggle('dim', !!blocked);
   updateGearUI();
   syncPedalUI();
-  const actv=game.active==='dump'?truck:tractor;
+  const actv=game.active==='dump'?truck:(game.active==='mixer'?mixer:tractor);
   const revBeep=ctrl.gear==='R' && (actv.v<-0.4 || driveInput().thr<-0.3);
   $('gearR').classList.toggle('rev', revBeep);
   $('wheel').setAttribute('aria-valuenow', Math.round(wheel.deg));
@@ -3642,11 +4330,15 @@ function renderActions(){
   const box=$('actions');
   const eq=
     '<button type="button" class="act eqb" id="eqDump" data-eq="dump" role="tab" aria-label="덤프트럭으로 전환"><span class="ico">🚛</span><span class="lbl">덤프</span></button>'+
-    '<button type="button" class="act eqb" id="eqTrailer" data-eq="trailer" role="tab" aria-label="트레일러로 전환"><span class="ico">🚚</span><span class="lbl">트레일러</span></button>';
+    '<button type="button" class="act eqb" id="eqTrailer" data-eq="trailer" role="tab" aria-label="트레일러로 전환"><span class="ico">🚚</span><span class="lbl">트레일러</span></button>'+
+    '<button type="button" class="act eqb" id="eqMixer" data-eq="mixer" role="tab" aria-label="레미콘 믹서트럭으로 전환"><span class="ico">🛠</span><span class="lbl">믹서</span></button>';
   if(game.active==='dump'){
     box.innerHTML= eq+
       '<button type="button" class="act primary" data-act="bed"><span class="ico">▲</span><span class="lbl">적재함 들기</span></button>'+
       '<button type="button" class="act" data-act="secureDump" id="actSecureDump" hidden><span class="ico">⛓️</span><span class="lbl">덤프 고정</span></button>';
+  } else if(game.active==='mixer'){
+    box.innerHTML= eq+
+      '<button type="button" class="act primary" data-act="mixerChute"><span class="ico">🥌</span><span class="lbl">슈트 내리기</span></button>';
   } else {
     box.innerHTML= eq+
       '<button type="button" class="act primary" data-act="ramp"><span class="ico">🛠</span><span class="lbl">램프 내리기</span></button>'+ 
@@ -3671,6 +4363,11 @@ function setBtn(btn, label, ico, enabled, on, glow, hidden){
 }
 function updateActions(force){
   const tk=truck, ts=trailer, tr=tractor;
+  const mcBtn=q('[data-act="mixerChute"]');
+  if(mcBtn){
+    const down=mixer.chuteDown||mixer.pouring;
+    setBtn(mcBtn, mixer.pouring?'타설 중…':(down?'슈트 올리기':'슈트 내리기'), down?'▲':'🥌', !mixer.loading && !mixer.pouring, down, false, false);
+  }
   const bedBtn=q('[data-act="bed"]');
   if(bedBtn){
     setBtn(bedBtn, tk.bedUp?'적재함 내리기':'적재함 들기', tk.bedUp?'▼':'▲', !(tk.loading||tk.secured||!!tk.snap), tk.bedUp, false, false);
@@ -3745,11 +4442,14 @@ function updateStatsUI(){
   $('setSound').textContent=game.sound?'켜짐':'꺼짐';
   $('setSound').classList.toggle('off', !game.sound);
   const sv=$('setVibrate'); if(sv){ sv.textContent=game.vibrate?'켜짐':'꺼짐'; sv.classList.toggle('off', !game.vibrate); }
-  const clearedN=Object.keys(game.cleared).filter(k=>/^m\d$/.test(k) && game.cleared[k]).length;
+  const clearedN=Object.keys(game.cleared).filter(k=>/^m\d+$/.test(k) && game.cleared[k]).length;
   $('setStats').innerHTML=
     `<span class="stat-pill">₩ 누적 수입 ${game.money}만원</span>`+
     `<span class="stat-pill">Lv.${lv} · XP ${game.xp}</span>`+
-    `<span class="stat-pill">완료한 미션 ${clearedN}/5</span>`;
+    `<span class="stat-pill">완료한 미션 ${clearedN}/10</span>`;
+  const sr=$('setRearCam'); if(sr){ sr.textContent=game.rearCam?'켜짐':'꺼짐'; sr.classList.toggle('off', !game.rearCam); }
+  refreshSetEnv();
+  if(!$('records').hidden) renderRecords();
 }
 function toggleSound(){
   game.sound=!game.sound;
@@ -3766,6 +4466,120 @@ function toggleVibrate(){
   sound.click();
   toast(game.vibrate?'진동 켜짐':'진동 꺼짐', 1400);
 }
+/* ============================================================
+   v2.0 — 🏆 순위·기록 (localStorage 저장 + 친구 공유 코드)
+============================================================ */
+function clearedCount(){ let n=0; for(let i=1;i<=10;i++) if(game.cleared['m'+i]) n++; return n; }
+function sumBest(b){ let s=0; if(b) for(const k in b){ const v=Number(b[k]); if(isFinite(v)) s+=v; } return s; }
+function escapeHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function encodeShareCode(o){ try{ return 'HF2-'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))); }catch(e){ return ''; } }
+function buildShareCode(){
+  const b={};
+  for(let i=1;i<=10;i++){ const v=game.records.best['m'+i]; if(v!==undefined) b['m'+i]=+Number(v).toFixed(1); }
+  const payload={v:2, n:game.records.nick, m:game.money, x:game.xp, c:clearedCount(), r:game.records.runs||0, b};
+  return encodeShareCode(payload);
+}
+function parseShareCode(code){
+  try{
+    if(!code) return null;
+    let s=String(code).trim().replace(/\s+/g,'');
+    s=s.replace(/^HF2-/i,'');
+    if(!s) return null;
+    const json=decodeURIComponent(escape(atob(s)));
+    const o=JSON.parse(json);
+    if(!o || typeof o!=='object') return null;
+    if(o.v!==2 && !o.n) return null;
+    const nick=String(o.n||'').trim().slice(0,16)||'친구';
+    const money=Math.max(0, Number(o.m)||0);
+    const xp=Math.max(0, Number(o.x)||0);
+    let best={};
+    if(o.b && typeof o.b==='object'){ for(let i=1;i<=10;i++){ const v=Number(o.b['m'+i]); if(isFinite(v) && v>0) best['m'+i]=+v.toFixed(1); } }
+    let c=Math.max(0, Math.min(10, Number(o.c)||0));
+    if(!c) c=Object.keys(best).length;
+    return {nick, money, xp, cleared:c, runs:Math.max(0,Number(o.r)||c), best};
+  }catch(e){ return null; }
+}
+function addFriendCode(code, silent){
+  const rec=parseShareCode(code);
+  if(!rec){ if(!silent) toast('공유 코드가 올바르지 않아요 — 코드를 다시 확인해 주세요'); return null; }
+  const fr=(game.records.friends||[]).filter(f=>f.nick!==rec.nick);
+  fr.push(rec); game.records.friends=fr.slice(-12);
+  store.set('hf_friends', JSON.stringify(game.records.friends));
+  if(!silent) toast('친구 "'+rec.nick+'" 기록을 추가했어요! 순위표에서 비교해 보세요', 2400);
+  if(typeof renderRecords==='function') renderRecords();
+  return rec;
+}
+function renderRecords(){
+  const box=$('records'); if(!box || box.hidden) return;
+  const nickEl=$('recNick');
+  if(nickEl && document.activeElement!==nickEl) nickEl.value=game.records.nick;
+  const lv=1+Math.floor(game.xp/100);
+  const cc=clearedCount();
+  $('recStats').innerHTML=
+    `<span class="stat-pill">기사 ${escapeHtml(game.records.nick)}</span>`+
+    `<span class="stat-pill">완료 배차 ${cc}/10</span>`+
+    `<span class="stat-pill">₩ 누적 수익 ${game.money}만원</span>`+
+    `<span class="stat-pill">Lv.${lv} · XP ${game.xp}</span>`+
+    `<span class="stat-pill">총 완주 ${game.records.runs||0}회 · 연속 ${game.records.streak||0}회</span>`;
+  let bh='';
+  for(const def of MISSIONS){
+    const t=game.records.best[def.id];
+    const cleared=!!game.cleared[def.id];
+    bh+=`<div class="rec-best-row ${cleared?'':'locked'}">`+
+      `<span class="rb-n">${def.n}</span>`+
+      `<span class="rb-env">${ENV_ICON[def.env||'day']}</span>`+
+      `<span class="rb-t">${def.title}</span>`+
+      `<span class="rb-time ${t!==undefined?'':'none'}">${t!==undefined?fmtTime(t):(cleared?'완료':'—')}</span>`+
+      `</div>`;
+  }
+  $('recBest').innerHTML=bh;
+  // 순위표: 나 + 친구 코드 기록을 정렬 비교
+  const me={nick:game.records.nick, money:game.money, xp:game.xp, cleared:cc, best:game.records.best, isMe:true};
+  const all=[me].concat((game.records.friends||[]).map(f=>Object.assign({isMe:false}, f)));
+  all.sort((a,b)=>{
+    if(b.cleared!==a.cleared) return b.cleared-a.cleared;
+    if(b.money!==a.money) return b.money-a.money;
+    if(b.xp!==a.xp) return b.xp-a.xp;
+    return sumBest(a.best)-sumBest(b.best);
+  });
+  let rows=`<div class="rec-row head"><span>순위</span><span>기사</span><span style="text-align:right">완료</span><span style="text-align:right">누적 수익</span><span style="text-align:right">Lv</span></div>`;
+  all.forEach((e,i)=>{
+    const medal=i===0?'🥇':(i===1?'🥈':(i===2?'🥉':(i+1)));
+    rows+=`<div class="rec-row ${e.isMe?'me':''}" data-nick="${escapeHtml(e.nick)}">`+
+      `<span class="rk">${medal}</span>`+
+      `<span class="rn">${escapeHtml(e.nick)}${e.isMe?' <small style="color:#FBBF24">(나)</small>':''}</span>`+
+      `<span class="rv">${e.cleared}/10</span>`+
+      `<span class="rv">${e.money}만</span>`+
+      `<span class="rv">Lv.${1+Math.floor(e.xp/100)}</span>`+
+      `</div>`;
+  });
+  $('recBoard').innerHTML=rows;
+  const cb=$('recCodeBox'); if(cb && !cb.hidden) cb.textContent=buildShareCode();
+  const n=all.length; const rank=all.findIndex(e=>e.isMe)+1;
+  box.dataset.rank=String(rank); box.dataset.total=String(n);
+}
+function openRecords(){ $('records').hidden=false; renderRecords(); sound.click(); }
+function closeRecords(){ $('records').hidden=true; }
+function saveNick(){
+  const v=($('recNick').value||'').trim().slice(0,16);
+  if(!v){ toast('닉네임을 1~16자로 입력해 주세요'); return; }
+  game.records.nick=v; store.set('hf_nick', v); renderRecords();
+  toast('기사 닉네임을 "'+v+'"로 저장했어요', 1600);
+}
+function copyShareCode(){
+  const code=buildShareCode();
+  const box=$('recCodeBox'); box.hidden=false; box.textContent=code;
+  let ok=false;
+  try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(()=>{},()=>{}); ok=true; } }catch(e){}
+  try{
+    const ta=document.createElement('textarea'); ta.value=code; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); ok=true;
+  }catch(e){}
+  toast(ok?'공유 코드를 복사했어요 📋':'공유 코드를 만들었어요 — 아래 코드를 복사해 주세요', 2200);
+  return code;
+}
+function cycleEnv(){ const order=['day','night','rain']; applyEnvironment(order[(order.indexOf(ENV.mode)+1)%3]); sound.click(); }
+
 function renderMissions(){
   const list=$('missionList'); if(!list) return;
   let html='';
@@ -3791,8 +4605,8 @@ function renderMissions(){
         <div class="mc-desc">${def.desc}</div>
       </div>
       <div class="mc-side">
-        <span class="mc-reward">+${def.reward}만</span>
-        <span class="mc-tag">${cleared?'완료':(unlocked?(def.eq==='dump'?'덤프트럭':'트레일러'):'잠김 🔒')}</span>
+        <span class="mc-reward">+${def.reward}만${def.bonus?'+'+def.bonus:''}</span>
+        <span class="mc-tag">${cleared?'완료 ✓':(unlocked?((ENV_ICON[def.env||'day'])+' '+(def.eq==='dump'?'덤프트럭':(def.eq==='mixer'?'레미콘':'트레일러'))):'잠김 🔒')}</span>
       </div>
     </button>`;
   });
@@ -3814,6 +4628,7 @@ function showTitle(){
   game.inputLock=false; game.uiPaused=false;
   setMarkersList([]);
   hideToast();
+  applyEnvironment('day', true);
   updateStatsUI();
   renderMissions();
   setupShowcase();
@@ -3822,6 +4637,7 @@ function setupShowcase(){
   crane.active=false; if(crane.group){ scene.remove(crane.group); crane.group=null; }
   clearCargo(true);
   resetRig(-25, 8.5, -0.22);
+  resetMixer(-54, 14.5, 0);
   const c=attachCargoInstant('container'); c.secured=true; if(trailer.straps) trailer.straps.visible=true;
   // truck parked under hopper, loaded & bed down
   resetTruck(W.hopper.x+1.55, W.hopper.z, 0);
@@ -3837,6 +4653,7 @@ function openSettings(){
   game.uiPaused=true;
   updateStatsUI();
   refreshSetCam();
+  refreshSetEnv();
   refreshSwatches();
   sound.click();
 }
@@ -3858,8 +4675,10 @@ function refreshSwatches(){
   }
 }
 function applyPaint(which){
-  const hex=PAINT[game.paints[which]].hex;
+  const key=PAINT[game.paints[which]]?game.paints[which]:'yellow';
+  const hex=PAINT[key].hex;
   if(which==='dump' && truck.model) truck.model.paint.color.setHex(hex);
+  if(which==='mixer' && mixer.model) mixer.model.paint.color.setHex(hex);
   if(which==='trailer'){
     if(tractor.model) tractor.model.paint.color.setHex(hex);
     if(trailer.model) trailer.model.paint.color.setHex(hex);
@@ -3873,13 +4692,13 @@ const cam={
   orbitYaw:0, pitch:0.44, dist:24,
   droneYaw:2.45, dronePitch:0.86, droneDist:96,
   curPos:new THREE.Vector3(), curTgt:new THREE.Vector3(), snap:true,
-  modeReset(eq){ this.orbitYaw=eq==='dump'?0:-0.55; this.pitch=eq==='dump'?0.46:0.5; this.dist=eq==='dump'?26:38; this.snap=true; }
+  modeReset(eq){ const rig=eq==='trailer'; this.orbitYaw=rig?-0.55:0; this.pitch=rig?0.5:0.46; this.dist=rig?38:(eq==='mixer'?27:26); this.snap=true; }
 };
 function setCamMode(m, silent){
   game.camMode=((m%3)+3)%3;
   cam.snap=true;
   refreshSetCam();
-  if(!silent && game.screen==='play') toast('시점: '+['3인칭 추적','운전석','전체 전경'][game.camMode]);
+  if(!silent && game.screen==='play') toast('시점: '+['3인칭 추적','운전석(1인칭)','항공뷰'][game.camMode]);
   updateHUD(true);
 }
 function cycleCam(){ setCamMode(game.camMode+1); sound.click(); }
@@ -3905,8 +4724,8 @@ function updateCamera(dt){
     return;
   }
   if(game.camMode===1){
-    const mdl = game.active==='dump' ? truck.model : tractor.model;
-    const root = game.active==='dump' ? truck.root : tractor.root;
+    const mdl = game.active==='dump' ? truck.model : (game.active==='mixer' ? mixer.model : tractor.model);
+    const root = game.active==='dump' ? truck.root : (game.active==='mixer' ? mixer.root : tractor.root);
     if(mdl && root){
       root.updateMatrixWorld(true);
       mdl.seat.getWorldPosition(_v1);
@@ -3922,6 +4741,8 @@ function updateCamera(dt){
   let tx,ty,tz, baseYaw, minD, maxD;
   if(game.active==='dump'){
     tx=truck.x; ty=truck.y+2.5; tz=truck.z; baseYaw=truck.h; minD=9; maxD=66;
+  } else if(game.active==='mixer'){
+    tx=mixer.x; ty=mixer.y+2.8; tz=mixer.z; baseYaw=mixer.h; minD=10; maxD=66;
   } else {
     tx=tractor.x*0.42 + trailer.x*0.58;
     ty=(tractor.y+trailer.y)/2 + 2.9;
@@ -4180,6 +5001,7 @@ window.addEventListener('keydown', (e)=>{
   else if(code==='KeyH'){ doAction('couple'); }
   else if(code==='KeyB'){ doAction('horn'); }
   else if(code==='KeyC'){ cycleCam(); }
+  else if(code==='KeyN'){ cycleEnv(); }
 });
 window.addEventListener('keyup', (e)=>{ keys[e.code]=false; syncPedalUI(); });
 
@@ -4192,6 +5014,7 @@ function driveInput(){
     str=steerInputFromWheel(wheel.deg);                  // 핸들 각도(±200°) → 데드존 ±6° + 비선형 곡선 조향 입력
     if(game.active==='dump' && (truck.secured || truck.loading || truck.snap)){ thr=0; str=0; brake=false; }
     if(game.active==='trailer' && (crane.active || truck.snap || trailer.cargoAnim)){ thr=0; str=0; brake=false; }
+    if(game.active==='mixer' && (mixer.loading || mixer.pouring)){ thr=0; str=0; brake=false; }
   }
   return {thr, str, brake};
 }
@@ -4200,7 +5023,7 @@ function driveInput(){
    VISUAL POSE SYNC
 ============================================================ */
 function applyPoses(dt){
-  const tk=truck, tr=tractor, ts=trailer;
+  const tk=truck, tr=tractor, ts=trailer, mx=mixer;
   // ---- truck
   if(tk.model){
     const m=tk.model;
@@ -4259,6 +5082,16 @@ function applyPoses(dt){
     for(const p of m.frontPivots) p.rotation.y = tr.steer;
     for(const w of m.wheels) w.rotation.z = tr.spin;
   }
+  // ---- mixer (v2.0)
+  if(mx.model){
+    const m=mx.model;
+    mx.root.position.set(mx.x, mx.y, mx.z);
+    mx.root.rotation.set(mx.roll, mx.h, mx.pitch, 'YXZ');
+    m.body.rotation.z = clamp(mx.accel*0.004, -0.035, 0.035);
+    m.body.rotation.x = clamp(-mx.v*mx.yawRate*0.011, -0.055, 0.055);
+    for(const p of m.frontPivots) p.rotation.y = mx.steer;
+    for(const w of m.wheels) w.rotation.z = mx.spin;
+  }
   // ---- trailer
   if(ts.model){
     const m=ts.model;
@@ -4278,6 +5111,130 @@ function applyPoses(dt){
       world.guideGroup.rotation.y = ts.t;
     }
   }
+}
+
+/* ============================================================
+   v2.0 — COCKPIT (1인칭 HUD) + R 기어 후방 카메라 PiP
+============================================================ */
+function updateCockpit(){
+  const el=$('cockpit'); if(!el) return;
+  const show = game.screen==='play' && game.camMode===1;
+  if(el.hidden===show) el.hidden=!show;
+  if(!show) return;
+  const isD=game.active==='dump', isM=game.active==='mixer';
+  const act=isD?truck:(isM?mixer:tractor);
+  const cfg=isD?TRUCK_CFG:(isM?MIXER_CFG:TRACTOR_CFG);
+  const inp=driveInput();
+  const rev=(ctrl.gear==='N' && accelHeld())?1:0;
+  const thr=Math.abs(inp.thr)>0.05?1:rev;
+  const rpm=clamp(0.12+0.62*Math.min(1,Math.abs(act.v)/cfg.maxF)+0.24*thr,0,1);
+  const sp=$('cpSpeed'); const sv=String(Math.round(Math.abs(act.v)*3.6)); if(sp && sp.textContent!==sv) sp.textContent=sv;
+  const rp=$('cpRpm'); if(rp) rp.style.width=Math.round(rpm*100)+'%';
+  const cg=$('cpGear'); if(cg && cg.textContent!==ctrl.gear) cg.textContent=ctrl.gear;
+  const gb=$('cpGearBox'); if(gb){ gb.classList.toggle('rev', ctrl.gear==='R'); gb.classList.toggle('neutral', ctrl.gear==='N'); }
+  const vh=$('cpVeh'); const vt=isD?'덤프트럭':(isM?'레미콘 믹서':'트랙터'); if(vh && vh.textContent!==vt) vh.textContent=vt;
+  const load=isD?truck.cargo/3:(isM?mixer.load:(trailer.cargo?1:0));
+  const aux=$('cpAux'); const at='적재 <b>'+Math.round(clamp(load,0,1)*100)+'%</b>';
+  if(aux && aux.innerHTML!==at) aux.innerHTML=at;
+}
+
+const rearCam=new THREE.PerspectiveCamera(72, 4/3, 0.15, 320);
+function rearActive(){ return game.screen==='play' && ctrl.gear==='R' && !!game.rearCam; }
+function placeRearCam(){
+  let rx,ry,rz, yaw, hy;
+  if(game.active==='dump'){ const f=fwd(truck.h); rx=truck.x-f.x*6.9; ry=truck.y+3.7; rz=truck.z-f.z*6.9; yaw=truck.h; hy=truck.y+0.2; }
+  else if(game.active==='mixer'){ const f=fwd(mixer.h); rx=mixer.x-f.x*7.8; ry=mixer.y+4.2; rz=mixer.z-f.z*7.8; yaw=mixer.h; hy=mixer.y+0.2; }
+  else { const w=trailerToWorld(-8.9,0); rx=w.x; ry=trailer.y+4.1; rz=w.z; yaw=trailer.t; hy=trailer.y+0.2; }
+  const f=fwd(yaw);
+  rearCam.position.set(rx, ry, rz);
+  rearCam.lookAt(rx - f.x*18, hy, rz - f.z*18);
+  rearCam.updateMatrixWorld(true);
+}
+function layoutRearCam(){
+  const el=$('rearCam'); if(!el) return null;
+  const w=Math.min(230, Math.round(window.innerWidth*0.44));
+  const h=Math.round(w*0.75);
+  let top=8;
+  try{
+    const a=$('missionCard'), b=$('gaugeBox');
+    const bottoms=[];
+    if(a){ const r=a.getBoundingClientRect(); if(r.height>0 && r.bottom>0) bottoms.push(r.bottom); }
+    if(b){ const r=b.getBoundingClientRect(); if(r.height>0 && r.bottom>0) bottoms.push(r.bottom); }
+    if(bottoms.length) top=Math.ceil(Math.max.apply(null,bottoms))+8;
+  }catch(e){}
+  top=Math.min(top, Math.max(60, Math.round(window.innerHeight*0.40)));
+  const left=Math.round((window.innerWidth-w)/2);
+  el.style.width=w+'px'; el.style.height=h+'px'; el.style.left=left+'px'; el.style.top=top+'px';
+  const cv=$('rearGuide'); const dpr=Math.min(window.devicePixelRatio||1, 2);
+  if(cv && (cv.width!==Math.round(w*dpr) || cv.height!==Math.round(h*dpr))){ cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); }
+  rear.w=w; rear.h=h;
+  return {left, top, w, h};
+}
+function drawRearGuide(str){
+  const cv=$('rearGuide'); if(!cv) return;
+  const g=cv.getContext('2d'); if(!g) return;
+  const W_=cv.width, H_=cv.height;
+  g.clearRect(0,0,W_,H_);
+  // 거리 구역선(초록/노랑/빨강)
+  const zones=[[0.50,'#34d399','3m'],[0.68,'#fbbf24','1.5m'],[0.86,'#f87171','0.5m']];
+  g.lineWidth=Math.max(3, H_*0.016); g.lineCap='round';
+  for(const [fy,col,lab] of zones){
+    const y=H_*fy;
+    g.strokeStyle=col; g.beginPath();
+    g.moveTo(W_*0.17, y); g.lineTo(W_*0.83, y); g.stroke();
+    g.fillStyle=col; g.font='800 '+Math.round(H_*0.085)+'px Pretendard, sans-serif';
+    g.textAlign='right'; g.textBaseline='bottom'; g.fillText(lab, W_*0.83, y-2);
+  }
+  // 핸들 각도에 따라 휘는 궤적선(좌/우 레일 + 중앙 점선)
+  const bend = -str * W_*0.30;
+  const topY = H_*0.34;
+  const cx = W_*0.5, vpx = cx + bend;
+  const off0 = W_*0.30, off1 = W_*0.055;
+  const col = Math.abs(str)>0.04 ? (str>0 ? '#fbbf24' : '#38bdf8') : '#a3e635';
+  g.lineWidth=Math.max(4, H_*0.022); g.strokeStyle=col; g.lineCap='round';
+  for(const sgn of [-1,1]){
+    const p0x=cx+sgn*off0, p0y=H_;
+    const p2x=vpx+sgn*off1, p2y=topY;
+    const p1x=(p0x+p2x)/2 + bend*0.55, p1y=(p0y+p2y)/2;
+    g.beginPath(); g.moveTo(p0x, p0y); g.quadraticCurveTo(p1x, p1y, p2x, p2y); g.stroke();
+  }
+  // 중앙 안내 점선
+  g.setLineDash([H_*0.05, H_*0.045]); g.lineWidth=Math.max(2, H_*0.012); g.strokeStyle='rgba(255,255,255,.75)';
+  g.beginPath(); g.moveTo(cx, H_); g.quadraticCurveTo(cx + bend*0.55, (H_+topY)/2, vpx, topY); g.stroke();
+  g.setLineDash([]);
+  rear.drawing=true;
+}
+function updateRearCamState(dt){
+  const el=$('rearCam'); if(!el) return;
+  const on=rearActive();
+  if(!on){ if(!el.hidden) el.hidden=true; rear.visible=false; rear.drawing=false; return; }
+  if(el.hidden){ el.hidden=false; layoutRearCam(); }
+  rear.visible=true;
+  placeRearCam();
+  rear.layoutT=(rear.layoutT||0)+dt;
+  if(rear.layoutT>0.4){ rear.layoutT=0; layoutRearCam(); }
+  const inp=driveInput();
+  rear.steerDeg=wheel.deg; rear.curve=inp.str;
+  const st=$('rcSteer'); const stTxt='핸들 '+(wheel.deg>0?'+':'')+Math.round(wheel.deg)+'°'+(Math.abs(inp.str)>0.02?' · 궤적 휨':' · 직진');
+  if(st && st.textContent!==stTxt) st.textContent=stTxt;
+  const act=game.active==='dump'?truck:(game.active==='mixer'?mixer:tractor);
+  const rd=$('rcDist'); const dTxt=Math.round(Math.abs(act.v)*3.6)+' km/h';
+  if(rd && rd.textContent!==dTxt) rd.textContent=dTxt;
+  drawRearGuide(inp.str);
+}
+function renderRearPiP(){
+  if(!rear.visible) return;
+  const el=$('rearCam'); if(!el || el.hidden) return;
+  const r=el.getBoundingClientRect();
+  if(r.width<2 || r.height<2) return;
+  const vw=Math.round(window.innerWidth), vh=Math.round(window.innerHeight);
+  rearCam.aspect=r.width/r.height; rearCam.updateProjectionMatrix();
+  renderer.setScissorTest(true);
+  renderer.setViewport(r.left, vh - r.bottom, r.width, r.height);
+  renderer.setScissor(r.left, vh - r.bottom, r.width, r.height);
+  renderer.render(scene, rearCam);
+  renderer.setScissorTest(false);
+  renderer.setViewport(0, 0, vw, vh);
 }
 
 /* ============================================================
@@ -4307,8 +5264,10 @@ function frame(now){
       const stp=Math.min(sub, rem); rem-=stp;
       const inD = (game.active==='dump' && !game.inputLock && !game.uiPaused && !settingsOpen) ? inp : ZERO_IN;
       const inT = (game.active==='trailer' && !game.inputLock && !game.uiPaused && !settingsOpen) ? inp : ZERO_IN;
+      const inM = (game.active==='mixer' && !game.inputLock && !game.uiPaused && !settingsOpen) ? inp : ZERO_IN;
       stepTruck(stp, inD);
       stepRig(stp, inT);
+      stepMixer(stp, inM);
       resolvePhysics(stp);
     }
     if(dockAssist) updateDockAssist(dt);
@@ -4318,21 +5277,35 @@ function frame(now){
     updateTutorial(dt);
     updateHapticsFx(dt);
 
-    // audio info
-    const act = game.active==='dump' ? truck : tractor;
-    const cfg = game.active==='dump' ? TRUCK_CFG : TRACTOR_CFG;
-    const rpm = 0.16 + 0.52*Math.min(1, Math.abs(act.v)/cfg.maxF) + 0.3*Math.abs(inp.thr) + (truck.loading?0.08:0) + (crane.active?0.1:0);
-    const reverse = (act.v < -0.4) || (ctrl.gear==='R' && inp.thr < -0.3);
+    // audio info (v2.0: 믹서·중립 레빙·비·에어브레이크)
+    const act = game.active==='dump' ? truck : (game.active==='mixer' ? mixer : tractor);
+    const cfg = game.active==='dump' ? TRUCK_CFG : (game.active==='mixer' ? MIXER_CFG : TRACTOR_CFG);
+    const revving = (ctrl.gear==='N' && accelHeld()) ? 1 : 0;
+    let rpm = 0.16 + 0.52*Math.min(1, Math.abs(act.v)/cfg.maxF) + 0.3*Math.abs(inp.thr) + (truck.loading?0.08:0) + (crane.active?0.1:0);
+    if(revving){ rpm = 0.30 + 0.42*revving + 0.10*Math.sin(game.t*17.0)*revving; }
+    if(game.active==='mixer' && mixer.loading) rpm += 0.18;
+    const reverse = (act.v < -0.4) || (ctrl.gear==='R' && inp.thr < -0.3) || (rear.visible && ctrl.gear==='R');
     let pouring=0;
     if(truck.loading) pouring=0.9;
     else if(truck.bedAngle>0.5 && truck.cargo>0.001) pouring=1;
+    else if(mixer.loading) pouring=0.7;
+    else if(mixer.pouring) pouring=1;
     let hydraulic=0;
     if(Math.abs(truck.bedAngle-(truck.bedUp?0.92:0))>0.03) hydraulic=0.85;
     if(Math.abs(trailer.rampT-(trailer.rampDown?1:0))>0.03) hydraulic=0.85;
     if(truck.snap) hydraulic=0.8;
     if(crane.active) hydraulic=Math.max(hydraulic,0.5);
     if(trailer.cargoAnim) hydraulic=0.7;
-    sound.update(dt, {rpm:clamp(rpm,0.1,1.2), reverse, pouring, hydraulic:clamp(hydraulic,0,1), rough:fx.rumble});
+    if(mixer.loading) hydraulic=Math.max(hydraulic,0.55);
+    if(mixer.pouring) hydraulic=Math.max(hydraulic,0.6);
+    if(mixer.chuteT>0.05 && mixer.chuteT<0.98) hydraulic=Math.max(hydraulic,0.5);
+    // ---- 에어브레이크 배기음: 주행 중 브레이크로 정지할 때 '칡!'(쿨다운)
+    const abv=Math.abs(act.v);
+    if(brakeHeld() && !game.inputLock && !game.uiPaused){ if(abv>AB.vmax) AB.vmax=abv; if(abv<0.18 && AB.vmax>2.4){ const now=performance.now(); if(now-AB.last>900){ AB.last=now; sound.airBrake(); } AB.vmax=0; } }
+    else if(!brakeHeld()){ AB.vmax=0; }
+    sound.update(dt, {rpm:clamp(rpm,0.1,1.2), reverse, pouring, hydraulic:clamp(hydraulic,0,1), rough:fx.rumble, rain:ENV.rain?1:0, revving});
+    updateCockpit();
+    updateRearCamState(dt);
 
     hudAcc+=dt;
     if(hudAcc>0.12){ hudAcc=0; updateHUD(false); }
@@ -4340,14 +5313,19 @@ function frame(now){
     fx.rumble=0; fx.offRoad=false; fx.offRoadT=0; fx.trauma=0;
     applyPoses(dt);
     if(game.screen==='title') updateShowcase(dt);
-    sound.update(dt, {rpm:0.1, reverse:false, pouring:0, hydraulic:0, rough:0});
+    sound.update(dt, {rpm:0.1, reverse:false, pouring:0, hydraulic:0, rough:0, rain:ENV.rain?1:0});
+    updateCockpit();
+    updateRearCamState(dt);
   }
 
   updateParticles(dt);
   updateMarkers(dt);
   updateCamera(dt);
+  updateRain(dt);
   renderer.render(scene, camera);
+  renderRearPiP();
 }
+const AB={vmax:0, last:0};
 function updateShowcase(dt){
   // gentle idle animation for title scene: truck bed stationary, crane hook sway
   if(world.craneHook){
@@ -4393,6 +5371,17 @@ $('setTitleBtn').addEventListener('click', ()=>{ closeSettings(); showTitle(); }
 $('setSound').addEventListener('click', ()=>{ toggleSound(); });
 $('setVibrate').addEventListener('click', ()=>{ toggleVibrate(); });
 $('setCam').addEventListener('click', (e)=>{ const b=e.target.closest('button[data-cam]'); if(b) { setCamMode(Number(b.dataset.cam)); sound.click(); } });
+$('setEnv').addEventListener('click', (e)=>{ const b=e.target.closest('button[data-env]'); if(b){ applyEnvironment(b.dataset.env); sound.click(); } });
+$('setRearCam').addEventListener('click', ()=>{ game.rearCam=!game.rearCam; store.set('hf_rearCam', game.rearCam?'1':'0'); updateStatsUI(); sound.click(); toast(game.rearCam?'후방 카메라 자동 켜짐':'후방 카메라 자동 꺼짐', 1400); });
+$('setRecords').addEventListener('click', ()=>{ openRecords(); });
+$('tRecords').addEventListener('click', ()=>{ sound.ensure(); sound.resume(); openRecords(); });
+$('recClose').addEventListener('click', closeRecords);
+$('recClose2').addEventListener('click', closeRecords);
+$('recNickSave').addEventListener('click', saveNick);
+$('recNick').addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); saveNick(); } });
+$('recCopy').addEventListener('click', ()=>{ sound.click(); copyShareCode(); });
+$('recFriendAdd').addEventListener('click', ()=>{ sound.click(); const inp=$('recFriendInput'); if(addFriendCode(inp.value)) inp.value=''; });
+$('recFriendInput').addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); const inp=$('recFriendInput'); if(addFriendCode(inp.value)) inp.value=''; } });
 $('camBtn').addEventListener('click', ()=>{ sound.click(); cycleCam(); });
 $('toast').addEventListener('click', hideToast);
 $('tutSkip').addEventListener('click', ()=>{ sound.ensure(); sound.resume(); skipTutorial(); });
@@ -4442,8 +5431,16 @@ function readSaves(){
   game.sound=store.get('hf_sound','1')!=='0';
   game.vibrate=store.get('hf_vibrate','1')!=='0';
   sound.on=game.sound;
-  for(let i=1;i<=5;i++) if(store.get('hf_clear_m'+i,'')==='1') game.cleared['m'+i]=true;
+  for(let i=1;i<=10;i++) if(store.get('hf_clear_m'+i,'')==='1') game.cleared['m'+i]=true;
   if(store.get('hf_clear_tutorial','')==='1') game.cleared['tutorial']=true;
+  game.rearCam=store.get('hf_rearCam','1')!=='0';
+  game.records.best={};
+  for(let i=1;i<=10;i++){ const v=parseFloat(store.get('hf_best_m'+i,'')); if(isFinite(v) && v>0) game.records.best['m'+i]=v; }
+  game.records.runs=parseInt(store.get('hf_runs','0'),10)||0;
+  game.records.streak=parseInt(store.get('hf_streak','0'),10)||0;
+  game.records.nick=(store.get('hf_nick','')||'초보 기사').trim().slice(0,16)||'초보 기사';
+  try{ const fr=JSON.parse(store.get('hf_friends','[]')); if(Array.isArray(fr)) game.records.friends=fr.filter(f=>f && typeof f==='object' && f.nick).map(f=>({nick:String(f.nick).slice(0,16), money:Number(f.money)||0, xp:Number(f.xp)||0, cleared:Number(f.cleared)||0, best:(f.best&&typeof f.best==='object')?f.best:{}})); }catch(e){ game.records.friends=[]; }
+  const pm=store.get('hf_paint_mixer','orange'); game.paints.mixer=PAINT[pm]?pm:'orange';
   const pd=store.get('hf_paint_dump','yellow'); game.paints.dump=PAINT[pd]?pd:'yellow';
   const pt=store.get('hf_paint_trailer','yellow'); game.paints.trailer=PAINT[pt]?pt:'yellow';
 }
@@ -4459,11 +5456,13 @@ const ldTasks=[
     tractor.model=buildTractorModel(); tractor.root=tractor.model.root;
     trailer.model=buildTrailerModel(); trailer.root=trailer.model.root;
     trailer.cargoHolder=trailer.model.cargoHolder; trailer.tieGroup=trailer.model.tieGroup;
-    applyPaint('dump'); applyPaint('trailer');
+    mixer.model=buildMixerModel(); mixer.root=mixer.model.root;
+    applyPaint('dump'); applyPaint('trailer'); applyPaint('mixer');
   }],
   ['초기 구동계 점검', ()=>{
     resetRig(W.spawnRig.x, W.spawnRig.z, W.spawnRig.h);
     resetTruck(W.spawnTruck.x, W.spawnTruck.z, W.spawnTruck.h);
+    resetMixer(-54, 14.5, 0);
     renderActions();
   }],
   ['현장 개방 준비', ()=>{ readSaves(); updateStatsUI(); renderMissions(); setupShowcase(); onResize(); }],
@@ -4518,8 +5517,13 @@ window.__hf={
     return {
       screen:game.screen, active:game.active, camMode:game.camMode,
       money:game.money, xp:game.xp, sound:game.sound, vibrate:game.vibrate, gear:ctrl.gear, wheelDeg:+wheel.deg.toFixed(1),
+      env:ENV.mode, night:ENV.night, rain:ENV.rain,
       cleared:Object.assign({}, game.cleared),
       mission:M?{id:M.id, phase:M.phase, round:M.round, done:!!M.done, reversed:!!M.reversed}:null,
+      mixer:{x:+mixer.x.toFixed(3), z:+mixer.z.toFixed(3), h:+mixer.h.toFixed(3), v:+mixer.v.toFixed(2), load:+mixer.load.toFixed(3),
+        loading:mixer.loading, pouring:mixer.pouring, drumSpin:+mixer.drumSpin.toFixed(3), drumDir:mixer.drumDir,
+        chuteDown:mixer.chuteDown, chuteT:+mixer.chuteT.toFixed(3), pourZone:!!mixer.pourZone},
+      rear:{visible:rear.visible, enabled:game.rearCam, curve:+rear.curve.toFixed(3), drawing:rear.drawing},
       truck:{x:+truck.x.toFixed(3), z:+truck.z.toFixed(3), y:+truck.y.toFixed(3), h:+truck.h.toFixed(3), pitch:+truck.pitch.toFixed(3), v:+truck.v.toFixed(2), steer:+truck.steer.toFixed(3),
         cargo:+truck.cargo.toFixed(2), bedUp:truck.bedUp, bedAngle:+truck.bedAngle.toFixed(3), tailgate:+truck.tgAngle.toFixed(3),
         loading:truck.loading, loadProg:+truck.loadProg.toFixed(2), onDeck:truck.onDeck, onZone:truck.onZone, secured:truck.secured, snap:!!truck.snap,
@@ -4591,8 +5595,50 @@ window.__hf={
       pour:{x:+pour.x.toFixed(2), y:+pour.y.toFixed(2), z:+pour.z.toFixed(2)}, cyl};
   },
   setTitleCam(o){ Object.assign(TCAM, o||{}); },
+  /* ---- v2.0 검증용 읽기/디버그 ---- */
+  env(){ return {mode:ENV.mode, night:ENV.night, rain:ENV.rain,
+    sky:world.skyMat?[world.skyMat.uniforms.top.value.getHex(),world.skyMat.uniforms.mid.value.getHex()]:null,
+    fog:+scene.fog.far, hemi:+hemi.intensity, sun:+sun.intensity,
+    headlights: !!(truck.model&&truck.model.heads&&truck.model.heads.on), headIntensity: truck.model&&truck.model.heads?+truck.model.heads.lights[0].intensity.toFixed(1):0,
+    lampsOn: !!(world.lamps.length && world.lamps[0].spr.visible), lampEmissive:+M.lampHead.emissiveIntensity,
+    rainVisible: !!(world.rain && world.rain.obj.visible), wetRough: world.wetMats.length?+world.wetMats[0].roughness.toFixed(3):null,
+    rainSound: ENV.rain && (sound.stats.rainTicks||0)>0} },
+  setEnv(m){ applyEnvironment(m); return ENV.mode; },
+  mixerInfo(){ const mx=mixer; let concrete=0, total=0; for(let i=0;i<PMAX;i++){ if(P.life[i]>0){ total++; const r=pCol[i*3], g_=pCol[i*3+1], b=pCol[i*3+2]; if(Math.abs(r-g_)<0.06 && Math.abs(g_-b)<0.06 && r>0.4 && r<0.8) concrete++; } }
+    return {x:+mx.x.toFixed(3), z:+mx.z.toFixed(3), h:+mx.h.toFixed(3), v:+mx.v.toFixed(2), load:+mx.load.toFixed(3), loading:mx.loading, loadProg:+mx.loadProg.toFixed(2), pouring:mx.pouring, pourZone:!!mx.pourZone,
+      drumSpin:+mx.drumSpin.toFixed(3), drumDir:mx.drumDir, drumMeshRot: mx.model?+mx.model.spin.rotation.x.toFixed(3):null, chuteT:+mx.chuteT.toFixed(3), chuteRot: mx.model?+mx.model.chuteG.rotation.z.toFixed(3):null,
+      concreteParticles:concrete, totalParticles:total, model:!!mx.model} },
+  debugPlace(what,x,z,h){ h=h||0;
+    if(what==='mixer'){ mixer.x=x; mixer.z=z; mixer.h=h; mixer.v=0; mixer.steer=0; mixer.y=groundH(x,z); mixer.pitch=terrainPitchAt(x,z,h,2.8); }
+    else if(what==='dump'){ truck.x=x; truck.z=z; truck.h=h; truck.v=0; truck.y=groundH(x,z); }
+    else if(what==='trailer'){ trailer.x=x; trailer.z=z; trailer.t=h; if(trailer.coupled){ const f=fwd(h); tractor.x=x+f.x*(W.kingpinX-W.hitchX); tractor.z=z+f.z*(W.kingpinX-W.hitchX); tractor.h=h; } tractor.v=0; }
+    return true; },
+  setMixer(o){ o=o||{};
+    if(typeof o.load==='number'){ const L=clamp(o.load,0,1); mixer.load=L; mixer.loadProg=L; if(L<=0.001){ mixer.loading=false; mixer.pouring=false; mixer.chuteDown=false; } }
+    if(o.loading!==undefined) mixer.loading=!!o.loading;
+    if(o.pouring!==undefined) mixer.pouring=!!o.pouring;
+    if(o.chuteDown!==undefined) mixer.chuteDown=!!o.chuteDown;
+    if(typeof o.drumSpin==='number') mixer.drumSpin=o.drumSpin;
+    return true; },
+  rearInfo(){ const el=$('rearCam'); const r=el&&!el.hidden?el.getBoundingClientRect():null; let px=0, alphaSum=0;
+    try{ const cv=$('rearGuide'); if(cv && cv.width>0){ const g=cv.getContext('2d'); const d=g.getImageData(0,0,cv.width,cv.height).data; const step=Math.max(4, Math.floor(d.length/4000/4)*4); for(let i=3;i<d.length;i+=step){ if(d[i]>10) px++; alphaSum+=d[i]; } } }catch(e){}
+    return {visible:rear.visible, enabled:!!game.rearCam, gear:ctrl.gear, active:rearActive(), steerDeg:+rear.steerDeg.toFixed(1), curve:+rear.curve.toFixed(3), drawing:!!rear.drawing,
+      rect: r?{left:Math.round(r.left), top:Math.round(r.top), right:Math.round(r.right), bottom:Math.round(r.bottom), w:Math.round(r.width), h:Math.round(r.height)}:null,
+      guidePixels:px, guideAlpha:Math.round(alphaSum), canvas:{w:renderer.domElement.width,h:renderer.domElement.height}}; },
+  audioInfo(){ return {hasCtx:!!sound.ctx, ctxState:sound.ctx?sound.ctx.state:'none', on:sound.on, enabled:game.sound, stats:Object.assign({}, sound.stats), beepT:+(sound.beepT||0).toFixed(2)}; },
+  recordsInfo(){ const cc=clearedCount(); const me={nick:game.records.nick, money:game.money, xp:game.xp, cleared:cc, best:game.records.best, isMe:true};
+    const all=[me].concat((game.records.friends||[]).map(f=>Object.assign({isMe:false},f)));
+    all.sort((a,b)=>{ if(b.cleared!==a.cleared) return b.cleared-a.cleared; if(b.money!==a.money) return b.money-a.money; if(b.xp!==a.xp) return b.xp-a.xp; return sumBest(a.best)-sumBest(b.best); });
+    const box=$('records');
+    return {open:!!box && !box.hidden, nick:game.records.nick, cleared:cc, money:game.money, xp:game.xp, runs:game.records.runs||0, streak:game.records.streak||0,
+      best:Object.assign({}, game.records.best), friends:(game.records.friends||[]).map(f=>f.nick),
+      board:all.map((e,i)=>({rank:i+1, nick:e.nick, cleared:e.cleared, money:e.money, xp:e.xp, isMe:!!e.isMe})),
+      rank:box?Number(box.dataset.rank||0):0, total:box?Number(box.dataset.total||0):0, shareCode:buildShareCode(), codeBoxVisible:!!$('recCodeBox') && !$('recCodeBox').hidden}; },
+  shareCode(){ return buildShareCode(); },
+  addFriendCode(code){ return addFriendCode(code, true); },
+  setNick(n){ const v=String(n||'').trim().slice(0,16); if(v){ game.records.nick=v; store.set('hf_nick', v); if(!$('records').hidden) renderRecords(); } return game.records.nick; },
   _dbg:{ get scene(){return scene;}, get camera(){return camera;}, get renderer(){return renderer;}, get rendererCfg(){return rendererCfg;} },
-  version:'hf-1.1.0'
+  version:'hf-2.0.0'
 };
 
 // fps meter for diagnostics

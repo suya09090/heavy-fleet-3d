@@ -1,13 +1,16 @@
 {
-  "name": "중장비 운전 3D",
+  "name": "중장비 운전 3D — 덤프·트레일러·레미콘",
   "short_name": "중장비3D",
-  "description": "덤프트럭·트레일러를 운전해 상차·결박·이송·하차 5미션에 도전하는 Three.js 3D 건설현장 게임",
+  "description": "덤프트럭·트레일러·레미콘 믹서트럭으로 배차 1~10, 야간·우천, 1인칭 운전석과 후방 카메라까지 즐기는 Three.js 3D 건설현장 게임",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
-  "display_override": ["fullscreen", "standalone"],
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
   "orientation": "any",
   "theme_color": "#111827",
   "background_color": "#111827",
