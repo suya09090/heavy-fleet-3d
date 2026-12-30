@@ -251,6 +251,14 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
 .gb-line span{font-size:8px;font-weight:800;color:#64748B;letter-spacing:.04em;}
 .gb-line b{font-size:11px;font-weight:800;color:#E2E8F0;overflow:hidden;text-overflow:ellipsis;}
 #hud.compact #missionCard,#hud.compact #gaugeBox,#hud.compact #statusChip{display:none;}
+/* v2.2 — 상단 버튼 5개(접기·시점·전체·메뉴·나가기) 수용: 좁은 화면 간격·여백 압축 + 미션카드 하단 라벨 축약 */
+.ubtn.exit{background:rgba(58,18,24,.84);border-color:rgba(248,113,113,.55);}
+.ubtn.exit .u-ic{color:#FCA5A5;}
+.ubtn.exit .u-lb{color:#FECACA;}
+.mcard-rec{display:inline-flex;align-items:baseline;gap:3px;min-width:0;white-space:nowrap;}
+.ubtn.exit.on{background:linear-gradient(180deg,#F87171,#DC2626);border-color:rgba(254,202,202,.9);}
+.ubtn.exit.on .u-ic,.ubtn.exit.on .u-lb{color:#1C0606;}
+@media (max-width:440px){#hud{padding-left:8px;padding-right:8px;} #topBtns{gap:3px;} .rec-lb{display:none;} #mWallet{font-size:9px;} .mcard-foot{gap:4px;}}
 
 /* ---------- 컨트롤 ---------- */
 #controls{position:fixed;inset:0;z-index:15;pointer-events:none;}
@@ -473,16 +481,17 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
 /* ---------- R 기어 자동 후방 카메라 (PiP) — v2.1: 좌상단 미션 카드 아래 · 불투명 배경 · ✕ 숨기기 ---------- */
 #rearCam{position:fixed;z-index:19;pointer-events:none;border-radius:12px;overflow:hidden;
   border:2px solid rgba(255,210,26,.85);background:#0b1220;box-shadow:0 10px 26px rgba(0,0,0,.55), inset 0 0 0 2px rgba(2,6,23,.55);}
-#rearCam .rc-head{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:4px;padding:2px 36px 3px 6px;
-  background:linear-gradient(180deg,rgba(2,6,23,.9),rgba(2,6,23,0));font-size:9.5px;font-weight:800;color:#fff;letter-spacing:.01em;white-space:nowrap;}
+/* v2.2 — 헤더를 flex 로 분리: 제목 · 속도 · ✕ 버튼이 같은 줄에서 서로 밀어내 겹침 0 */
+#rearCam .rc-head{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:4px;padding:3px 4px 3px 7px;
+  background:linear-gradient(180deg,rgba(2,6,23,.92),rgba(2,6,23,0));font-size:9.5px;font-weight:800;color:#fff;letter-spacing:.01em;white-space:nowrap;}
 #rearCam .rc-dot{width:6px;height:6px;border-radius:50%;background:#ff4d3a;box-shadow:0 0 8px #ff4d3a;animation:livedot 1s ease-in-out infinite;flex:none;}
-#rearCam #rcDist{margin-left:auto;color:#FBBF24;font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:11px;}
+#rearCam #rcDist{margin-left:auto;padding-left:4px;color:#FBBF24;font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:11px;flex:none;}
 #rearCam #rcSteer{position:absolute;left:0;right:0;bottom:0;padding:1px 6px;font-size:9.5px;font-weight:800;color:#E2E8F0;
   background:linear-gradient(0deg,rgba(2,6,23,.88),rgba(2,6,23,0));text-align:center;letter-spacing:.01em;white-space:nowrap;}
 #rearCam canvas#rearGuide{position:absolute;inset:0;width:100%;height:100%;display:block;}
 #rearCam.active-glow{border-color:rgba(255,90,60,.9);}
-#rearClose{position:absolute;right:4px;top:3px;width:32px;height:32px;border-radius:9px;pointer-events:auto;
-  border:1px solid rgba(255,255,255,.4);background:rgba(15,23,42,.94);color:#fff;font-size:13px;font-weight:800;
+#rearCam #rearClose{position:static;flex:none;width:24px;height:22px;margin-left:3px;border-radius:7px;pointer-events:auto;
+  border:1px solid rgba(255,255,255,.4);background:rgba(15,23,42,.94);color:#fff;font-size:11px;font-weight:800;
   display:flex;align-items:center;justify-content:center;line-height:1;z-index:4;}
 #rearClose:active{transform:scale(.94);}
 
@@ -564,6 +573,37 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
 .ex-pens{margin-top:4px;display:flex;flex-direction:column;gap:2px;max-height:44px;overflow:hidden;}
 .ex-pen{font-size:9.5px;font-weight:700;color:#FCA5A5;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .ex-pen.none{color:#64748B;}
+
+/* ---------- v2.2 면허시험 포인트별 조작 팁 캡슐 + 컨트롤 강조 펄스 ---------- */
+#exTip{position:fixed;left:50%;top:120px;transform:translateX(-50%);z-index:22;pointer-events:none;
+  display:flex;align-items:center;gap:9px;box-sizing:border-box;max-width:min(560px,calc(100vw - 20px));
+  padding:7px 15px 7px 8px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(8,28,44,.92),rgba(2,10,20,.88));
+  border:2px solid rgba(56,189,248,.88);
+  box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 20px rgba(56,189,248,.3);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  opacity:0;transition:opacity .16s ease-out;}
+#exTip[hidden]{display:none;}
+#exTip.show{opacity:1;}
+#exTip.amber{border-color:rgba(251,191,36,.92);box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 20px rgba(245,158,11,.34);}
+#exTip .xt-num{flex:none;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-size:19px;font-weight:900;color:#04121e;background:linear-gradient(180deg,#7DD3FC,#0EA5E9);box-shadow:0 2px 8px rgba(56,189,248,.45);}
+#exTip.amber .xt-num{background:linear-gradient(180deg,#FBBF24,#F59E0B);color:#1c1206;box-shadow:0 2px 8px rgba(245,158,11,.45);}
+#exTip .xt-body{min-width:0;}
+#exTip .xt-main{font-size:15.5px;font-weight:900;color:#F8FAFC;line-height:1.25;letter-spacing:-.01em;word-break:keep-all;text-shadow:0 1px 2px rgba(0,0,0,.55);}
+#exTip .xt-ctl{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;}
+#exTip .xt-k{font-size:11.5px;font-weight:800;padding:1px 8px;border-radius:999px;background:rgba(56,189,248,.16);
+  border:1px solid rgba(56,189,248,.6);color:#BAE6FD;white-space:nowrap;}
+#exTip.amber .xt-k{background:rgba(245,158,11,.16);border-color:rgba(251,191,36,.6);color:#FDE68A;}
+@keyframes xtPop{0%{transform:translateX(-50%) scale(.9);}55%{transform:translateX(-50%) scale(1.045);}100%{transform:translateX(-50%) scale(1);}}
+#exTip.pop{animation:xtPop .32s ease-out;}
+@media (max-width:420px){#exTip .xt-main{font-size:13.5px;} #exTip .xt-k{font-size:10.5px;padding:1px 6px;} #exTip .xt-num{width:29px;height:29px;font-size:16px;border-radius:9px;}}
+#ctlHL{position:fixed;inset:0;z-index:16;pointer-events:none;}
+#ctlHL .hl{position:absolute;display:none;box-sizing:border-box;border-radius:14px;border:2.5px solid #38BDF8;pointer-events:none;
+  box-shadow:0 0 0 2px rgba(56,189,248,.28),0 0 18px 4px rgba(56,189,248,.6);
+  animation:hlPulse 1.05s ease-in-out infinite;}
+#ctlHL .hl.amber{border-color:#FBBF24;box-shadow:0 0 0 2px rgba(251,191,36,.28),0 0 18px 4px rgba(245,158,11,.62);}
+@keyframes hlPulse{0%,100%{opacity:.4;transform:scale(1);}50%{opacity:1;transform:scale(1.05);}}
 
 /* ---------- 넓은 화면 ---------- */
 @media (min-width:700px){#examBoard{width:228px;}
@@ -663,7 +703,7 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
       <div class="mcard-head"><span class="mcard-dot"></span><span id="mTag">배차 1</span><span id="mEnv" aria-label="환경">☀️</span><span id="mTitle">토사 상차·운반</span></div>
       <div class="mcard-row"><div class="mcard-bar"><i id="mBar"></i></div><b class="mcard-v" id="mVal">0%</b></div>
       <div class="mcard-steps" id="mSteps">…</div>
-      <div class="mcard-foot"><span>운행 기록 <b id="mTime">00:00</b></span><span id="mWallet">₩ 0만 · Lv.1</span></div>
+      <div class="mcard-foot"><span class="mcard-rec"><span class="rec-lb">운행 기록 </span><b id="mTime">00:00</b></span><span id="mWallet">₩ 0만 · Lv.1</span></div>
     </div>
     <div id="statusChip" hidden><span id="statusText">상차 중…</span><div class="mini-bar"><i id="statusBar"></i></div></div>
     <div id="warnStack" aria-live="polite">
@@ -681,6 +721,7 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
       <button type="button" id="camBtn" class="ubtn" aria-label="시점 변경"><span class="u-ic">🎥</span><span class="u-lb" id="camLbl">3인칭</span></button>
       <button type="button" id="btnFull" class="ubtn" aria-label="전체화면"><span class="u-ic">⛶</span><span class="u-lb" id="fullLbl">전체</span></button>
       <button type="button" id="menuBtn" class="ubtn" aria-label="설정 메뉴"><span class="u-ic">☰</span><span class="u-lb">메뉴</span></button>
+      <button type="button" id="btnExit" class="ubtn exit" aria-label="게임 나가기 — 타이틀 화면으로"><span class="u-ic">✕</span><span class="u-lb">나가기</span></button>
     </div>
     <div id="gaugeBox">
       <div class="gb-top"><span class="gb-cap">운행 트립</span><span id="gLoad">적재 0%</span></div>
@@ -826,6 +867,16 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
   <div id="kbdHint" aria-hidden="true">W/↑ 엑셀 · S/↓ 브레이크 · A/D 핸들 · Shift 기어(D→N→R) · E 적재함/램프 · F 화물적재 · G 고정 · H 연결 · C 시점 · N 날씨</div>
 </div>
 
+<!-- v2.2 면허시험 포인트별 조작 팁 캡슐 + 컨트롤 강조 펄스 링 -->
+<div id="exTip" hidden aria-live="polite">
+  <div class="xt-num" id="exTipNum">①</div>
+  <div class="xt-body">
+    <div class="xt-main" id="exTipMain">…</div>
+    <div class="xt-ctl" id="exTipCtl"></div>
+  </div>
+</div>
+<div id="ctlHL" aria-hidden="true"></div>
+
 <!-- 운전석(1인칭) 오버레이: 좌우 사이드미러 + 하단 대시보드 -->
 <div id="cockpit" hidden aria-hidden="true">
   <div class="cp-mirror cp-l" data-lb="좌측 미러"></div>
@@ -846,8 +897,7 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
 <!-- R 기어 자동 후방 카메라 (PiP) + 주차 가이드선 -->
 <div id="rearCam" hidden aria-live="polite">
   <canvas id="rearGuide" aria-hidden="true"></canvas>
-  <div class="rc-head"><span class="rc-dot"></span><span>후방캠 · R</span><span id="rcDist">안전</span></div>
-  <button type="button" id="rearClose" aria-label="후방 카메라 숨기기">✕</button>
+  <div class="rc-head"><span class="rc-dot"></span><span class="rc-ti">후방캠 · R</span><span id="rcDist">안전</span><button type="button" id="rearClose" aria-label="후방 카메라 숨기기">✕</button></div>
   <div id="rcSteer">핸들 0°</div>
 </div>
 
@@ -1623,8 +1673,13 @@ function addSignPost(tex, x, z, ry, w, h, poleH){
   const H=poleH||3.4;
   cy(0.07,0.07,H,M.steelD,-w*0.32,H/2,0,g,8);
   cy(0.07,0.07,H,M.steelD, w*0.32,H/2,0,g,8);
-  const b=new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshStandardMaterial({map:tex, side:THREE.DoubleSide, roughness:.7}));
-  b.position.set(0,H+0.1,0.05); b.castShadow=true; g.add(b);
+  // v2.2 — 앞/뒤 양면을 등지게 배치해 어느 쪽에서 봐도 글자가 좌우 반전 없이 정방향으로 읽힘
+  const mat=new THREE.MeshStandardMaterial({map:tex, roughness:.7});
+  const geo=new THREE.PlaneGeometry(w,h);
+  const core=new THREE.Mesh(new THREE.BoxGeometry(w+0.05, h+0.05, 0.05), M.steelD); core.position.set(0,H+0.1,0.10); core.castShadow=true; g.add(core);
+  const front=new THREE.Mesh(geo, mat); front.position.set(0,H+0.1,0.127); front.castShadow=true; g.add(front);
+  const back=new THREE.Mesh(geo, mat); back.position.set(0,H+0.1,0.073); back.rotation.y=Math.PI; back.castShadow=true; g.add(back);
+  g.userData.isSignPost=true;
   scene.add(g); return g;
 }
 
@@ -1826,8 +1881,13 @@ function buildGantry(){
   for(let i=0;i<11;i++) bx(0.5,0.05,0.05,M.steel,-1.8,0.7+i*0.75,-7.75,g);
   bx(0.06,8.4,0.06,M.steel,-2.02,4.7,-7.75,g); bx(0.06,8.4,0.06,M.steel,-1.58,4.7,-7.75,g);
   // gantry sign
-  const sb=new THREE.Mesh(new THREE.PlaneGeometry(3.6,1.05), new THREE.MeshStandardMaterial({map:TEX.signGantry, roughness:.7, side:THREE.DoubleSide}));
-  sb.position.set(0,9.15,7.75); g.add(sb);
+  // v2.2 — 현수막 표지도 앞/뒤 두 면을 등지게 배치(뒤에서 봐도 정방향)
+  const sMat=new THREE.MeshStandardMaterial({map:TEX.signGantry, roughness:.7});
+  const sGeo=new THREE.PlaneGeometry(3.6,1.05);
+  bx(3.66,1.11,0.05,M.steelD,0,9.15,7.75,g);
+  const sb=new THREE.Mesh(sGeo, sMat); sb.position.set(0,9.15,7.78); g.add(sb);
+  const sb2=new THREE.Mesh(sGeo, sMat); sb2.position.set(0,9.15,7.72); sb2.rotation.y=Math.PI; g.add(sb2);
+  g.userData.isSignPost=true;
   // beacon
   bx(0.3,0.3,0.24,M.beacon,0,9.75,-7.4,g);
 
@@ -2776,7 +2836,7 @@ function updateParticles(dt){
 ============================================================ */
 const sound={
   ctx:null, master:null, on:true, nodes:null, noiseBuf:null, beepT:0, pourG:0,
-  stats:{engineTicks:0, reverseBeeps:0, hydraulic:0, airBrake:0, rainTicks:0, pouringTicks:0, retarderTicks:0, ptoBeeps:0, examBeeps:0, overheatCount:0},
+  stats:{engineTicks:0, reverseBeeps:0, hydraulic:0, airBrake:0, rainTicks:0, pouringTicks:0, retarderTicks:0, ptoBeeps:0, examBeeps:0, overheatCount:0, tipCues:0},
   _beepOn:false,
   ensure(){
     if(this.ctx) return;
@@ -2920,6 +2980,7 @@ const sound={
   },
   /* v2.1 — 확인선 "삐!" / PTO 경고음 / 과열 알람 / 합격·불합격 톤 */
   examBeep(){ this.stats.examBeeps++; this.blip(1040,0.13,'square',0.16); this.blip(1040,0.13,'square',0.16,0.19); },
+  tipCue(){ this.stats.tipCues=(this.stats.tipCues||0)+1; this.blip(740,0.07,'triangle',0.11); this.blip(988,0.085,'triangle',0.1,0.06); },
   ptoBeep(){ this.stats.ptoBeeps++; this.blip(880,0.15,'square',0.15); this.blip(660,0.16,'square',0.13,0.17); },
   fadeAlarm(){ this.stats.overheatCount++; this.blip(300,0.22,'sawtooth',0.12); this.blip(240,0.25,'sawtooth',0.12,0.24); },
   okBeep(){ this.blip(1040,0.09,'square',0.13); this.blip(1320,0.1,'square',0.13,0.1); },
@@ -5516,7 +5577,7 @@ const COU={
     ] },
   s:{ key:'s', short:'곡선 S', title:'곡선코스 (S)', timeBus:120, timeSmall:180, penBus:5, penSmall:10,
     spec:'폭 4.2m · 반경 10.0m · 전원주 3/8',
-    cx:0, cz:238, R:10.0, hw:2.1,
+    cx:0, cz:238, R:10.0, hw:2.1, a0:Math.PI, a1:Math.PI*1.75,
     phases:[
       {msg:'진입 — 곡선 시작선(반경 10m · 폭 4.2m) 통과', beep:false, check:(V)=> V.front.z <= 237.6},
       {msg:'3/8 원주 — 안쪽 노란선 30cm 유지', beep:false, check:(V)=> sProgress(V.mid) >= 0.34},
@@ -5591,6 +5652,173 @@ function exPenaltyOf(key){
   if(EXAM.mode==='large_bus') return c.penBus!==undefined?c.penBus:5;
   if(EXAM.mode==='small_trailer') return c.penSmall!==undefined?c.penSmall:10;
   return c.penTra!==undefined?c.penTra:20;
+}
+
+/* ============================================================
+   v2.2 — 면허시험 3종 포인트별 조작 팁 캡슐 + 컨트롤 강조 펄스 + 바닥 포인트 링
+============================================================ */
+const EXAM_TIPS={
+  z:[
+    {n:'①', t:'출발 — 우측 노란선 30cm 유지하며 직진', k:['D 전진','엑셀 가속','핸들 미세 조정'], hl:['gearD','accel','wheel']},
+    {n:'②', t:'제1굴절 — 좌측 끝까지 감아 회전!', k:['핸들 ← 끝까지','엑셀'], hl:['wheel','accel']},
+    {n:'③', t:'직선 15m — 차체 정렬 유지', k:['핸들 0° 중앙','엑셀'], hl:['wheel','accel']},
+    {n:'④', t:'제2굴절 — 우측 끝까지 감아 탈출!', k:['핸들 → 끝까지','엑셀'], hl:['wheel','accel']},
+    {n:'⑤', t:'앞범퍼 확인선 정지!', k:['브레이크 꾹','D 유지'], hl:['brake']},
+  ],
+  s:[
+    {n:'①', t:'진입 — 곡선 시작선 통과', k:['D 전진','엑셀'], hl:['gearD','accel','wheel']},
+    {n:'②', t:'3/8 원주 — 안쪽 노란선 30cm 유지', k:['핸들 원주 따라','엑셀'], hl:['wheel','accel']},
+    {n:'③', t:'후반 곡선 — 바깥쪽으로 부풀지 않게!', k:['핸들 미세 조정','엑셀'], hl:['wheel','accel']},
+    {n:'④', t:'출구 확인선 정지!', k:['브레이크 꾹'], hl:['brake']},
+  ],
+  t:[
+    {n:'①', t:'8m 출입구 — 차고(5.2×8.0m)로 진입', k:['D 전진','핸들 0°'], hl:['gearD','accel','wheel']},
+    {n:'②', t:'차고 안 — 앞범퍼 확인선 정지!', k:['브레이크 꾹'], hl:['brake']},
+    {n:'③', t:'R 기어 후진 — 차고 밖 출구로!', k:['R 후진','핸들 조향'], hl:['gearR','wheel','accel'], a:1},
+    {n:'④', t:'우측 출입구 탈출 — 종료선 정지!', k:['D 전진','브레이크 정지'], hl:['gearD','wheel','brake']},
+  ],
+  p:[
+    {n:'①', t:'주차구역 옆 정렬 — R 기어 후진!', k:['R 후진','핸들 조향'], hl:['gearR','wheel','accel'], a:1},
+    {n:'②', t:'차체 정렬 — 확인선(0.3m) 터치 후 정지!', k:['핸들 정렬','브레이크'], hl:['wheel','brake'], a:1},
+  ],
+  ramp:[
+    {n:'①', t:'경사로 진입 — 오르막 12% · 높이 1.5m', k:['D 전진','엑셀'], hl:['gearD','accel','wheel']},
+    {n:'②', t:'정상 정지 — 브레이크 3초 유지!', k:['브레이크 홀드'], hl:['brake']},
+    {n:'③', t:'하강 — 브레이크로 속도 조절', k:['브레이크','리타더 보조'], hl:['brake','retarder']},
+  ],
+  road:[
+    {n:'①', t:'횡단보도(4m) 앞 정지 — 보행자 우선!', k:['브레이크 정지','1.5초 유지'], hl:['brake']},
+    {n:'②', t:'신호등 빨간불 — 정지선 앞 정차!', k:['브레이크 정지','2초 유지'], hl:['brake']},
+    {n:'③', t:'초록불 — 교차로 통과 (기어 2↔3단)', k:['D 전진','엑셀'], hl:['gearD','accel']},
+    {n:'④', t:'철길건널목 — 일시정지 후 통과!', k:['브레이크 정지','2초 유지'], hl:['brake']},
+    {n:'⑤', t:'돌발 상황! 비상등 켜고 2초 정지!', k:['비상등 ON','브레이크 정지'], hl:['hazard','brake']},
+    {n:'⑥', t:'종점 확인선 정지!', k:['브레이크 꾹'], hl:['brake']},
+  ],
+  trailer:[
+    {n:'①', t:'연결 확인 · 터그 테스트 — 살짝 전진', k:['D 전진','살짝 엑셀'], hl:['gearD','accel']},
+    {n:'②', t:'전진 — A 확인선 정지! 많보좌·안보우', k:['D 전진','브레이크 정지'], hl:['gearD','accel','brake']},
+    {n:'③', t:'후진 — 차고 9.7×3.6m · B 확인선!', k:['R 후진','핸들 6시 → 꼬리 방향','좌측 끝까지 감아 허리 펴기'], hl:['gearR','wheel','accel'], a:1},
+    {n:'④', t:'전진 — A 확인선(1m) 정지!', k:['D 전진','브레이크 정지'], hl:['gearD','accel','brake']},
+    {n:'⑤', t:'후진 — 출발점 확인선 정지!', k:['R 후진','핸들 6시 → 꼬리 방향'], hl:['gearR','wheel','accel'], a:1},
+    {n:'⑥', t:'분리 — [연결 해제] 후 전진 이탈', k:['연결 해제','D 전진'], hl:['couple','gearD','accel']},
+  ],
+};
+const TIP={ key:'', hlT:0, ptT:0, center:null };
+const CTL_TARGET={ wheel:'wheel', gearD:'gearD', gearN:'gearN', gearR:'gearR', brake:'brakePedal', accel:'accelPedal', hazard:'actHazard', couple:'actExamCouple', retarder:'actRetarder' };
+function buildCtlHL(list, amber){
+  const box=$('ctlHL'); if(!box) return;
+  box.innerHTML='';
+  for(const k of (list||[])){
+    const id=CTL_TARGET[k]; if(!id) continue;
+    const ring=document.createElement('div');
+    ring.className='hl'+(amber?' amber':'');
+    ring.dataset.for=id;
+    if(k==='wheel') ring.style.borderRadius='50%';
+    box.appendChild(ring);
+  }
+  TIP.hlT=0; syncCtlHL();
+}
+function syncCtlHL(){
+  const box=$('ctlHL'); if(!box || !box.children.length) return;
+  for(const ring of box.children){
+    const el=$(ring.dataset.for);
+    if(!el || el.hidden){ ring.style.display='none'; continue; }
+    const r=el.getBoundingClientRect();
+    if(r.width<2 || r.height<2){ ring.style.display='none'; continue; }
+    const pad=ring.dataset.for==='wheel'?7:5;
+    ring.style.display='block';
+    ring.style.left=Math.round(r.left-pad)+'px'; ring.style.top=Math.round(r.top-pad)+'px';
+    ring.style.width=Math.round(r.width+pad*2)+'px'; ring.style.height=Math.round(r.height+pad*2)+'px';
+  }
+}
+function examTipHide(){
+  TIP.key='';
+  const el=$('exTip'); if(el){ el.hidden=true; el.classList.remove('show','pop'); }
+  const box=$('ctlHL'); if(box) box.innerHTML='';
+}
+function tipOverlap(a,b){ return !!(a&&b&&a.left<b.right-0.5 && a.right>b.left+0.5 && a.top<b.bottom-0.5 && a.bottom>b.top+0.5); }
+function examTipBoxRect(id){ const n=$(id); if(!n || n.hidden) return null; const r=n.getBoundingClientRect(); return (r.width>0 && r.height>0)?r:null; }
+function layoutExamTip(){
+  const el=$('exTip'); if(!el || el.hidden) return null;
+  const vw=window.innerWidth, vh=window.innerHeight;
+  const baseW=Math.max(180, Math.min(560, vw-20));
+  const mc=examTipBoxRect('missionCard');
+  // 우측 세로 열(버튼줄·트립미터·전광판·보조브레이크)의 왼쪽 경계
+  let rcLeft=vw;
+  for(const id of ['topBtns','gaugeBox','examBoard','techPad']){ const r=examTipBoxRect(id); if(r) rcLeft=Math.min(rcLeft, r.left); }
+  let top=10, maxW=baseW, leftPct=50;
+  const gap=Math.floor(rcLeft-(mc?mc.right:0));
+  if(mc && gap>=232){
+    // 와이드: 상단 좌우 패널 사이 빈 가운데 틈에 상단 중앙으로
+    TIP.center=Math.round((mc.right+rcLeft)/2); maxW=Math.min(560, gap-20); top=10;
+    el.style.left=TIP.center+'px';
+  } else {
+    // 모바일·폴드: 상단 HUD 열 바로 아래 중앙 (미션카드·전광판·후방캠 PiP를 절대 안 가림)
+    TIP.center=null; el.style.left=leftPct+'%';
+    top=8;
+    for(const id of ['missionCard','gaugeBox','examBoard','topBtns','rearCam']){ const r=examTipBoxRect(id); if(r) top=Math.max(top, Math.round(r.bottom)+8); }
+  }
+  el.style.maxWidth=maxW+'px'; el.style.top=top+'px';
+  let r=el.getBoundingClientRect();
+  // 우측 보조브레이크 버튼(리타더·T-브레이크)과 겹치면 중앙 정렬을 유지한 채 폭을 줄여 비킨다
+  const tp=examTipBoxRect('techPad');
+  if(tipOverlap(r, tp)){
+    const half=Math.floor(tp.left-8-TIP.center);
+    if(half>=110){ el.style.maxWidth=(half*2)+'px'; r=el.getBoundingClientRect(); }
+    if(tipOverlap(r, tp)){ el.style.top=(Math.round(tp.bottom)+8)+'px'; el.style.maxWidth=baseW+'px'; r=el.getBoundingClientRect(); }
+  }
+  return {top:Math.round(r.top), left:Math.round(r.left), w:Math.round(r.width), h:Math.round(r.height), maxW};
+}
+function tipNum(ph){ return ['①','②','③','④','⑤','⑥','⑦'][ph] || String(ph+1); }
+function examTipApply(){
+  if(!EXAM.active || EXAM.done || !EXAM.course){ examTipHide(); return; }
+  const c=EXAM.course;
+  const list=EXAM_TIPS[c.key];
+  if(!list || !list.length){ examTipHide(); return; }
+  const ph=Math.min(EXAM.phase, (c.phases?c.phases.length:list.length)-1);
+  const tip=list[Math.min(ph, list.length-1)];
+  const key=(EXAM.mode||'')+'|'+EXAM.stageIdx+'|'+c.key+'|'+ph;
+  const el=$('exTip'); if(!el || !tip) return;
+  if(key!==TIP.key){
+    TIP.key=key;
+    const num=$('exTipNum'); if(num) num.textContent=tip.n||tipNum(ph);
+    const mn=$('exTipMain'); if(mn) mn.textContent=tip.t;
+    const ctl=$('exTipCtl');
+    if(ctl){ ctl.innerHTML=''; for(const k of (tip.k||[])){ const s=document.createElement('span'); s.className='xt-k'; s.textContent=k; ctl.appendChild(s); } }
+    el.classList.toggle('amber', !!tip.a);
+    el.hidden=false;
+    el.classList.remove('show','pop'); void el.offsetWidth; el.classList.add('show','pop');
+    buildCtlHL(tip.hl||[], !!tip.a);
+    sound.ensure(); sound.resume(); sound.tipCue();
+    if(game.vibrate) haptic(16,'examTip');
+  }
+  layoutExamTip();
+}
+/* 바닥 포인트 마커 링 — 현재 단계의 다음 체크포인트를 시안(전진)/앰버(후진) 펄스로 표시 */
+const PNT={ group:null, mats:[], cyHex:0x38BDF8, amHex:0xF59E0B, t:0 };
+function buildExamPointMark(){
+  const g=new THREE.Group(); g.visible=false; scene.add(g);
+  const mk=(op)=>{ const m=new THREE.MeshBasicMaterial({color:0x38BDF8, transparent:true, opacity:op, depthWrite:false, side:THREE.DoubleSide, toneMapped:false, fog:false}); PNT.mats.push({m, base:op}); return m; };
+  const r1=new THREE.Mesh(new THREE.RingGeometry(1.22,1.60,48), mk(0.8)); r1.rotation.x=-Math.PI/2; r1.position.y=0.13; r1.renderOrder=2; g.add(r1);
+  const r2=new THREE.Mesh(new THREE.RingGeometry(1.95,2.06,48), mk(0.4)); r2.rotation.x=-Math.PI/2; r2.position.y=0.13; r2.renderOrder=2; g.add(r2);
+  const dot=new THREE.Mesh(new THREE.CircleGeometry(0.4,24), mk(0.28)); dot.rotation.x=-Math.PI/2; dot.position.y=0.125; dot.renderOrder=2; g.add(dot);
+  PNT.group=g;
+}
+function updateExamPointMark(dt){
+  const g=PNT.group; if(!g) return;
+  if(!EXAM.active || EXAM.done || !EXAM.course || !EXAM.course.nav){ if(g.visible) g.visible=false; return; }
+  const tgt=EXAM.course.nav(EXAM); if(!tgt){ g.visible=false; return; }
+  const amber=!!(tgt.rev || ctrl.gear==='R');
+  PNT.t+=dt;
+  const pulse=1+0.10*Math.sin(PNT.t*5.2);
+  const hy=examHeightAt(tgt.x, tgt.z).y;
+  g.visible=true; g.position.set(tgt.x, hy, tgt.z); g.scale.set(pulse,1,pulse);
+  const k=0.74+0.26*Math.sin(PNT.t*5.2);
+  for(const o of PNT.mats){ o.m.color.setHex(amber?PNT.amHex:PNT.cyHex); o.m.opacity=clamp(o.base*k, 0, 1); }
+}
+function examOverlayTick(dt){
+  TIP.hlT+=dt; if(TIP.hlT>0.25){ TIP.hlT=0; syncCtlHL(); }
+  TIP.ptT+=dt; if(TIP.ptT>0.5){ TIP.ptT=0; const el=$('exTip'); if(el && !el.hidden) layoutExamTip(); }
 }
 
 /* ============================================================
@@ -5798,15 +6026,13 @@ function exSign(title, sub, x, z, ry, w, h){
 
 function buildCourseZ(g){
   const c=COU.z, ox=c.ox, oz=c.oz;
-  // 경계 검지선 (노란 실선 13cm) — 안쪽 모퉁이는 반경 1.5m 원호
+  // 경계 검지선 (노란 실선 13cm) — v2.2: 안쪽 모퉁이 2곳 모두 깔끔한 90° 직각(둥근 호 제거) · 접촉 판정도 직각과 100% 일치
   exLineSeg(g,-52,238.35,-38,238.35,0.13,EX_MAT.yellow); exContact('z',-52,238.35,-38,238.35);
-  exLineSeg(g,-38,238.35,-38,221.85,0.13,EX_MAT.yellow); exContact('z',-38,238.35,-38,221.85);
-  exArc(g,-39.5,221.85,1.5,0,Math.PI/2,5,0.13,EX_MAT.yellow); exContactArc('z',-39.5,221.85,1.5,0,Math.PI/2,5);
-  exLineSeg(g,-39.5,223.35,-27,223.35,0.13,EX_MAT.yellow); exContact('z',-39.5,223.35,-27,223.35);
+  exLineSeg(g,-38,238.35,-38,223.35,0.13,EX_MAT.yellow); exContact('z',-38,238.35,-38,223.35);
+  exLineSeg(g,-38,223.35,-27,223.35,0.13,EX_MAT.yellow); exContact('z',-38,223.35,-27,223.35);
   exLineSeg(g,-27,218.65,-42.7,218.65,0.13,EX_MAT.yellow); exContact('z',-27,218.65,-42.7,218.65);
-  exLineSeg(g,-42.7,218.65,-42.7,232.15,0.13,EX_MAT.yellow); exContact('z',-42.7,218.65,-42.7,232.15);
-  exArc(g,-41.2,232.15,1.5,Math.PI/2,Math.PI,5,0.13,EX_MAT.yellow); exContactArc('z',-41.2,232.15,1.5,Math.PI/2,Math.PI,5);
-  exLineSeg(g,-41.2,233.65,-52,233.65,0.13,EX_MAT.yellow); exContact('z',-41.2,233.65,-52,233.65);
+  exLineSeg(g,-42.7,218.65,-42.7,233.65,0.13,EX_MAT.yellow); exContact('z',-42.7,218.65,-42.7,233.65);
+  exLineSeg(g,-42.7,233.65,-52,233.65,0.13,EX_MAT.yellow); exContact('z',-42.7,233.65,-52,233.65);
   // 출입구 6.0m 표시 (양쪽 입구)
   exLineSeg(g,-54,233,-52,233,0.13,EX_MAT.yellow); exLineSeg(g,-54,239,-52,239,0.13,EX_MAT.yellow);
   exLineSeg(g,-27,218, -25,218,0.13,EX_MAT.yellow); exLineSeg(g,-27,224, -25,224,0.13,EX_MAT.yellow);
@@ -6261,6 +6487,8 @@ function renderLicense(){
 function resetExamScene(){
   EXAM.active=false; EXAM.mode=null; EXAM.def=null; EXAM.course=null; EXAM.done=false; EXAM.passed=null; EXAM.hazard=false;
   const eb=$('examBoard'); if(eb) eb.hidden=true;
+  examTipHide();
+  if(PNT.group) PNT.group.visible=false;
   if(truck.model) truck.model.root.visible=true;
   if(tractor.model) tractor.model.root.visible=true;
   if(trailer.model) trailer.model.root.visible=true;
@@ -6353,9 +6581,22 @@ function setupExamStage(idx){
   updateExamSignal();
   updateExamBoard(); updateHUD(true);
 }
-function exitExam(){
-  sound.click();
+/* v2.2 — 어디서든 1탭으로 타이틀 복귀: 부저·타이머·후방캠·경보·강조링·팁 캡슐 깔끔하게 정지 */
+function exitToTitle(){
+  sound.ensure(); sound.resume(); sound.click();
+  hideToast();
+  wheel.deg=0;
+  // 후방캠 PiP · 면허시험 조작 안내(팁 캡슐·강조링·바닥 링) 즉시 정리
+  rear.hiddenByUser=false; rear.visible=false; rear.drawing=false;
+  const rc=$('rearCam'); if(rc) rc.hidden=true;
+  examTipHide();
+  if(PNT.group) PNT.group.visible=false;
   showTitle();
+  setGear('D', true);
+  sound.update(0, {rpm:0.1, reverse:false, pouring:0, hydraulic:0, rough:0, rain:0, retarder:0});
+}
+function exitExam(){
+  exitToTitle();
 }
 function examCoupleToggle(){
   if(!EXAM.active || EXAM.mode!=='large_trailer') return;
@@ -6619,6 +6860,7 @@ function updateExamBoard(){
   }
   const md=$('exMode'); if(md) md.textContent=def.name;
   const ps=$('exPass'); if(ps) ps.textContent='/ 합격 '+def.pass;
+  examTipApply();
 }
 
 
@@ -6836,6 +7078,8 @@ function frame(now){
   updateParticles(dt);
   updateMarkers(dt);
   updateNavArrows(dt);
+  updateExamPointMark(dt);
+  examOverlayTick(dt);
   updateCamera(dt);
   updateRain(dt);
   renderer.render(scene, camera);
@@ -6863,6 +7107,7 @@ function onResize(){
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 1.6));
   renderer.setSize(w, h, false);
   camera.aspect=w/Math.max(1,h); camera.updateProjectionMatrix();
+  try{ const el=$('exTip'); if(el && !el.hidden) layoutExamTip(); syncCtlHL(); }catch(e){}
 }
 window.addEventListener('resize', onResize);
 window.addEventListener('orientationchange', ()=>setTimeout(onResize, 150));
@@ -6886,9 +7131,10 @@ $('licenseList').addEventListener('click', (e)=>{
 $('tSound').addEventListener('click', ()=>{ toggleSound(); });
 $('tSettings').addEventListener('click', ()=>{ sound.ensure(); sound.resume(); openSettings(); });
 $('menuBtn').addEventListener('click', ()=>{ sound.ensure(); sound.resume(); openSettings(); });
+$('btnExit').addEventListener('click', ()=>{ exitToTitle(); });
 $('setClose').addEventListener('click', closeSettings);
 $('setResume').addEventListener('click', closeSettings);
-$('setTitleBtn').addEventListener('click', ()=>{ closeSettings(); showTitle(); });
+$('setTitleBtn').addEventListener('click', ()=>{ closeSettings(); exitToTitle(); });
 $('setSound').addEventListener('click', ()=>{ toggleSound(); });
 $('setVibrate').addEventListener('click', ()=>{ toggleVibrate(); });
 $('setCam').addEventListener('click', (e)=>{ const b=e.target.closest('button[data-cam]'); if(b) { setCamMode(Number(b.dataset.cam)); sound.click(); } });
@@ -6940,7 +7186,7 @@ function syncFullBtn(){
   const b=$('btnFull'); if(!b) return;
   b.classList.toggle('on', on);
   b.setAttribute('aria-pressed', on?'true':'false');
-  $('fullLbl').textContent = on ? '나가기' : '전체';
+  $('fullLbl').textContent = on ? '창모드' : '전체';
 }
 document.addEventListener('fullscreenchange', syncFullBtn);
 document.addEventListener('webkitfullscreenchange', syncFullBtn);
@@ -6994,7 +7240,7 @@ const ldTasks=[
   ['면허시험장 건설', ()=>{
     bus.model=buildBusModel(); bus.root=bus.model.root;
     exSmall.tow=buildSmallTowModel(); exSmall.tra=buildSmallTrailerModel();
-    buildExamWorld(); buildNavArrows(); resetExamScene();
+    buildExamWorld(); buildNavArrows(); buildExamPointMark(); resetExamScene();
   }],
   ['현장 개방 준비', ()=>{ readSaves(); updateStatsUI(); renderMissions(); renderLicense(); setupShowcase(); onResize(); }],
 ];
@@ -7233,7 +7479,19 @@ window.__hf={
   setOrbit(o){ o=o||{}; if(typeof o.orbitYaw==='number') cam.orbitYaw=o.orbitYaw; if(typeof o.pitch==='number') cam.pitch=o.pitch; if(typeof o.dist==='number') cam.dist=o.dist; cam.snap=true; return true; },
   navInfo(){ return navInfo(); },
   _dbg:{ get scene(){return scene;}, get camera(){return camera;}, get renderer(){return renderer;}, get rendererCfg(){return rendererCfg;} },
-  version:'hf-2.1.0'
+  version:'hf-2.2.0',
+  tipInfo(){ const el=$('exTip'), hl=$('ctlHL'); const r=(el && !el.hidden)?el.getBoundingClientRect():null;
+    const rings=hl?[...hl.children].filter(x=>x.style.display!=='none').map(x=>{ const b=x.getBoundingClientRect(); return {for:x.dataset.for, x:Math.round(b.left), y:Math.round(b.top), w:Math.round(b.width), h:Math.round(b.height), amber:x.classList.contains('amber')}; }):[];
+    return { visible:!!(el && !el.hidden && el.classList.contains('show')), key:TIP.key, num:el?$('exTipNum').textContent:null, main:el?$('exTipMain').textContent:null,
+      ctl:el?[...$('exTipCtl').children].map(x=>x.textContent):[], amber:!!(el&&el.classList.contains('amber')),
+      rect: r?{left:Math.round(r.left), top:Math.round(r.top), right:Math.round(r.right), bottom:Math.round(r.bottom), w:Math.round(r.width), h:Math.round(r.height)}:null,
+      rings, tipCues:sound.stats.tipCues||0,
+      pointMark:{visible:!!(PNT.group&&PNT.group.visible), x:PNT.group?+PNT.group.position.x.toFixed(2):null, z:PNT.group?+PNT.group.position.z.toFixed(2):null, amber:PNT.mats.length?PNT.mats[0].m.color.getHex()===PNT.amHex:false, opacity:PNT.mats.length?+PNT.mats[0].m.opacity.toFixed(2):null} }; },
+  exitToTitle(){ exitToTitle(); return game.screen; },
+  screen(){ return game.screen; },
+  examContacts(key){ return (EX_CONTACTS[key]||[]).map(s=>s.slice()); },
+  examArcs(){ return Object.keys(EX_CONTACTS).map(k=>({key:k, diagonal:EX_CONTACTS[k].filter(s=>Math.abs(s[2]-s[0])>0.001 && Math.abs(s[3]-s[1])>0.001).length, segs:EX_CONTACTS[k].length})); },
+  signInfo(){ const out=[]; scene.traverse(o=>{ if(!(o.userData && o.userData.isSignPost)) return; const planes=[]; o.traverse(c=>{ if(c.isMesh && c.geometry && c.geometry.type==='PlaneGeometry' && c.material && c.material.map && c.material.map.image){ planes.push({rotY:+c.rotation.y.toFixed(3), side:c.material.side===THREE.DoubleSide?'double':(c.material.side===THREE.BackSide?'back':'front'), z:+c.position.z.toFixed(3), w:+c.geometry.parameters.width.toFixed(2), h:+c.geometry.parameters.height.toFixed(2)}); } }); out.push({x:+o.position.x.toFixed(2), z:+o.position.z.toFixed(2), ry:+o.rotation.y.toFixed(2), planes}); }); return out; }
 };
 
 // fps meter for diagnostics
