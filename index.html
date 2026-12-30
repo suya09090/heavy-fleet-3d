@@ -399,6 +399,17 @@ body.guard-debug #controls .ctrlGuard{display:block;background:rgba(56,189,248,.
   display:flex;align-items:center;justify-content:center;box-shadow:0 0 10px rgba(245,158,11,.35);}
 #toastMsg{min-width:0;}
 
+/* ---------- v3.1 코스 이탈 과태료 경고 토스트 (좌상단 반투명 · 차량 중앙 침범 금지) ---------- */
+#penToast{position:fixed;left:10px;top:120px;z-index:72;max-width:min(240px,calc(100vw - 20px));
+  padding:7px 12px 7px 9px;border-radius:12px;background:rgba(127,29,29,var(--hud-alpha));
+  border:1px solid rgba(248,113,113,.85);border-left:4px solid #F87171;color:#FEE2E2;
+  font-size:12.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em;text-align:left;
+  box-shadow:0 8px 22px rgba(2,6,23,.55);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+  opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .16s, transform .16s;white-space:nowrap;}
+#penToast.show{opacity:1;transform:translateY(0);}
+#penToast .pt-ic{color:#FCA5A5;margin-right:2px;}
+@media (max-width:440px){#penToast{font-size:11.5px;padding:6px 10px 6px 8px;}}
+
 /* ---------- 모달 ---------- */
 .modal{position:fixed;inset:0;z-index:60;background:rgba(3,8,14,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
   display:flex;align-items:center;justify-content:center;padding:16px;}
@@ -1095,6 +1106,9 @@ body.exam-rear #hudLeft{gap:0;}
 <!-- 중앙 알림 토스트 -->
 <div id="toast" role="status" aria-live="polite"><span class="toast-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="12" height="14" rx="2.5"/><path d="M9 4l1.4-1.8M12 7V3.2"/><path d="M9.5 11.5h5M9.5 15h5"/></svg></span><span id="toastMsg"></span></div>
 
+<!-- v3.1 코스 이탈 과태료 경고 토스트 (좌상단 · 차량 중앙 금지) -->
+<div id="penToast" role="alert" aria-live="assertive"><span id="penToastMsg">⚠ 코스 이탈! 과태료 -2만 원</span></div>
+
 <!-- v3.0 — 첫 접속 기사님 별명 등록 -->
 <div id="nickModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="nickTitle">
   <div class="card reg-card">
@@ -1225,31 +1239,47 @@ function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.im
 /* ============================================================
    WORLD CONFIG
 ============================================================ */
+/* v3.1 — 배차 미션 현장·도로 코스 1.5× 확장(면허시험장 z 198..318 은 실물 규격 그대로 유지!)
+   중심(0,0) 기준으로 시설·체크포인트·도로 중심선 좌표를 정확히 1.5×(=SITE_SCALE) 확장.
+   패드·건물·크레인·차량 크기와 구역 반경(성토장 r, 타설 r)은 실차 비율 유지 — 배치 간격과 도로 길이만 확장.
+   새 연결로(roadC 타설 분기 · roadD 사무실 · roadE 주차장↔화물 · roadF 호퍼 패드 진입 스텁)로
+   모든 작업 패드가 흙밭 횡단 없이 도로와 이어진다. */
+const SITE_SCALE=1.5;
 const W={
-  fenceX:60, fenceZ:44,
-  hill:{x:24,z:2,rx:12,rz:11,h:1.5},
-  hopper:{x:-31.4,z:-20},
-  spawnTruck:{x:-36,z:-20,h:0},
-  unload:{x:28,z:24,r:13},
-  mound:{x:35,z:27},
-  cargoBay:{x:-14,z:12, stackZ:16.6},
-  spawnRig:{x:-30,z:12,h:0},
-  pad:{x:40,z:-13,w:30,d:22},           // 납품 패드 x 25..55, z -24..-2
-  dockPark:{x:44.0,z:-10, tolX:3.4, tolZ:2.5, tolH:0.2},
-  bayRect:{x0:38,x1:51.5,z0:-14,z1:-6},
-  dockFaceX:52.5,
-  deckX0:25, deckX1:53, deckZ0:-23, deckZ1:-3,   // 도착 판정 영역
-  roadA:[[-20,-20],[-6,-20],[4,-14],[10,0],[14,12],[20,18],[28,24]],
-  roadB:[[-8,12],[4,13],[14,10],[22,4],[30,-2],[40,-6],[47,-13],[46,-22]],
+  fenceX:90, fenceZ:66,
+  hill:{x:36,z:3,rx:18,rz:16.5,h:1.5},
+  hopper:{x:-47.1,z:-30},
+  spawnTruck:{x:-54,z:-30,h:0},
+  unload:{x:42,z:36,r:13},
+  mound:{x:49,z:39.5},
+  cargoBay:{x:-21,z:18, stackZ:22.6},
+  spawnRig:{x:-45,z:18,h:0},
+  pad:{x:60,z:-19.5,w:30,d:22},         // 납품 패드 x 45..75, z -30.5..-8.5
+  dockPark:{x:66.0,z:-15, tolX:3.4, tolZ:2.5, tolH:0.2},
+  bayRect:{x0:58,x1:71.5,z0:-20.5,z1:-12.5},
+  dockFaceX:74.5,
+  deckX0:45, deckX1:73, deckZ0:-29.5, deckZ1:-9.5,   // 도착 판정 영역 (패드 내부)
+  roadA:[[-30,-30],[-9,-30],[6,-21],[15,0],[21,18],[30,27],[42,36]],                    // 토사 메인 루프 (v3.0 ×1.5)
+  roadB:[[-12,18],[6,19.5],[21,15],[33,6],[45,-3],[60,-9],[70.5,-19.5],[69,-33]],        // 화물→납품 S자 진입로 (v3.0 ×1.5)
+  roadC:[[42,36],[36.5,40.5],[31.5,44.5],[22.5,49.5]],                                   // v3.1 타설 구역 분기로 (성토장 → 타설 패드)
+  roadD:[[-72,24],[-72,36.5]],                                                          // v3.1 사무실 연결로
+  roadE:[[-59,18],[-37,18]],                                                            // v3.1 주차장↔화물 상차장 연결로(램프·트레일러 대기)
+  roadF:[[-35.7,-30],[-30,-30]],                                                        // v3.1 호퍼 패드 진입 스텁 (패드 안 1.6m 겹침)
   DECK_Y:1.0,
   rampLen:4.9,
   rampEnd:-11.3,        // 트레일러 로컬 x: 램프 끝 (덱 뒤 -6.5, 램프 길이 4.8)
   kingpinX:5.6, hitchX:-0.25, axleMid:-3.9, lts:9.5,
-  truckSpawnM5:{x:-47,z:12,h:0},
+  truckSpawnM5:{x:-70.5,z:18,h:0},
   truckRideX:-0.2,      // 덤프트럭이 트레일러 데크에 고정되는 로컬 x
-  pour:{x:15,z:33,r:9},                 // v2.0 콘크리트 타설 구역
-  mixerSpawn:{x:-42,z:-20,h:0},         // v2.0 레미콘 믹서트럭 시작점(호퍼 패드 위)
+  pour:{x:22.5,z:49.5,r:9},             // v2.0 콘크리트 타설 구역
+  mixerSpawn:{x:-57.7,z:-30,h:0},       // v2.0 레미콘 믹서트럭 시작점(호퍼 패드 위)
+  parking:{x:-69,z:19.5},               // v3.1 주차 패드 중심 (v3.0 -46,13 ×1.5)
+  office:{x:-72,z:37.5},                // v3.1 사무실 (v3.0 -49,31 → 주차 패드 기준 오프셋 유지)
+  mixerIdle:{x:-77,z:21,h:0},           // v3.1 대기 중 믹서트럭 자리
+  rampMark:{x:-56.6,z:18},              // v3.1 [램프 내리기] 상차 지점 = 대기 트레일러 램프 끝 (spawnRig.x - 11.6)
 };
+/* v3.1 — 확장된 울타리(W.fenceX 90, W.fenceZ 66) 안쪽 차량 경계 (v3.0 ±58/±42 → ×1.5) */
+const BOUND={ truck:{x:W.fenceX-2, z:W.fenceZ-2}, tractor:{x:W.fenceX-2.5, z:W.fenceZ-2.5}, trailer:{x:W.fenceX-3, z:W.fenceZ-3} };
 function groundH(x,z){
   const dx=(x-W.hill.x)/W.hill.rx, dz=(z-W.hill.z)/W.hill.rz;
   const r2=dx*dx+dz*dz;
@@ -1258,10 +1288,12 @@ function groundH(x,z){
   return W.hill.h*t*t;
 }
 const OBST=[
-  {x:-33.5,z:-23.4,r:0.75},{x:-33.5,z:-16.6,r:0.75},{x:-29.3,z:-23.4,r:0.75},{x:-29.3,z:-16.6,r:0.75},
-  {x:-15.8,z:4.6,r:0.65},{x:-12.2,z:4.6,r:0.65},{x:-15.8,z:19.4,r:0.65},{x:-12.2,z:19.4,r:0.65},
-  {x:-52,z:-34,r:5.4},{x:35,z:27,r:5.2},
-  {x:-49,z:31,r:5.4},{x:-39,z:17.5,r:2.4},
+  // 호퍼 포털 기둥 (W.hopper 기준 ±2.1, ±3.4)
+  {x:-49.2,z:-33.4,r:0.75},{x:-49.2,z:-26.6,r:0.75},{x:-45.0,z:-33.4,r:0.75},{x:-45.0,z:-26.6,r:0.75},
+  // 크레인 갠트리 기둥 (W.cargoBay 기준 ±1.8, ±7.4)
+  {x:-22.8,z:10.6,r:0.65},{x:-19.2,z:10.6,r:0.65},{x:-22.8,z:25.4,r:0.65},{x:-19.2,z:25.4,r:0.65},
+  {x:-67.7,z:-44,r:5.4},{x:49,z:39.5,r:5.2},
+  {x:-72,z:37.5,r:5.4},{x:-62,z:24,r:2.4},
 ];
 const PAINT={
   yellow:{name:'노랑',hex:0xf4b11c},
@@ -1764,7 +1796,7 @@ let renderer=null, rendererCfg='';
 if(!renderer) return;
 
 const scene=new THREE.Scene();
-scene.fog=new THREE.Fog(0xcfe6fb, 120, 340);
+scene.fog=new THREE.Fog(0xcfe6fb, 150, 460);
 const camera=new THREE.PerspectiveCamera(54, 1, 0.1, 900);
 
 const hemi=new THREE.HemisphereLight(0xc4e4ff, 0x8a6b46, 1.1);
@@ -1772,9 +1804,9 @@ scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff1d6, 2.55);
 sun.position.set(62, 86, 46);
 sun.castShadow=true;
-sun.shadow.mapSize.set(1024,1024);
-sun.shadow.camera.left=-80; sun.shadow.camera.right=80;
-sun.shadow.camera.top=80; sun.shadow.camera.bottom=-80;
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-112; sun.shadow.camera.right=112;
+sun.shadow.camera.top=112; sun.shadow.camera.bottom=-112;
 sun.shadow.camera.near=20; sun.shadow.camera.far=240;
 sun.shadow.bias=-0.0007; sun.shadow.normalBias=0.045;
 scene.add(sun); scene.add(sun.target);
@@ -1914,9 +1946,9 @@ function buildGround(){
   const grassMat=new THREE.MeshStandardMaterial({map:TEX.grass, roughness:.95});
   const grass=new THREE.Mesh(new THREE.PlaneGeometry(760,760), grassMat);
   grass.rotation.x=-Math.PI/2; grass.position.y=-0.05; grass.receiveShadow=true; scene.add(grass);
-  // site dirt
-  const siteMat=new THREE.MeshStandardMaterial({map:repTex(TEX.dirt, 140/4.2, 100/4.2), roughness:.95});
-  const site=new THREE.Mesh(new THREE.PlaneGeometry(140,100), siteMat);
+  // site dirt (v3.1 — 1.5× 확장: 210×150)
+  const siteMat=new THREE.MeshStandardMaterial({map:repTex(TEX.dirt, 210/4.2, 150/4.2), roughness:.95});
+  const site=new THREE.Mesh(new THREE.PlaneGeometry(210,150), siteMat);
   site.rotation.x=-Math.PI/2; site.position.y=0.0; site.receiveShadow=true; scene.add(site);
 
   // hill mound (matches groundH)
@@ -1996,18 +2028,19 @@ function addSignPost(tex, x, z, ry, w, h, poleH){
 }
 
 function buildSite(){
-  // ---- roads
-  const rA=buildRoad(W.roadA, 7.6, TEX.road, 0.105);
-  const rB=buildRoad(W.roadB, 7.8, TEX.road, 0.105);
-  world.roadA=rA; world.roadB=rB;
+  // ---- roads (v3.1 — 도로 길이 1.5× + 새 분기/연결로 C·D·E·F)
+  for(const k of ROAD_KEYS){
+    const r=buildRoad(W['road'+k], ROAD_W[k], TEX.road, 0.105);
+    world['road'+k]=r;
+  }
 
   // ---- pads
   addPad(W.hopper.x, W.hopper.z, 26, 12, TEX.concrete, 8, 4);          // hopper pad
   addPad(W.cargoBay.x, W.cargoBay.z, 32, 16, TEX.concrete, 10, 5);     // cargo bay pad
   addPad(W.pad.x, W.pad.z, W.pad.w, W.pad.d, TEX.concrete, 10, 7);     // delivery pad
-  addPad(-46, 13, 20, 13, TEX.concrete, 6, 4);                         // parking
-  addPad(-12, 25.5, 30, 11, TEX.concrete, 9, 3.4);                     // storage yard
-  addPad(-49, 31, 12, 8, TEX.concrete, 4, 2.6);                        // office
+  addPad(W.parking.x, W.parking.z, 20, 13, TEX.concrete, 6, 4);        // parking
+  addPad(W.cargoBay.x+2, W.cargoBay.z+13.5, 30, 11, TEX.concrete, 9, 3.4); // storage yard
+  addPad(W.office.x, W.office.z, 12, 8, TEX.concrete, 4, 2.6);         // office
   addPad(W.pour.x, W.pour.z, 18, 10, TEX.concrete, 6, 3.5);             // v2.0 콘크리트 타설 구역
   // unload dirt circle
   const ug=new THREE.CircleGeometry(W.unload.r, 44);
@@ -2018,16 +2051,16 @@ function buildSite(){
   addDecal(TEX.decalHopper, W.hopper.x+0.3, W.hopper.z, 11.5, 5.6, 0, 0.07);
   addDecal(TEX.decalCargo, W.cargoBay.x, W.cargoBay.z, 17, 6.2, 0, 0.07);
   addDecal(TEX.decalUnload, W.unload.x, W.unload.z, 18, 9, 0, 0.075);
-  addDecal(TEX.decalDelivery, 31, -19.5, 9, 3.6, 0, 0.07);
-  addDecal(TEX.decalDock, 44.3, -10, 13.6, 7.6, 0, 0.08);
-  addDecal(TEX.decalParking, -46, 13, 18, 11.5, 0, 0.07);
+  addDecal(TEX.decalDelivery, W.dockPark.x-13, W.dockPark.z-9.5, 9, 3.6, 0, 0.07);
+  addDecal(TEX.decalDock, W.dockPark.x+0.3, W.dockPark.z, 13.6, 7.6, 0, 0.08);
+  addDecal(TEX.decalParking, W.parking.x, W.parking.z, 18, 11.5, 0, 0.07);
   addDecal(TEX.decalPour, W.pour.x, W.pour.z, 15, 8, 0, 0.075);
 
   // ---- signs
-  addSignPost(TEX.signHopper, -38.5, -25.5, 0.75, 4.0, 1.25, 3.2);
-  addSignPost(TEX.signUnload, 37.2, 33.6, -0.7, 4.0, 1.25, 3.2);
-  addSignPost(TEX.signCargo, -21.5, 18.6, 0.55, 4.2, 1.25, 3.4);
-  addSignPost(TEX.signPark, -48.5, 6.5, 0.25, 3.6, 1.15, 3.0);
+  addSignPost(TEX.signHopper, W.hopper.x-7.1, W.hopper.z-5.5, 0.75, 4.0, 1.25, 3.2);
+  addSignPost(TEX.signUnload, W.unload.x+9.2, W.unload.z+9.6, -0.7, 4.0, 1.25, 3.2);
+  addSignPost(TEX.signCargo, W.cargoBay.x-7.5, W.cargoBay.z+6.6, 0.55, 4.2, 1.25, 3.4);
+  addSignPost(TEX.signPark, W.parking.x-2.5, W.parking.z-6.5, 0.25, 3.6, 1.15, 3.0);
   addSignPost(TEX.signPour, W.pour.x-9.6, W.pour.z+5.6, -0.5, 4.0, 1.25, 3.2);
 
   buildHopper();
@@ -2052,8 +2085,8 @@ function buildSiteLights(){
     c.fillStyle=grd; c.fillRect(0,0,w,h);
   });
   const defs=[
-    {x:-26.2,z:-27.2,h:7.2,ry:0.6}, {x:-7.5,z:-6.2,h:7.2,ry:2.0}, {x:24.5,z:-24.2,h:7.2,ry:0.4},
-    {x:6.0,z:26.0,h:7.2,ry:2.6}, {x:24.0,z:39.5,h:7.4,ry:3.6}, {x:-52.0,z:5.2,h:7.0,ry:0.2}, {x:42.0,z:-26.4,h:7.2,ry:1.1},
+    {x:W.hopper.x+5.2,z:W.hopper.z-7.2,h:7.2,ry:0.6}, {x:-11.25,z:-9.3,h:7.2,ry:2.0}, {x:W.pad.x-15.5,z:W.pad.z-11.2,h:7.2,ry:0.4},
+    {x:9,z:39,h:7.2,ry:2.6}, {x:W.unload.x-4,z:W.unload.z+15.5,h:7.4,ry:3.6}, {x:W.parking.x-6,z:W.parking.z-7.8,h:7.0,ry:0.2}, {x:W.pad.x+2,z:W.pad.z-13.4,h:7.2,ry:1.1},
   ];
   for(const d of defs){
     const lg=new THREE.Group(); lg.position.set(d.x,0,d.z); lg.rotation.y=d.ry; g.add(lg);
@@ -2067,7 +2100,7 @@ function buildSiteLights(){
     world.lamps.push({g:lg, spr, spr2, head});
   }
   // 투광등(타설 구역·호퍼) — 야간에만 켜지는 포인트 라이트
-  for(const [x,y,z,col] of [[W.pour.x-1,6.4,W.pour.z+1,0xffdca0],[W.hopper.x,5.4,W.hopper.z,0xffdca0],[14,8.2,10,0xffe6c0]]){
+  for(const [x,y,z,col] of [[W.pour.x-1,6.4,W.pour.z+1,0xffdca0],[W.hopper.x,5.4,W.hopper.z,0xffdca0],[21,8.2,15,0xffe6c0]]){
     const pl=new THREE.PointLight(col, 0, 46, 1.4);
     pl.position.set(x,y,z); pl.visible=false; scene.add(pl); world.envLights.push(pl);
   }
@@ -2149,13 +2182,13 @@ function buildHopper(){
   const bc=cy(0.12,0.15,0.22,M.beacon,2.1,7.05,3.4,g,10); bx(0.32,0.08,0.32,M.dark,2.1,6.92,3.4,g);
   world.beacons.push(bc.material);
 
-  // ---- dirt supply mound + conveyor
-  const m1=new THREE.Mesh(new THREE.SphereGeometry(5.2,18,12), M.moundDirt); m1.scale.set(1.05,0.62,0.95); m1.position.set(-52,0.2,-34); m1.castShadow=true; m1.receiveShadow=true; scene.add(m1);
-  const m2=new THREE.Mesh(new THREE.SphereGeometry(3.4,14,10), M.dirt); m2.scale.set(1.0,0.66,0.9); m2.position.set(-47.5,0.2,-31.5); m2.castShadow=true; scene.add(m2);
-  for(let i=0;i<5;i++){ const r=new THREE.Mesh(new THREE.DodecahedronGeometry(0.5+((i*37)%10)/20), M.rock); r.position.set(-49+((i*53)%9)-4, 0.3, -35+((i*29)%7)); r.rotation.set(i,i*2,0); r.castShadow=true; scene.add(r); }
+  // ---- dirt supply mound + conveyor (v3.1 — 호퍼 기준 상대 위치 유지)
+  const m1=new THREE.Mesh(new THREE.SphereGeometry(5.2,18,12), M.moundDirt); m1.scale.set(1.05,0.62,0.95); m1.position.set(W.hopper.x-20.6,0.2,W.hopper.z-14); m1.castShadow=true; m1.receiveShadow=true; scene.add(m1);
+  const m2=new THREE.Mesh(new THREE.SphereGeometry(3.4,14,10), M.dirt); m2.scale.set(1.0,0.66,0.9); m2.position.set(W.hopper.x-16.1,0.2,W.hopper.z-11.5); m2.castShadow=true; scene.add(m2);
+  for(let i=0;i<5;i++){ const r=new THREE.Mesh(new THREE.DodecahedronGeometry(0.5+((i*37)%10)/20), M.rock); r.position.set(W.hopper.x-17.6+((i*53)%9), 0.3, W.hopper.z-15+((i*29)%7)); r.rotation.set(i,i*2,0); r.castShadow=true; scene.add(r); }
 
   // conveyor from mound up to bin
-  const A=new THREE.Vector3(-49.6,1.8,-32.6), B=new THREE.Vector3(-34.0,9.9,-23.2);
+  const A=new THREE.Vector3(W.hopper.x-18.2,1.8,W.hopper.z-12.6), B=new THREE.Vector3(W.hopper.x-2.6,9.9,W.hopper.z-3.2);
   const dir=B.clone().sub(A); const len=dir.length(); const mid=A.clone().add(B).multiplyScalar(0.5);
   const cv=new THREE.Group(); cv.position.copy(mid);
   cv.quaternion.setFromUnitVectors(new THREE.Vector3(1,0,0), dir.clone().normalize());
@@ -2178,7 +2211,7 @@ function buildHopper(){
 }
 
 function buildGantry(){
-  const g=new THREE.Group(); g.position.set(W.cargoBay.x, 0, 12); scene.add(g);
+  const g=new THREE.Group(); g.position.set(W.cargoBay.x, 0, W.cargoBay.z); scene.add(g);
   const y=M.yellowP;
   for(const lx of [-1.8,1.8]) for(const lz of [-7.4,7.4]){
     bx(0.5,9.0,0.5,y,lx,4.5,lz,g);
@@ -2223,7 +2256,9 @@ function buildGantry(){
 }
 
 function buildDock(){
-  const g=new THREE.Group(); scene.add(g);
+  // v3.1 — 도크 건물·문·캐노피는 후진 정렬 지점(W.dockPark) 기준 상대 위치를 그대로 유지한 채
+  //        클러스터 전체를 (v3.0 dockPark 44,-10 → 새 66,-15) 오프셋 (22,-5) 만큼 이동한다.
+  const g=new THREE.Group(); g.position.set(W.dockPark.x-44, 0, W.dockPark.z+10); scene.add(g);
   // building x 53..58.5, z -18..-2
   const wallTex=repTex(TEX.concrete, 2, 1.6);
   bx(5.4,7.0,16.0,new THREE.MeshStandardMaterial({map:wallTex, roughness:.9}),55.72,3.5,-10,g);
@@ -2257,8 +2292,8 @@ function buildDock(){
   }
 }
 function buildOfficeAndYard(){
-  // site office container
-  const g=new THREE.Group(); g.position.set(-49,0,31); scene.add(g);
+  // site office container (v3.1 — W.office, 주차 패드 기준 상대 위치 유지)
+  const g=new THREE.Group(); g.position.set(W.office.x,0,W.office.z); scene.add(g);
   bx(9.0,2.95,4.0,M.white,0,1.65,0,g);
   bx(9.3,0.24,4.3,M.blue,0,3.25,0,g);
   bx(9.0,0.42,4.0,M.blueD,0,0.35,0,g);
@@ -2273,22 +2308,23 @@ function buildOfficeAndYard(){
   bx(1.4,0.18,0.8,M.concrete,3.4,0.09,2.6,g);
 
   // fuel tank
-  const ft=new THREE.Group(); ft.position.set(-39,0,17.5); scene.add(ft);
+  const ft=new THREE.Group(); ft.position.set(W.parking.x+7,0,W.parking.z+4.5); scene.add(ft);
   const tank=cy(0.95,0.95,3.4,M.yellowP,0,1.35,0,ft,18); tank.rotation.z=Math.PI/2;
   bx(0.4,0.7,1.7,M.steelD,-1.1,0.35,0,ft); bx(0.4,0.7,1.7,M.steelD,1.1,0.35,0,ft);
   bx(0.5,0.5,0.5,M.steelD,0,1.35,0.85,ft);
   const lbl=new THREE.Mesh(new THREE.PlaneGeometry(1.6,0.6), new THREE.MeshStandardMaterial({map:makeTex(128,48,(g2,w,h)=>{ g2.fillStyle='#f5c21b'; g2.fillRect(0,0,w,h); g2.fillStyle='#15171a'; g2.font='900 30px "Black Han Sans", sans-serif'; g2.textAlign='center'; g2.textBaseline='middle'; g2.fillText('경 유', w/2, h/2+2); }), roughness:.6}));
   lbl.position.set(0,1.42,0.96); ft.add(lbl);
   // tire stack
-  const ts=new THREE.Group(); ts.position.set(-53.5,0,8.5); scene.add(ts);
+  const ts=new THREE.Group(); ts.position.set(W.parking.x-7.5,0,W.parking.z-4.5); scene.add(ts);
   for(let i=0;i<4;i++){ const t=new THREE.Mesh(new THREE.TorusGeometry(0.55,0.24,10,18),M.rubber); t.rotation.x=Math.PI/2; t.position.set((i%2)*0.12,0.25+i*0.46,0); t.castShadow=true; ts.add(t); }
   const t2=new THREE.Mesh(new THREE.TorusGeometry(0.55,0.24,10,18),M.rubber); t2.rotation.x=Math.PI/2; t2.position.set(1.35,0.25,0.35); t2.castShadow=true; ts.add(t2);
   // portable toilet
-  bx(1.5,2.4,1.5,new THREE.MeshStandardMaterial({color:0x2b79b8, roughness:.6}),-43.2,1.2,29.6); bx(1.65,0.18,1.65,new THREE.MeshStandardMaterial({color:0x1e5f96, roughness:.6}),-43.2,2.48,29.6);
-  bx(0.8,1.7,0.06,M.white,-43.2,1.15,30.37);
+  const tx=W.parking.x+2.8, tz=W.parking.z+16.6;
+  bx(1.5,2.4,1.5,new THREE.MeshStandardMaterial({color:0x2b79b8, roughness:.6}),tx,1.2,tz); bx(1.65,0.18,1.65,new THREE.MeshStandardMaterial({color:0x1e5f96, roughness:.6}),tx,2.48,tz);
+  bx(0.8,1.7,0.06,M.white,tx,1.15,tz+0.77);
 
-  // storage yard props
-  const yard=[['container',-22,25.2,0.06],['pipes',-10.6,25.6,0],['beams',-1.6,25.4,0],['transformer',-15.5,29.8,0.1]];
+  // storage yard props (v3.1 — 화물 상차장 기준 상대 위치 유지)
+  const yard=[['container',W.cargoBay.x-8,W.cargoBay.z+13.2,0.06],['pipes',W.cargoBay.x+3.4,W.cargoBay.z+13.6,0],['beams',W.cargoBay.x+12.4,W.cargoBay.z+13.4,0],['transformer',W.cargoBay.x-1.5,W.cargoBay.z+17.8,0.1]];
   for(const [type,x,z,ry] of yard){
     const c=makeCargo(type); c.group.position.set(x,0.04,z); c.group.rotation.y=ry; scene.add(c.group);
   }
@@ -2338,19 +2374,19 @@ function buildFenceAndTrees(){
   mats.forEach((m,i)=>{ dummy.position.set(m[0], 1.02, m[1]); dummy.rotation.set(0,m[2],0); dummy.scale.set(m[3],1,1); dummy.updateMatrix(); panelMesh.setMatrixAt(i,dummy.matrix); });
   panelMesh.instanceMatrix.needsUpdate=true; scene.add(panelMesh);
 
-  // banners on north fence (z=-44)
-  for(const [tex,x] of [[TEX.signSafety,-26],[TEX.signQuality,22]]){
+  // banners on north fence (z=-66)
+  for(const [tex,x] of [[TEX.signSafety,-39],[TEX.signQuality,33]]){
     const b=new THREE.Mesh(new THREE.PlaneGeometry(14,1.5), new THREE.MeshStandardMaterial({map:tex, roughness:.8}));
     b.position.set(x, 1.15, -fz+0.12); scene.add(b);
   }
 
-  // trees
-  const treePos=[[-66,-36],[-64,-8],[-66,4],[-66,24],[-30,38],[-14,39.5],[6,39.5],[24,38.5],[44,36],[55,27],[56,7],[55,-31],[34,-38],[-18,-37],[8,-37],[-70,-14],[72,-20],[70,12],[-74,20],[5,54],[-40,54],[42,54],[-70,-38],[70,38],[-8,-54],[40,-20],[58,-8]];
+  // trees (v3.1 — ×1.5 확장)
+  const treePos=[[-99,-54],[-96,-12],[-99,6],[-99,36],[-45,57],[-21,59.25],[9,59.25],[36,57.75],[66,54],[82.5,40.5],[84,10.5],[82.5,-46.5],[51,-57],[-27,-55.5],[12,-55.5],[-105,-21],[108,-30],[105,18],[-111,30],[7.5,81],[-60,81],[63,81],[-105,-57],[105,57],[-12,-81],[60,-30],[87,-12]];
   const rnd=rng(123);
   treePos.forEach((p,i)=>{
     const x=p[0], z=p[1];
-    if(x>25&&x<56&&z>-25&&z<-1) return; // 도크/패드 자리 비움
-    if(x>-42&&x<-20&&z>-27&&z<-13) return;
+    if(x>W.pad.x-15&&x<W.pad.x+16&&z>W.pad.z-12&&z<W.pad.z+12) return; // 도크/패드 자리 비움
+    if(x>W.hopper.x-10.6&&x<W.hopper.x+11.4&&z>W.hopper.z-7&&z<W.hopper.z+7) return;
     const s=0.82+rnd()*0.55;
     const g=new THREE.Group(); g.position.set(x, groundH(x,z), z); g.scale.setScalar(s);
     const trunk=cy(0.2,0.32,2.2,M.trunk,0,1.1,0,g,8);
@@ -2365,8 +2401,8 @@ function buildFenceAndTrees(){
     scene.add(g);
   });
 
-  // rocks
-  const rockPos=[[-50,-30,1.2],[-36,36,0.9],[50,38,1.1],[46,-36,0.8],[-8,-32,0.7],[10,41.4,0.8],[30,-30,0.9],[-56,16,0.7],[62,-12,1.3],[-20,-40,0.8]];
+  // rocks (v3.1 — ×1.5)
+  const rockPos=[[-75,-45,1.2],[-54,54,0.9],[75,57,1.1],[69,-54,0.8],[-12,-48,0.7],[15,62.1,0.8],[45,-45,0.9],[-84,24,0.7],[93,-18,1.3],[-30,-60,0.8]];
   rockPos.forEach((p,i)=>{ const r=new THREE.Mesh(new THREE.DodecahedronGeometry(p[2],0), M.rock); r.position.set(p[0], p[2]*0.55, p[1]); r.rotation.set(i*0.7,i*1.3,i*0.4); r.castShadow=true; r.receiveShadow=true; scene.add(r); });
 
   // traffic cones along roads and bays
@@ -2380,10 +2416,13 @@ function buildFenceAndTrees(){
       conePos.push([p.x+nx*side*off, p.z+nz*side*off]);
     }
   }
-  conesAlong(world.roadA.curve, 7.6, 8.5);
-  conesAlong(world.roadB.curve, 7.8, 8.5);
-  // around bays
-  for(const [x,z] of [[-37,-14.6],[-25,-14.6],[-37,-25.4],[-25,-25.4],[-24,5.6],[-4,5.6],[-24,18.4],[-4,18.4],[26.2,-20],[26.2,0],[37.4,-15],[37.4,-5],[51.6,-15.2],[51.6,-4.8],[41,-16.2],[41,-3.8]]) conePos.push([x,z]);
+  conesAlong(world.roadA.curve, ROAD_W.A, 8.5);
+  conesAlong(world.roadB.curve, ROAD_W.B, 8.5);
+  conesAlong(world.roadE.curve, ROAD_W.E, 9.0);
+  // around bays (v3.1 — 각 패드 기준 상대 위치)
+  for(const [x,z] of [[W.hopper.x-5.6,W.hopper.z+5.4],[W.hopper.x+6.4,W.hopper.z+5.4],[W.hopper.x-5.6,W.hopper.z-5.4],[W.hopper.x+6.4,W.hopper.z-5.4],
+    [W.cargoBay.x-10,W.cargoBay.z-6.4],[W.cargoBay.x+10,W.cargoBay.z-6.4],[W.cargoBay.x-10,W.cargoBay.z+6.4],[W.cargoBay.x+10,W.cargoBay.z+6.4],
+    [W.pad.x-13.8,W.pad.z-7],[W.pad.x-13.8,W.pad.z+13],[W.pad.x-2.6,W.pad.z-2],[W.pad.x-2.6,W.pad.z+8],[W.pad.x+11.6,W.pad.z-2.2],[W.pad.x+11.6,W.pad.z+8.2],[W.pad.x+1,W.pad.z-3.2],[W.pad.x+1,W.pad.z+9.2]]) conePos.push([x,z]);
   const coneGeo=new THREE.ConeGeometry(0.27,0.72,10);
   const coneTex=makeTex(64,64,(g,w,h)=>{ g.fillStyle='#f2701d'; g.fillRect(0,0,w,h); g.fillStyle='#f6f6f2'; g.fillRect(0,24,w,15); });
   const coneMat=new THREE.MeshStandardMaterial({map:coneTex, roughness:.6});
@@ -2408,8 +2447,8 @@ const MARKER_DEFS={
   hopper:{x:W.hopper.x, z:W.hopper.z, label:'토사 상차'},
   unload:{x:W.unload.x, z:W.unload.z, label:'성토장 하차'},
   cargo:{x:W.cargoBay.x, z:W.cargoBay.z, label:'화물 상차'},
-  ramp:{x:-41.6, z:12, label:'램프로 덤프 상차'},
-  delivery:{x:40, z:-13, label:'납품 구역'},
+  ramp:{x:W.rampMark.x, z:W.rampMark.z, label:'램프로 덤프 상차'},
+  delivery:{x:W.pad.x, z:W.pad.z, label:'납품 구역'},
   dock:{x:W.dockPark.x, z:W.dockPark.z, label:'후진 정렬 주차'},
   pour:{x:W.pour.x, z:W.pour.z, label:'콘크리트 타설'},
 };
@@ -3275,7 +3314,7 @@ function updateParticles(dt){
 ============================================================ */
 const sound={
   ctx:null, master:null, on:true, nodes:null, noiseBuf:null, beepT:0, pourG:0,
-  stats:{engineTicks:0, reverseBeeps:0, hydraulic:0, airBrake:0, rainTicks:0, pouringTicks:0, retarderTicks:0, ptoBeeps:0, examBeeps:0, overheatCount:0, tipCues:0},
+  stats:{engineTicks:0, reverseBeeps:0, hydraulic:0, airBrake:0, rainTicks:0, pouringTicks:0, retarderTicks:0, ptoBeeps:0, examBeeps:0, overheatCount:0, tipCues:0, penalties:0},
   _beepOn:false,
   ensure(){
     if(this.ctx) return;
@@ -3423,6 +3462,8 @@ const sound={
   ptoBeep(){ this.stats.ptoBeeps++; this.blip(880,0.15,'square',0.15); this.blip(660,0.16,'square',0.13,0.17); },
   fadeAlarm(){ this.stats.overheatCount++; this.blip(300,0.22,'sawtooth',0.12); this.blip(240,0.25,'sawtooth',0.12,0.24); },
   okBeep(){ this.blip(1040,0.09,'square',0.13); this.blip(1320,0.1,'square',0.13,0.1); },
+  /* v3.1 — 코스 이탈 과태료 경고음(하강 3음) */
+  penalty(){ this.stats.penalties=(this.stats.penalties||0)+1; this.blip(620,0.14,'square',0.14); this.blip(440,0.16,'square',0.13,0.16); this.blip(290,0.24,'sawtooth',0.13,0.34); },
   failTone(){ this.blip(330,0.3,'sawtooth',0.14); this.blip(220,0.5,'sawtooth',0.14,0.32); }
 };
 
@@ -3464,18 +3505,24 @@ function onCrash(speed){
   sound.crash(p);
 }
 /* 포장면(아스파트 도로 + 콘크리트 패드) 판정 — 여기 밖은 흙/비포장 */
+/* v3.1 — 아스팔트 도로 제원(폭·포장 판정 반폭)과 구간 목록 */
+const ROAD_KEYS=['A','B','C','D','E','F'];
+const ROAD_W={A:8.4,B:8.6,C:7.0,D:6.4,E:9.0,F:8.4};       // 도로 폭(m) — 1.5× 확장에 맞춰 주행 쾌적하게 소폭 확대
+const ROAD_PAVE={A:5.2,B:5.3,C:4.4,D:4.2,E:5.5,F:5.2};   // 포장면 판정 반폭(도로 반폭 + 여유)
 const PADS_PAVED=[
-  {x:-31.4,z:-20,w:26,d:12},      // 호프 패드
-  {x:-14,z:12,w:32,d:16},         // 화물 상차 패드
-  {x:40,z:-13,w:30,d:22},         // 납품 패드
-  {x:-46,z:13,w:20,d:13},         // 주차장
-  {x:-12,z:25.5,w:30,d:11},       // 자재 야드
-  {x:-49,z:31,w:12,d:8},          // 사무실
-  {x:0,z:258,w:150,d:128},        // v2.1 면허시험장 포장 구역
+  {x:W.hopper.x,z:W.hopper.z,w:26,d:12,name:'토사 호퍼 패드'},
+  {x:W.cargoBay.x,z:W.cargoBay.z,w:32,d:16,name:'화물 상차 패드'},
+  {x:W.pad.x,z:W.pad.z,w:30,d:22,name:'납품 패드'},
+  {x:W.parking.x,z:W.parking.z,w:20,d:13,name:'주차장'},
+  {x:W.cargoBay.x+2,z:W.cargoBay.z+13.5,w:30,d:11,name:'자재 야드'},
+  {x:W.office.x,z:W.office.z,w:12,d:8,name:'사무실'},
+  {x:W.pour.x,z:W.pour.z,w:18,d:10,name:'콘크리트 타설 구역'},
+  {x:0,z:258,w:150,d:128,name:'면허시험장 포장 구역'},
 ];
-const roadPts={A:[], B:[]};
+const ROAD_NAMES={A:'토사 메인 루프',B:'화물→납품 S자 진입로',C:'타설 구역 분기로',D:'사무실 연결로',E:'주차장↔화물 연결로',F:'호퍼 패드 진입 스텁'};
+const roadPts={A:[], B:[], C:[], D:[], E:[], F:[]};
 function buildRoadSamples(){
-  for(const k of ['A','B']){
+  for(const k of ROAD_KEYS){
     const r=world['road'+k]; if(!r || !r.curve) continue;
     const n=Math.max(8, Math.ceil(r.len/1.0));
     roadPts[k]=r.curve.getSpacedPoints(n).map(v=>[v.x, v.z]);
@@ -3486,14 +3533,29 @@ function distSqToPts(pts, x, z){
   for(let i=0;i<pts.length;i++){ const dx=pts[i][0]-x, dz=pts[i][1]-z; const d=dx*dx+dz*dz; if(d<m) m=d; }
   return m;
 }
+/* 포장/작업 구역 판정: 콘크리트 패드(±2m 여유) + 아스팔트 도로 + 성토장 흙 원(작업 구역) */
 function isPavedAt(x,z){
   for(let i=0;i<PADS_PAVED.length;i++){
     const p=PADS_PAVED[i];
     if(Math.abs(x-p.x)<=p.w/2+2.0 && Math.abs(z-p.z)<=p.d/2+2.0) return true;
   }
-  if(roadPts.A.length && distSqToPts(roadPts.A,x,z) <= 4.7*4.7) return true;
-  if(roadPts.B.length && distSqToPts(roadPts.B,x,z) <= 4.8*4.8) return true;
+  if(dist(x,z,W.unload.x,W.unload.z) <= W.unload.r+1.5) return true;   // 성토장(하차 작업 구역)
+  for(const k of ROAD_KEYS){
+    const hw=ROAD_PAVE[k];
+    if(roadPts[k].length && distSqToPts(roadPts[k],x,z) <= hw*hw) return true;
+  }
   return false;
+}
+/* 도로 중심선까지의 최단 거리(검증·유도선 판정용) */
+function roadDistAt(x,z){
+  let best=1e9, bk=null;
+  for(const k of ROAD_KEYS){
+    const pts=roadPts[k]; if(!pts.length) continue;
+    let m=1e18;
+    for(let i=0;i<pts.length;i++){ const dx=pts[i][0]-x, dz=pts[i][1]-z; const d=dx*dx+dz*dz; if(d<m) m=d; }
+    const d=Math.sqrt(m); if(d<best){ best=d; bk=k; }
+  }
+  return {d:best, road:bk};
 }
 const hitFlashEl=$('hitFlash');
 function updateHapticsFx(dt){
@@ -3551,6 +3613,65 @@ function applyCamShake(dt){
 }
 
 /* ============================================================
+   v3.1 — 코스 이탈 과태료 (배차 1~10 전용 · 진입 시 1회 + 계속 이탈 시 3.5초 쿨다운 · 0원 하한)
+============================================================ */
+const PEN={ AMOUNT:2, COOLDOWN:3500, lastAt:0, off:false, offT:0, count:0, total:0, lastCharged:0, lastMoney:0, toastDur:2200 };
+let penToastTimer=0;
+function penaltyActive(){
+  if(game.screen!=='play' || EXAM.active) return false;
+  const M=game.mission; if(!M || M.done) return false;
+  return /^m(?:[1-9]|10)$/.test(M.id);        // 배차 1~10만 (자유 운행·기초반·면허시험 제외)
+}
+function penaltyVeh(){ return game.active==='dump' ? truck : (game.active==='mixer' ? mixer : tractor); }
+function layoutPenaltyToast(){
+  const el=$('penToast'); if(!el) return;
+  const vw=innerWidth, vh=innerHeight;
+  const mc=_hudRect('missionCard'); const ws=$('warnStack');
+  let top=8, left=10;
+  if(mc){ top=mc.bottom+6; left=mc.left; }
+  if(ws) for(const ch of ws.children){ if(ch.hidden) continue; const cs=getComputedStyle(ch); if(cs.display==='none') continue; const r=ch.getBoundingClientRect(); if(r.height>1) top=Math.max(top, r.bottom+6); }
+  el.style.left=Math.max(8, Math.round(left))+'px';
+  el.style.maxWidth=Math.max(150, Math.min(250, vw-20))+'px';
+  const h=el.getBoundingClientRect().height||36;
+  const lim=Math.max(8, Math.round(vh*0.35) - h - 4);     // 차량 중앙 영역(y 35~72%) 절대 침범 금지
+  el.style.top=Math.max(8, Math.min(Math.round(top), lim))+'px';
+}
+function showPenaltyToast(charged){
+  const el=$('penToast'); if(!el) return;
+  const msg=$('penToastMsg');
+  if(msg) msg.textContent = '⚠ 코스 이탈! 과태료 -'+PEN.AMOUNT+'만 원'+(charged>0 ? '' : ' (잔액 0원 하한)');
+  el.classList.add('show'); layoutPenaltyToast();
+  clearTimeout(penToastTimer);
+  penToastTimer=setTimeout(()=>{ el.classList.remove('show'); }, PEN.toastDur);
+}
+function hidePenaltyToast(){ clearTimeout(penToastTimer); const el=$('penToast'); if(el) el.classList.remove('show'); }
+function resetPenaltyState(){ PEN.off=false; PEN.offT=0; hidePenaltyToast(); }
+function updateOffroadPenalty(dt){
+  if(!penaltyActive() || game.inputLock || game.uiPaused || settingsOpen || dockAssist || crane.active){ PEN.off=false; PEN.offT=0; return; }
+  const v=penaltyVeh();
+  const off = !isPavedAt(v.x, v.z) && Math.abs(v.v) > 1.2;
+  if(off){
+    PEN.offT += dt;
+    if(PEN.offT > 0.25){
+      const now=performance.now();
+      if(!PEN.off || now-PEN.lastAt >= PEN.COOLDOWN){
+        PEN.off=true; PEN.lastAt=now; PEN.count++;
+        const before=game.money;
+        game.money=Math.max(0, game.money - PEN.AMOUNT);     // 0원 하한 클램프
+        const charged=before-game.money;
+        PEN.lastCharged=charged; PEN.total+=charged; PEN.lastMoney=game.money;
+        store.set('hf_money', game.money);
+        updateStatsUI(); updateHUD(true);
+        showPenaltyToast(charged);
+        haptic([70,45,95],'penalty');
+        fx.trauma=Math.max(fx.trauma, 0.45); fx.flash=Math.max(fx.flash, 0.24); fx.flashKind='rough';
+        sound.penalty();
+      }
+    }
+  } else { PEN.off=false; PEN.offT=0; }
+}
+
+/* ============================================================
    CRANE / CARGO STATE
 ============================================================ */
 const crane={active:false, mode:'load', t:0, dur:3.6, type:'container', group:null, size:null, cx:0, placed:false, trolleyZ:W.cargoBay.stackZ, hookY:8.1, path:null, yard:[], sx:0, sz:0, syaw:0};
@@ -3581,7 +3702,7 @@ function pushOut(ax,az,rad){
     const o=OBST[i]; const dx=ax-o.x, dz=az-o.z; const d=Math.hypot(dx,dz); const min=o.r+rad;
     if(d<min){ const k=(min-d)/(d||1e-4); px+=dx*k; pz+=dz*k; }
   }
-  if(ax > W.dockFaceX-rad && az>-19 && az<-1){ px += (W.dockFaceX-rad) - ax; }
+  if(ax > W.dockFaceX-rad && az > W.dockPark.z-9 && az < W.dockPark.z+9){ px += (W.dockFaceX-rad) - ax; }
   return [px,pz];
 }
 
@@ -3628,7 +3749,7 @@ function resolveMixer(step){
   const mx=mixer;
   const playing=game.screen==='play';
   const x0=mx.x, z0=mx.z;
-  mx.x=clamp(mx.x,-58,58); mx.z=clamp(mx.z,-42,42);
+  mx.x=clamp(mx.x,-BOUND.truck.x,BOUND.truck.x); mx.z=clamp(mx.z,-BOUND.truck.z,BOUND.truck.z);
   if(mx.x!==x0 || mx.z!==z0){
     if(playing && game.active==='mixer'){
       let nx=0, nz=0;
@@ -3648,7 +3769,7 @@ function resolveMixer(step){
     if(playing && game.active==='mixer') onCrash(mx.v);
     const k=Math.min(1, 1.2/pm); mx.x+=p[0]*k; mx.z+=p[1]*k; mx.v*=0.8;
   }
-  mx.x=clamp(mx.x,-58,58); mx.z=clamp(mx.z,-42,42);
+  mx.x=clamp(mx.x,-BOUND.truck.x,BOUND.truck.x); mx.z=clamp(mx.z,-BOUND.truck.z,BOUND.truck.z);
   mx.y=groundH(mx.x,mx.z); mx.pitch=terrainPitchAt(mx.x,mx.z,mx.h,2.8); mx.roll=0;
 }
 function stepRig(dt, inp){
@@ -3821,7 +3942,7 @@ function resolvePhysics(step){
   const playing=game.screen==='play';
   // fence clamp truck
   const tx0=tk.x, tz0=tk.z;
-  tk.x=clamp(tk.x,-58,58); tk.z=clamp(tk.z,-42,42);
+  tk.x=clamp(tk.x,-BOUND.truck.x,BOUND.truck.x); tk.z=clamp(tk.z,-BOUND.truck.z,BOUND.truck.z);
   if(tk.x!==tx0 || tk.z!==tz0){
     if(playing && game.active==='dump'){
       let nx=0, nz=0;
@@ -3841,7 +3962,7 @@ function resolvePhysics(step){
     if(playing && game.active==='dump') onCrash(tk.v);     // 구조물·장애물 추돌
     const k=Math.min(1, 1.2/pm); tk.x+=p[0]*k; tk.z+=p[1]*k; tk.v*=0.8;
   }
-  tk.x=clamp(tk.x,-58,58); tk.z=clamp(tk.z,-42,42);
+  tk.x=clamp(tk.x,-BOUND.truck.x,BOUND.truck.x); tk.z=clamp(tk.z,-BOUND.truck.z,BOUND.truck.z);
   // rig
   let rp=[0,0];
   const fT=fwd(tr.h);
@@ -3854,7 +3975,7 @@ function resolvePhysics(step){
     const k=Math.min(1, 1.2/rm); tr.x+=rp[0]*k; tr.z+=rp[1]*k; tr.v*=0.8; ts.x+=rp[0]*k; ts.z+=rp[1]*k;
   }
   const trx0=tr.x, trz0=tr.z;
-  tr.x=clamp(tr.x,-57.5,57.5); tr.z=clamp(tr.z,-41.5,41.5);
+  tr.x=clamp(tr.x,-BOUND.tractor.x,BOUND.tractor.x); tr.z=clamp(tr.z,-BOUND.tractor.z,BOUND.tractor.z);
   if(tr.x!==trx0 || tr.z!==trz0){
     if(playing && game.active==='trailer'){
       let nx=0, nz=0;
@@ -3869,7 +3990,7 @@ function resolvePhysics(step){
     const fh=fwd(tr.h); const hx=tr.x+fh.x*W.hitchX, hz=tr.z+fh.z*W.hitchX;
     const f2=fwd(ts.t); ts.x=hx-W.kingpinX*f2.x; ts.z=hz-W.kingpinX*f2.z;
   } else {
-    ts.x=clamp(ts.x,-57,57); ts.z=clamp(ts.z,-41,41);
+    ts.x=clamp(ts.x,-BOUND.trailer.x,BOUND.trailer.x); ts.z=clamp(ts.z,-BOUND.trailer.z,BOUND.trailer.z);
   }
   tr.y=groundH(tr.x,tr.z); ts.y=groundH(ts.x,ts.z);
   syncTruckWithTrailer(step);
@@ -4517,7 +4638,7 @@ function setupMission(id){
   M.reversed=false; M.done=false;
   // v2.0 — 장비 배치 초기화 (믹서 배차가 아니면 믹서는 차고에 대기)
   if(id==='m6' || id==='m9') resetMixer(W.mixerSpawn.x, W.mixerSpawn.z, W.mixerSpawn.h);
-  else resetMixer(-54, 14.5, 0);
+  else resetMixer(W.mixerIdle.x, W.mixerIdle.z, W.mixerIdle.h);
   if(id==='m1' || id==='m2' || id==='m3' || id==='m4' || id==='m8'){
     resetTruck(W.spawnTruck.x, W.spawnTruck.z, W.spawnTruck.h);
   }
@@ -4552,14 +4673,16 @@ function startMission(id){
   game.inputLock=false; game.uiPaused=false;
   game.screen='play';
   hideToast();
+  resetPenaltyState();
+  dockAssist=null;            // v3.1 — 이전 판에서 후진 정렬 보조 중 이탈해도 새 판 시작 시 잠금 해제
   tutStop();
   setGear('D', true); wheel.deg=0; fx.offRoad=false; fx.offRoadT=0; fx.rumble=0; fx.trauma=0; fx.flash=0;
   applyEnvironment('day', true);
   if(id==='tutorial'){
     game.mission={id:'tutorial', phase:0, startT:performance.now(), done:false};
     resetRig(W.spawnRig.x, W.spawnRig.z, W.spawnRig.h);
-    resetTruck(-22, -20, 0);      // 호퍼 상차 영역을 벗어난 도로 위(튜토리얼 전용 시작점)
-    resetMixer(-54, 14.5, 0);
+    resetTruck(W.hopper.x+9.4, W.hopper.z, 0);      // 호퍼 상차 영역을 벗어난 패드 위(튜토리얼 전용 시작점, v3.0 -22,-20 ×1.5)
+    resetMixer(W.mixerIdle.x, W.mixerIdle.z, W.mixerIdle.h);
     clearCargo(true);
     crane.active=false; if(crane.group){ scene.remove(crane.group); crane.group=null; }
     game.cargoCycle=0;
@@ -5645,7 +5768,16 @@ function switchTab(tab, silent){
 
 /* ---------- v3.0 — 업데이트 내역 탭 ---------- */
 const UPDATES=[
-  {v:'v3.0', date:'2026-12-30', now:true, title:'탭 개편 · 차고·상점 · 실사급 그래픽 · 면허시험 개선 · 크레인 하차',
+  {v:'v3.1', date:'2026-12-30', now:true, title:'코스 1.5× 확장 · 코스 이탈 과태료 · 도로 따라 흐르는 유도 화살표',
+   items:[
+    '배차 1~10 · 자유 운행 현장을 중심 기준 정확히 1.5× 확장 — 토사 호퍼·성토장·자재 야드·화물 크레인·납품 도크·콘크리트 타설 구역·도로 길이·울타리·나무·차량 시작 지점·체크포인트 모두 1.5× (패드·건물·크레인·차량 실치수는 그대로)',
+    '면허시험장(1종 대형·대형견인·소형견인)은 도로교통법 실물 규격(1 unit = 1m) 100% 그대로 유지',
+    '도로 폭을 주행에 맞게 소폭 확대하고 새 연결로 추가 — 타설 구역 분기로 · 사무실 연결로 · 주차장↔화물 상차장 연결로 · 호퍼 패드 진입 스텁',
+    '배차 1~10 주행 중 아스팔트 도로·작업 패드 밖 흙밭으로 이탈하면 과태료 -2만 원 — 이탈 진입 시 1회 + 계속 이탈 시 3.5초 쿨다운 · 잔액 0원 하한 · 좌상단 반투명 경고 토스트 + 진동 + 카메라 셰이크 + 경고음 (자유 운행·기초반·면허시험 제외)',
+    '유도선(반투명 화살표)이 흙밭을 가로지르던 직선 → 아스팔트 도로 중심선 네트워크(Dijkstra 최단 경로)를 따라 흐르도록 수정 · 전진 시안(#38BDF8) / R 기어·후진 정렬 앰버(#F59E0B) · 목적지 8m 이내에서 숨김',
+    '면허시험장 유도선도 각 코스 중심 경로(굴절 Z · 곡선 S 원호 · T자 · 평행주차 · 경사로 · 도로 · 대형견인 차로)를 따라 흐름',
+   ]},
+  {v:'v3.0', date:'2026-12-30', title:'탭 개편 · 차고·상점 · 실사급 그래픽 · 면허시험 개선 · 크레인 하차',
    items:[
     '메인 화면을 5개 탭(면허시험장 · 덤프트럭 · 트레일러·믹서 · 차고·상점 · 업데이트)으로 분류 — 스크롤 지옥 해결',
     '차고·상점: 번 돈으로 프리미엄 차종 4종 구매·장착, 옵션 4종(브레이크 쿨러·스웨이 서스펜션·엔진/리타더 튜닝·LED 작업등)과 프리미엄 도색 5종',
@@ -5688,6 +5820,8 @@ function showTitle(){
   game.inputLock=false; game.uiPaused=false;
   setMarkersList([]);
   hideToast();
+  resetPenaltyState();
+  dockAssist=null;            // v3.1 — 타이틀 복귀 시 후진 정렬 보조 잔류 잠금 해제
   applyEnvironment('day', true);
   updateStatsUI();
   renderMissions();
@@ -5702,8 +5836,8 @@ function showTitle(){
 function setupShowcase(){
   crane.active=false; if(crane.group){ scene.remove(crane.group); crane.group=null; }
   clearCargo(true);
-  resetRig(-25, 8.5, -0.22);
-  resetMixer(-54, 14.5, 0);
+  resetRig(W.cargoBay.x-11, W.cargoBay.z-3.5, -0.22);   // v3.0 -25,8.5 → 화물 상차 패드 안 상대 위치 유지
+  resetMixer(W.mixerIdle.x, W.mixerIdle.z, W.mixerIdle.h);
   const c=attachCargoInstant('container'); c.secured=true; if(trailer.straps) trailer.straps.visible=true;
   // truck parked under hopper, loaded & bed down
   resetTruck(W.hopper.x+1.55, W.hopper.z, 0);
@@ -5776,7 +5910,7 @@ function setCamMode(m, silent){
 }
 function cycleCam(){ setCamMode(game.camMode+1); sound.click(); }
 
-const TCAM={az:-0.934, sway:0.05, tx:-24, ty:0, tz:-2, d:37.6, p:0.763};
+const TCAM={az:-0.934, sway:0.05, tx:-36, ty:0, tz:-3, d:56, p:0.763};   // v3.1 — 시설 1.5× 확장에 맞춰 타이틀 카메라도 중심 기준 ×1.5
 function updateCamera(dt){
   const w=window.innerWidth, h=window.innerHeight;
   if(game.screen==='loading' || game.screen==='title'){
@@ -5841,7 +5975,7 @@ function updateCamera(dt){
   if(lookAhead>0){ tx=ttx; tz=ttz; ty=ty-0.7; }
   // keep follow camera inside the site boundary so scenery never blocks the view
   if(EXAM.active){ dx=clamp(dx,-100,74); dz=clamp(dz,204,322); }
-  else { dx=clamp(dx,-57.5,57.5); dz=clamp(dz,-41.5,41.5); }
+  else { dx=clamp(dx,-86,86); dz=clamp(dz,-62,62); }
   dy=Math.max(2.2, Math.min(dy, 95));
   if(cam.snap){
     cam.curPos.set(dx,dy,dz); cam.curTgt.set(tx,ty,tz); cam.snap=false;
@@ -7930,7 +8064,7 @@ function updateExamBoard(){
    v2.1 — 반투명 진행 방향 화살표 (미션 1~10 + 면허시험 공용)
    바닥 y≈0.14m · 시안 #38BDF8 (후진 목표·R 기어는 앰버 #F59E0B)
 ============================================================ */
-const NAV={ t:0, N:14 };
+const NAV={ t:0, N:16, graph:null, dijk:null, routeLen:0, veh:{x:0,z:0} };
 COU.z.nav=(ex)=>{ const k=ex.phase;
   if(k===0) return {x:-42.0, z:236, rev:false};
   if(k===1) return {x:-40.35, z:226.5, rev:false};
@@ -7978,6 +8112,129 @@ function buildNavArrows(){
   }
   world.navGroup=g; world.navArrows=arr; world.navMats={cyMat, amMat};
 }
+/* ---------- v3.1 — 도로 중심선 경로 그래프(도로 A~F 샘플 + 작업 패드 허브 연결) ---------- */
+function buildNavGraph(){
+  const nodes=[], adj=[];
+  const addNode=(x,z,kind)=>{ nodes.push({x,z,kind:kind||'road',roads:[],hub:null}); adj.push([]); return nodes.length-1; };
+  const link=(a,b,w)=>{
+    if(a===b || a<0 || b<0) return;
+    const A=nodes[a], B=nodes[b];
+    const d=(w===undefined)?Math.hypot(A.x-B.x, A.z-B.z):w;
+    if(!(d>0.001)) return;
+    for(const e of adj[a]) if(e[0]===b) return;
+    adj[a].push([b,d]); adj[b].push([a,d]);
+  };
+  // 1) 작업 패드 허브(목적지·패드 중심) 먼저
+  const hubDefs={
+    hopper:{x:W.hopper.x,z:W.hopper.z}, unload:{x:W.unload.x,z:W.unload.z},
+    cargo:{x:W.cargoBay.x,z:W.cargoBay.z}, pour:{x:W.pour.x,z:W.pour.z},
+    delivery:{x:W.pad.x,z:W.pad.z}, dock:{x:W.dockPark.x,z:W.dockPark.z},
+    parking:{x:W.parking.x,z:W.parking.z}, ramp:{x:W.rampMark.x,z:W.rampMark.z}, office:{x:W.office.x,z:W.office.z},
+  };
+  const hub={};
+  for(const k in hubDefs){ const id=addNode(hubDefs[k].x, hubDefs[k].z, 'hub'); nodes[id].hub=k; hub[k]=id; }
+  // 2) 도로 중심선을 약 2.2m 간격으로 샘플 — 허브·다른 도로와 가까우면 그 노드에 합류(교차점)
+  const roadIdx={};
+  for(const k of ROAD_KEYS){
+    const r=world['road'+k]; if(!r||!r.curve) continue;
+    const n=Math.max(3, Math.round(r.len/2.2));
+    const pts=r.curve.getSpacedPoints(n).map(v=>({x:v.x, z:v.z}));
+    const ids=[]; let prevId=-1;
+    for(const p of pts){
+      let id=-1;
+      for(const hk in hub){ const h=nodes[hub[hk]]; if(Math.hypot(h.x-p.x, h.z-p.z)<1.3){ id=hub[hk]; break; } }
+      if(id<0){
+        let best=99;
+        for(let i=0;i<nodes.length;i++){
+          const nd=nodes[i]; if(nd.kind==='hub') continue;
+          if(nd.roads.indexOf(k)>=0) continue;                 // 같은 도로의 이전 샘플과는 합치지 않음
+          const d=Math.hypot(nd.x-p.x, nd.z-p.z);
+          if(d<2.3 && d<best){ best=d; id=i; }
+        }
+      }
+      if(id<0) id=addNode(p.x, p.z, 'road');
+      if(nodes[id].roads.indexOf(k)<0) nodes[id].roads.push(k);
+      if(prevId>=0 && prevId!==id) link(prevId, id);
+      if(ids.length===0 || ids[ids.length-1]!==id) ids.push(id);
+      prevId=id;
+    }
+    roadIdx[k]=ids;
+  }
+  // 3) 허브 ↔ 도로 입구·다른 허브 연결(모두 콘크리트 패드 위 직선 — 흙밭 횡단 없음)
+  const rEnd=(hk,rk,end)=>{ const ids=roadIdx[rk]; if(!ids||!ids.length) return; link(hub[hk], end==='last'?ids[ids.length-1]:ids[0]); };
+  if(roadIdx.F) link(hub.hopper, roadIdx.F[0]);          // 호퍼 패드 안 → 스텁
+  rEnd('cargo','B','first'); rEnd('cargo','E','last');   // 화물 상차장 ↔ S자 진입로 / 주차 연결로
+  rEnd('delivery','B','last');                           // 납품 패드 ↔ 진입로 끝
+  link(hub.dock, hub.delivery);
+  rEnd('parking','E','first'); rEnd('parking','D','first'); rEnd('ramp','E','first');
+  link(hub.ramp, hub.parking);
+  return {nodes, adj, hub, roadIdx};
+}
+function navDijkstra(g, src){
+  const n=g.nodes.length, dist=new Float64Array(n), prev=new Int32Array(n), done=new Uint8Array(n);
+  for(let i=0;i<n;i++){ dist[i]=1e18; prev[i]=-1; }
+  dist[src]=0;
+  for(let it=0; it<n; it++){
+    let u=-1, bd=1e18;
+    for(let i=0;i<n;i++) if(!done[i] && dist[i]<bd){ bd=dist[i]; u=i; }
+    if(u<0) break; done[u]=1;
+    for(const e of g.adj[u]){ const v=e[0], w=e[1]; if(dist[u]+w<dist[v]){ dist[v]=dist[u]+w; prev[v]=u; } }
+  }
+  return {dist, prev};
+}
+function polylineProject(pts, x, z){
+  let acc=0, best={d:1e18, s:0, x:pts[0].x, z:pts[0].z, i:0, tx:1, tz:0};
+  for(let i=0;i<pts.length-1;i++){
+    const a=pts[i], b=pts[i+1]; const vx=b.x-a.x, vz=b.z-a.z; const L=Math.hypot(vx,vz);
+    if(L<1e-6) continue;
+    const t=clamp(((x-a.x)*vx+(z-a.z)*vz)/(L*L), 0, 1);
+    const qx=a.x+vx*t, qz=a.z+vz*t; const d=Math.hypot(x-qx, z-qz);
+    if(d<best.d){ best={d, s:acc+L*t, x:qx, z:qz, i, tx:vx/L, tz:vz/L}; }
+    acc+=L;
+  }
+  best.total=acc; return best;
+}
+function polyAcc(pts){ const acc=[0]; for(let i=1;i<pts.length;i++) acc[i]=acc[i-1]+Math.hypot(pts[i].x-pts[i-1].x, pts[i].z-pts[i-1].z); return acc; }
+function polyPointAt(pts, acc, s){
+  const n=pts.length;
+  if(s<=0){ const a=pts[0], b=pts[1]||a; const L=Math.hypot(b.x-a.x,b.z-a.z)||1; return {x:a.x, z:a.z, tx:(b.x-a.x)/L, tz:(b.z-a.z)/L}; }
+  for(let i=0;i<n-1;i++){
+    if(s<=acc[i+1]){
+      const a=pts[i], b=pts[i+1]; const seg=acc[i+1]-acc[i]||1e-9; const t=(s-acc[i])/seg;
+      return {x:a.x+(b.x-a.x)*t, z:a.z+(b.z-a.z)*t, tx:(b.x-a.x)/seg, tz:(b.z-a.z)/seg};
+    }
+  }
+  const a=pts[n-2]||pts[0], b=pts[n-1]; const seg=(acc[n-1]-acc[n-2])||1e-9;
+  return {x:b.x, z:b.z, tx:(b.x-a.x)/seg, tz:(b.z-a.z)/seg};
+}
+function polySub(pts, s0, s1){
+  const acc=polyAcc(pts), n=pts.length;
+  const rev=s1<s0, a=Math.min(s0,s1), b=Math.max(s0,s1);
+  const out=[]; const p0=polyPointAt(pts, acc, a); out.push({x:p0.x, z:p0.z});
+  for(let i=0;i<n;i++) if(acc[i]>a+0.06 && acc[i]<b-0.06) out.push({x:pts[i].x, z:pts[i].z});
+  const p1=polyPointAt(pts, acc, b); out.push({x:p1.x, z:p1.z});
+  if(rev) out.reverse();
+  return out;
+}
+/* 면허시험장 — 각 코스 중심 경로(1 unit = 1m 실물 규격 그대로) */
+function examNavPath(){
+  const st=EXAM.course; if(!st) return null;
+  const key=st.key, ph=EXAM.phase;
+  if(key==='z') return [[-68,236],[-40.35,236],[-40.35,221],[-24,221]];
+  if(key==='s'){
+    const pts=[[-10,254],[-10,238]]; const N=18;
+    for(let i=1;i<=N;i++){ const a=st.a0+(st.a1-st.a0)*i/N; pts.push([st.cx+Math.cos(a)*st.R, st.cz+Math.sin(a)*st.R]); }
+    const ex=pts[pts.length-1], pv=pts[pts.length-2]; const dx=ex[0]-pv[0], dz=ex[1]-pv[1]; const L=Math.hypot(dx,dz)||1;
+    pts.push([ex[0]+dx/L*4, ex[1]+dz/L*4]);
+    return pts;
+  }
+  if(key==='t') return ph>=2 ? [[38,231],[38,242],[53,242]] : [[6,242],[38,242],[38,231]];
+  if(key==='p') return [[-74,282],[-26,282],[-29,286.25],[-40,286.25],[-47.5,286.25]];
+  if(key==='ramp') return [[-22,293],[21,293]];
+  if(key==='road') return [[-64,316],[45,316]];
+  if(key==='trailer') return [[-44,262],[8,262],[4,266],[2,271],[2,279.5]];
+  return null;
+}
 function navTarget(){
   if(game.screen!=='play' || !game.mission || game.mission.done) return null;
   if(EXAM.active){
@@ -7986,52 +8243,96 @@ function navTarget(){
   }
   const M=game.mission, id=M.id, ph=M.phase;
   if(id==='tutorial' || id==='sandbox') return null;
-  const T=(x,z,rev)=>({x, z, rev:!!rev});
+  const T=(hub,x,z,rev)=>({hub, x, z, rev:!!rev});
   switch(id){
-    case 'm1': return ph===0 ? T(W.hopper.x, W.hopper.z) : T(W.unload.x, W.unload.z);
-    case 'm2': case 'm8': return (ph===0||ph===2) ? T(W.hopper.x, W.hopper.z) : T(W.unload.x, W.unload.z);
-    case 'm3': case 'm7': return ph===2 ? T(40, -13) : T(W.cargoBay.x, W.cargoBay.z);
-    case 'm4': return ph===0 ? T(W.pad.x, W.pad.z) : T(W.dockPark.x, W.dockPark.z, true);
-    case 'm5': case 'm10': return (ph===0||ph===1) ? T(-41.6, 12) : T(W.dockPark.x, W.dockPark.z);
-    case 'm6': case 'm9': return (ph===0||ph===2) ? T(W.hopper.x, W.hopper.z) : T(W.pour.x, W.pour.z);
+    case 'm1': return ph===0 ? T('hopper', W.hopper.x, W.hopper.z) : T('unload', W.unload.x, W.unload.z);
+    case 'm2': case 'm8': return (ph===0||ph===2) ? T('hopper', W.hopper.x, W.hopper.z) : T('unload', W.unload.x, W.unload.z);
+    case 'm3': case 'm7': return ph===2 ? T('delivery', W.pad.x, W.pad.z) : T('cargo', W.cargoBay.x, W.cargoBay.z);
+    case 'm4': return ph===0 ? T('delivery', W.pad.x, W.pad.z) : T('dock', W.dockPark.x, W.dockPark.z, true);
+    case 'm5': case 'm10': return (ph===0||ph===1) ? T('ramp', W.rampMark.x, W.rampMark.z) : T('dock', W.dockPark.x, W.dockPark.z);
+    case 'm6': case 'm9': return (ph===0||ph===2) ? T('hopper', W.hopper.x, W.hopper.z) : T('pour', W.pour.x, W.pour.z);
   }
   return null;
+}
+/* 배차 미션: 도로 네트워크 최단 경로 — 가장 가까운 도로 지점 → …도로 중심선… → 목적지 패드 허브 */
+function navMissionRoute(px, pz, hubKey){
+  const g=NAV.graph || (NAV.graph=buildNavGraph());
+  const src=g.hub[hubKey]; if(src===undefined) return null;
+  if(!NAV.dijk || NAV.dijk.hub!==hubKey){
+    const d=navDijkstra(g, src); NAV.dijk={hub:hubKey, dist:d.dist, prev:d.prev};
+  }
+  const {dist, prev}=NAV.dijk;
+  const N=g.nodes; let best=null;
+  for(let a=0;a<N.length;a++){
+    for(const e of g.adj[a]){
+      const b=e[0]; if(b<a) continue;
+      const A=N[a], B=N[b]; const vx=B.x-A.x, vz=B.z-A.z; const L2=vx*vx+vz*vz||1e-9;
+      const t=clamp(((px-A.x)*vx+(pz-A.z)*vz)/L2, 0, 1);
+      const qx=A.x+vx*t, qz=A.z+vz*t; const d=Math.hypot(px-qx, pz-qz);
+      if(!best || d<best.d) best={d, a, b, qx, qz, la:Math.hypot(qx-A.x,qz-A.z), lb:Math.hypot(qx-B.x,qz-B.z)};
+    }
+  }
+  if(!best) return null;
+  const ca=best.la+dist[best.a], cb=best.lb+dist[best.b];
+  let x=(ca<=cb)?best.a:best.b;
+  const pts=[{x:best.qx, z:best.qz}, {x:N[x].x, z:N[x].z}];
+  let guard=0;
+  while(x!==src && guard++<3000){ x=prev[x]; if(x<0) break; pts.push({x:N[x].x, z:N[x].z}); }
+  return pts;
 }
 function updateNavArrows(dt){
   const g=world.navGroup; if(!g) return;
   const tgt=navTarget();
-  if(!tgt){ if(g.visible) g.visible=false; return; }
+  if(!tgt){ if(g.visible) g.visible=false; NAV.routeLen=0; return; }
+  const exam=!!EXAM.active;
   let cx,cz,minD;
-  if(EXAM.active){
+  if(exam){
     const V=examVeh(); cx=V.mid.x; cz=V.mid.z; minD=(EXAM.mode==='large_bus')?6.6:7.6;
   } else if(game.active==='dump'){ cx=truck.x; cz=truck.z; minD=6.0; }
   else if(game.active==='mixer'){ cx=mixer.x; cz=mixer.z; minD=6.0; }
   else { cx=(tractor.x+trailer.x)/2; cz=(tractor.z+trailer.z)/2; minD=7.6; }
-  const dx=tgt.x-cx, dz=tgt.z-cz; const distT=Math.hypot(dx,dz);
-  if(distT < minD+1.4){ if(g.visible) g.visible=false; return; }
+  NAV.veh.x=cx; NAV.veh.z=cz;
+  const distT=Math.hypot(tgt.x-cx, tgt.z-cz);
+  if(exam){ if(distT < minD+1.4){ if(g.visible) g.visible=false; NAV.routeLen=0; return; } }
+  else { if(distT <= 8.0){ if(g.visible) g.visible=false; NAV.routeLen=0; return; } }   // 목적지 근접(≤8m) 숨김
+  let pts=null, examRamp=false;
+  if(exam){
+    const raw=examNavPath();
+    if(raw && raw.length>=2){
+      const poly=raw.map(p=>({x:p[0], z:p[1]}));
+      const pv=polylineProject(poly, cx, cz), pt=polylineProject(poly, tgt.x, tgt.z);
+      pts=polySub(poly, pv.s, pt.s);
+      examRamp=!!(EXAM.course && EXAM.course.key==='ramp');
+    }
+  } else {
+    if(!world.roadA) return;
+    pts=navMissionRoute(cx, cz, tgt.hub);
+  }
+  if(!pts || pts.length<2){ if(g.visible) g.visible=false; NAV.routeLen=0; return; }
+  const acc=polyAcc(pts); const total=acc[acc.length-1]; NAV.routeLen=total;
+  if(total<1.6){ if(g.visible) g.visible=false; return; }
   g.visible=true;
-  const ux=dx/distT, uz=dz/distT;
-  const h=Math.atan2(-uz, ux);
   const rev=!!(tgt.rev || ctrl.gear==='R');
   NAV.t += dt;
   const spacing=2.7;
   const flow=(NAV.t*2.2)%spacing;
-  const pulse=0.55+0.10*Math.sin(NAV.t*4.2);      // opacity 0.45~0.65
+  const pulse=0.55+0.10*Math.sin(NAV.t*4.2);
   const start=minD+1.2-flow;
   const mat=rev?world.navMats.amMat:world.navMats.cyMat;
-  const maxSpan=Math.min(distT, 42);
-  const rampOn=EXAM.active && EXAM.course && EXAM.course.key==='ramp';
+  const maxSpan=Math.min(total-0.15, 42);
   const arr=world.navArrows;
   let anyOk=false;
   for(let i=0;i<arr.length;i++){
     const m=arr[i];
     const d=start+i*spacing;
-    const ok = d>minD*0.95 && d<maxSpan-0.8;
+    const ok = d>minD*0.95 && d<maxSpan;
     if(m.visible!==ok) m.visible=ok;
     if(!ok) continue;
     anyOk=true;
-    const px=cx+ux*d, pz=cz+uz*d;
-    m.position.set(px, rampOn ? (examHeightAt(px,pz).y+0.16) : 0.14, pz);
+    const p=polyPointAt(pts, acc, d);
+    const h=Math.atan2(-p.tz, p.tx);
+    const y = exam ? (examRamp ? (examHeightAt(p.x,p.z).y+0.16) : 0.14) : (0.14 + groundH(p.x,p.z));
+    m.position.set(p.x, y, p.z);
     m.rotation.y=h - Math.PI/2; m.rotation.x=-Math.PI/2;
     if(m.material!==mat) m.material=mat;
     const sc=0.85+0.25*Math.min(1, d/18);
@@ -8044,14 +8345,23 @@ function updateNavArrows(dt){
 function navInfo(){
   const g=world.navGroup; const tgt=navTarget();
   const vis=(g && g.visible)?world.navArrows.filter(m=>m.visible):[];
+  const arrows=vis.map(m=>({x:+m.position.x.toFixed(2), z:+m.position.z.toFixed(2), y:+m.position.y.toFixed(2), amber:m.material===world.navMats.amMat}));
+  let onRoad=0, onPad=0, dirt=0;
+  for(const a of arrows){
+    if(isPavedAt(a.x, a.z)){
+      const rd=roadDistAt(a.x, a.z);
+      if(rd.road && rd.d<=ROAD_PAVE[rd.road]+0.6) onRoad++; else onPad++;
+    } else dirt++;
+  }
   return {visible:!!(g&&g.visible), count:vis.length,
-    target:tgt?{x:+tgt.x.toFixed(2), z:+tgt.z.toFixed(2), rev:!!tgt.rev}:null,
+    target:tgt?{x:+tgt.x.toFixed(2), z:+tgt.z.toFixed(2), rev:!!tgt.rev, hub:tgt.hub||null}:null,
     amber: vis.length?vis[0].material===world.navMats.amMat:false,
     opacity: vis.length?+vis[0].material.opacity.toFixed(3):0,
     y: vis.length?+vis[0].position.y.toFixed(2):null,
-    first: vis.length?{x:+vis[0].position.x.toFixed(2), z:+vis[0].position.z.toFixed(2)}:null};
+    first: vis.length?{x:+vis[0].position.x.toFixed(2), z:+vis[0].position.z.toFixed(2)}:null,
+    arrows, onRoad, onPad, dirt, routeLen:+(NAV.routeLen||0).toFixed(2),
+    veh:{x:+NAV.veh.x.toFixed(2), z:+NAV.veh.z.toFixed(2)}};
 }
-
 /* ============================================================
    MAIN LOOP
 ============================================================ */
@@ -8095,6 +8405,7 @@ function frame(now){
     if(EXAM.active) examTick(dt);
     updateTech(dt, inp);
     updateHapticsFx(dt);
+    updateOffroadPenalty(dt);
 
     // audio info (v2.0: 믹서·중립 레빙·비·에어브레이크 · v2.1: 리타더)
     const act = EXAM.active ? (EXAM.mode==='large_bus'?bus:exRig.tr) : (game.active==='dump' ? truck : (game.active==='mixer' ? mixer : tractor));
@@ -8328,7 +8639,7 @@ const ldTasks=[
   ['초기 구동계 점검', ()=>{
     resetRig(W.spawnRig.x, W.spawnRig.z, W.spawnRig.h);
     resetTruck(W.spawnTruck.x, W.spawnTruck.z, W.spawnTruck.h);
-    resetMixer(-54, 14.5, 0);
+    resetMixer(W.mixerIdle.x, W.mixerIdle.z, W.mixerIdle.h);
     renderActions();
   }],
   ['면허시험장 건설', ()=>{
@@ -8575,7 +8886,7 @@ window.__hf={
   /* ---- v2.3 검증용: 보호 구역 좌표 + 카메라 오빗 상태 ---- */
   guardInfo(){ layoutTouchGuards();
     const rc=(el)=>{ if(!el) return null; const b=el.getBoundingClientRect(); return {l:Math.round(b.left), t:Math.round(b.top), r:Math.round(b.right), b:Math.round(b.bottom), w:Math.round(b.width), h:Math.round(b.height)}; };
-    return { version:'hf-3.0.0', marginWheel:GUARD.marginWheel, marginPedal:GUARD.marginPedal,
+    return { version:'hf-3.1.0', marginWheel:GUARD.marginWheel, marginPedal:GUARD.marginPedal,
       rects:GUARD.rects.map(r=>({l:r.l, t:r.t, r:r.r, b:r.b})),
       wheel:rc($('wheel')), pedalRow:rc($('pedalRow')), gearBox:rc($('gearBox')), brake:rc($('brakePedal')), accel:rc($('accelPedal')), actions:rc($('actions')),
       guardPtCount:GUARD.ptrs.size, camPtrCount:camPtrs.size,
@@ -8617,7 +8928,31 @@ window.__hf={
   commsInfo(){ return {toast:this.toastInfo(), fps:game.fps||0}; },
   navInfo(){ return navInfo(); },
   _dbg:{ get scene(){return scene;}, get camera(){return camera;}, get renderer(){return renderer;}, get rendererCfg(){return rendererCfg;} },
-  version:'hf-3.0.0',
+  version:'hf-3.1.0',
+  /* ---- v3.1 검증용: 현장 1.5× 확장 · 도로망 · 과태료 ---- */
+  siteInfo(){ const roads={};
+    for(const k of ROAD_KEYS){ const r=world['road'+k]; if(!r) continue; roads[k]={len:+r.len.toFixed(2), width:ROAD_W[k], paveHalf:ROAD_PAVE[k], name:ROAD_NAMES[k], ctrl:W['road'+k], samples:roadPts[k].length}; }
+    const pads=PADS_PAVED.map(p=>({name:p.name,x:p.x,z:p.z,w:p.w,d:p.d}));
+    return { version:'hf-3.1.0', scale:SITE_SCALE, roads, pads, unload:Object.assign({},W.unload), pour:Object.assign({},W.pour),
+      W:{ hopper:W.hopper, unload:W.unload, cargoBay:W.cargoBay, pour:W.pour, pad:W.pad, dockPark:W.dockPark, parking:W.parking, office:W.office, rampMark:W.rampMark,
+          spawnTruck:W.spawnTruck, spawnRig:W.spawnRig, truckSpawnM5:W.truckSpawnM5, mixerSpawn:W.mixerSpawn, mixerIdle:W.mixerIdle, mound:W.mound, hill:W.hill,
+          fenceX:W.fenceX, fenceZ:W.fenceZ, deckX0:W.deckX0, deckX1:W.deckX1, deckZ0:W.deckZ0, deckZ1:W.deckZ1, dockFaceX:W.dockFaceX },
+      hubEdges:(()=>{ if(!world.roadA) return null; const g=NAV.graph||(NAV.graph=buildNavGraph()); return {nodes:g.nodes.length, edges:g.adj.reduce((a,b)=>a+b.length,0)/2, hubs:Object.keys(g.hub)}; })(),
+      markers:Object.keys(MARKER_DEFS).map(k=>({key:k, x:MARKER_DEFS[k].x, z:MARKER_DEFS[k].z, label:MARKER_DEFS[k].label})),
+      dists:{ hopperUnload:+Math.hypot(W.hopper.x-W.unload.x, W.hopper.z-W.unload.z).toFixed(2),
+              hopperCargo:+Math.hypot(W.hopper.x-W.cargoBay.x, W.hopper.z-W.cargoBay.z).toFixed(2),
+              cargoDelivery:+Math.hypot(W.cargoBay.x-W.pad.x, W.cargoBay.z-W.pad.z).toFixed(2),
+              hopperPour:+Math.hypot(W.hopper.x-W.pour.x, W.hopper.z-W.pour.z).toFixed(2) },
+      examUntouched:{ pad:{x:0,z:258,w:150,d:128}, z:{ox:-38,oz:230}, s:{cx:0,cz:238,R:10}, t:{cx:38,oz:238}, p:{cx:-40,oz:282}, ramp:{ox:4,oz:293}, road:{oz:316}, trailer:{ox:-38,oz:262} } };
+  },
+  roadProbe(){ const out={}; for(const k of ROAD_KEYS){ const r=world['road'+k]; out[k]=r?{len:+r.len.toFixed(3), width:ROAD_W[k], pts:r.curve.getSpacedPoints(Math.round(r.len/2)).map(v=>[+v.x.toFixed(2), +v.z.toFixed(2)])}:null; } return out; },
+  penInfo(){ const el=$('penToast'); const r=el?el.getBoundingClientRect():null; const cs=el?getComputedStyle(el):null;
+    return { amount:PEN.AMOUNT, cooldown:PEN.COOLDOWN, count:PEN.count, total:PEN.total, lastAt:PEN.lastAt, lastCharged:PEN.lastCharged, money:game.money,
+      off:PEN.off, offT:+PEN.offT.toFixed(2), active:penaltyActive(), mission:(game.mission?game.mission.id:null),
+      show:!!(el&&el.classList.contains('show')), text:($('penToastMsg')||{}).textContent||'',
+      rect:r?{l:Math.round(r.left),t:Math.round(r.top),r:Math.round(r.right),b:Math.round(r.bottom),w:Math.round(r.width),h:Math.round(r.height)}:null,
+      bg:cs?cs.backgroundColor:null, vh:innerHeight, limitY:Math.round(innerHeight*0.35), trauma:+fx.trauma.toFixed(2),
+      soundPens:(sound.stats.penalties||0), vibeLog:fx.vibeLog.slice(-6), paved:isPavedAt(penaltyVeh().x, penaltyVeh().z) }; },
   tipInfo(){ const el=$('exTip'), hl=$('ctlHL'); const r=(el && !el.hidden)?el.getBoundingClientRect():null;
     const rings=hl?[...hl.children].filter(x=>x.style.display!=='none').map(x=>{ const b=x.getBoundingClientRect(); return {for:x.dataset.for, x:Math.round(b.left), y:Math.round(b.top), w:Math.round(b.width), h:Math.round(b.height), amber:x.classList.contains('amber')}; }):[];
     return { visible:!!(el && !el.hidden && el.classList.contains('show')), key:TIP.key, num:el?$('exTipNum').textContent:null, main:el?$('exTipMain').textContent:null,
