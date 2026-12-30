@@ -171,63 +171,147 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
 .mc.locked .mc-num{background:#2a3646;color:#8d9bad;box-shadow:none;}
 .mc.sandbox{border-color:rgba(255,210,26,.5);background:linear-gradient(180deg,rgba(46,38,10,.92),rgba(20,26,30,.94));}
 .mc.sandbox .mc-num{background:linear-gradient(180deg,#3d4a5c,#232e3c);color:#ffd21a;font-size:20px;}
+.mc.tutorial{border-color:rgba(56,189,248,.6);background:linear-gradient(180deg,rgba(12,36,60,.94),rgba(15,23,42,.96));}
+.mc.tutorial .mc-num{background:linear-gradient(180deg,#7DD3FC,#0EA5E9);color:#041E2E;font-size:22px;}
+.mc.tutorial .mc-tag{background:rgba(56,189,248,.18);color:#7DD3FC;}
+.mc.tutorial.cleared .mc-num{background:linear-gradient(180deg,#FBBF24,#F59E0B);color:#1C1206;}
+.mc.tutorial.cleared .mc-tag{background:rgba(245,158,11,.2);color:#FBBF24;}
 
-/* ---------- HUD ---------- */
+/* ---------- HUD: 다크 네이비 · 안전 앰버 · 시안 '운송 계기판' (오리지널) ---------- */
 #hud{position:fixed;top:0;left:0;right:0;z-index:20;pointer-events:none;
-  padding:calc(env(safe-area-inset-top) + 8px) 10px 0;
-  background:linear-gradient(180deg,rgba(5,10,18,.78) 0%,rgba(5,10,18,.42) 72%,rgba(5,10,18,0) 100%);}
-.hrow{display:flex;align-items:center;gap:6px;}
-.hrow.r1{margin-bottom:6px;}
-.mission-box{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:44px;padding:0 9px;border-radius:12px;
-  background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
-.tag{flex:none;background:var(--yellow);color:#151005;font-weight:800;font-size:11.5px;padding:3px 6px;border-radius:6px;white-space:nowrap;}
-.mtitle{font-size:15px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
-.equip-switch{flex:none;display:flex;gap:3px;padding:3px;border-radius:13px;background:var(--panel);
-  border:1px solid rgba(255,255,255,.12);pointer-events:auto;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
-.eq-btn{min-height:44px;padding:0 8px;border:0;border-radius:10px;background:transparent;color:var(--muted);
-  font-size:12.5px;font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:3px;position:relative;}
-.eq-btn::after{content:"";position:absolute;inset:-3px 0;}
-.eq-btn.on{background:linear-gradient(180deg,#ffe066,#f5a91b);color:#171006;box-shadow:0 2px 10px rgba(255,210,26,.35);}
-#menuBtn{pointer-events:auto;}
-.steps-box{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;padding:5px 10px;border-radius:12px;
-  background:var(--panel);border:1px solid rgba(255,255,255,.09);font-size:12.5px;line-height:1.32;font-weight:700;
-  color:#eef3f9;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
-#mStats{flex:none;height:44px;padding:0 9px;border-radius:12px;background:var(--panel);border:1px solid var(--line);
-  display:flex;flex-direction:column;justify-content:center;align-items:flex-end;line-height:1.12;white-space:nowrap;}
-#mStats .money{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:15px;font-weight:800;color:var(--yellow);}
-#mStats .lv{font-size:10px;font-weight:700;color:var(--muted);}
-#camBtn{flex:none;flex-direction:column;gap:0;padding:0 7px;min-width:52px;pointer-events:auto;}
-#camBtn .ic{font-size:14px;line-height:1.1;}
-#camBtn b{font-size:10px;color:var(--yellow);}
-.m-progress{height:4px;margin:6px 2px 0;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden;}
-.m-progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--yellow),var(--orange));transition:width .25s;}
+  display:flex;align-items:flex-start;justify-content:space-between;gap:8px;
+  padding:calc(env(safe-area-inset-top) + 8px) 10px 0;}
+#hudLeft{flex:1 1 auto;min-width:0;max-width:400px;display:flex;flex-direction:column;gap:6px;}
+#hudRight{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+/* 좌상단: 슬림 운행 바 (다크 슬레이트 글래스 + 앰버 좌측 띠) */
+#missionCard{width:100%;border-radius:12px;overflow:hidden;pointer-events:none;color:#E2E8F0;
+  background:linear-gradient(180deg,rgba(15,23,42,.9),rgba(15,23,42,.76));
+  border:1px solid rgba(56,189,248,.26);border-left:3px solid #F59E0B;
+  box-shadow:0 8px 22px rgba(2,6,23,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+.mcard-head{display:flex;align-items:center;gap:6px;padding:6px 9px 2px;min-width:0;}
+.mcard-dot{flex:none;width:7px;height:7px;border-radius:50%;background:#38BDF8;box-shadow:0 0 8px #38BDF8;animation:livedot 1.6s ease-in-out infinite;}
+@keyframes livedot{0%,100%{opacity:1;}50%{opacity:.3;}}
+#mTag{flex:none;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;
+  background:rgba(245,158,11,.14);color:#FBBF24;border:1px solid rgba(245,158,11,.42);white-space:nowrap;}
+#mTitle{flex:1;font-size:13px;font-weight:800;color:#F1F5F9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;letter-spacing:-.01em;}
+#mTime{font-size:11px;font-weight:800;color:#7DD3FC;font-variant-numeric:tabular-nums;letter-spacing:.02em;}
+.mcard-row{display:flex;align-items:center;gap:7px;padding:3px 9px 0;}
+.mcard-bar{flex:1;height:6px;border-radius:3px;background:rgba(148,163,184,.22);overflow:hidden;}
+.mcard-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#38BDF8,#F59E0B);transition:width .25s;}
+.mcard-v{flex:none;font-size:12.5px;font-weight:800;color:#FBBF24;font-variant-numeric:tabular-nums;min-width:34px;text-align:right;}
+.mcard-steps{padding:4px 9px 0;font-size:11px;line-height:1.3;font-weight:600;color:#94A3B8;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;}
+.mcard-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 9px 6px;
+  font-size:10px;font-weight:800;color:#64748B;letter-spacing:.04em;}
+#mWallet{color:#FBBF24;font-weight:800;white-space:nowrap;letter-spacing:0;}
+#statusChip{min-width:120px;max-width:180px;padding:5px 10px;border-radius:10px;background:rgba(15,23,42,.86);
+  border:1px solid rgba(56,189,248,.3);text-align:center;pointer-events:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+#statusText{font-size:11.5px;font-weight:800;color:#E2E8F0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mini-bar{height:4px;border-radius:3px;background:rgba(148,163,184,.22);margin-top:4px;overflow:hidden;}
+.mini-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#38BDF8,#F59E0B);}
+/* 우상단: 라운드 아이콘 버튼 */
+#topBtns{display:flex;gap:5px;pointer-events:auto;}
+.ubtn{width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(56,189,248,.3);
+  background:rgba(15,23,42,.82);color:#E2E8F0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(2,6,23,.45);}
+.ubtn:active{transform:scale(.93);}
+.ubtn .u-ic{font-size:14px;line-height:1.1;color:#7DD3FC;}
+.ubtn .u-lb{font-size:8.5px;font-weight:800;letter-spacing:-.03em;color:#CBD5E1;white-space:nowrap;}
+.ubtn.on{background:linear-gradient(180deg,#FBBF24,#F59E0B);border-color:rgba(251,191,36,.9);}
+.ubtn.on .u-ic,.ubtn.on .u-lb{color:#1C1206;}
+/* 우상단 아래: 디지털 운행 트립미터 (적재 게이지 · 속도 · D/R · 경사 · 적재함 · 결박) */
+#gaugeBox{width:196px;border-radius:14px;pointer-events:none;color:#E2E8F0;padding:6px 8px 7px;
+  background:linear-gradient(180deg,rgba(15,23,42,.92),rgba(2,6,23,.88));border:1px solid rgba(56,189,248,.28);
+  box-shadow:0 8px 22px rgba(2,6,23,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+.gb-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:9.5px;font-weight:800;letter-spacing:.1em;color:#7DD3FC;white-space:nowrap;}
+#gLoad{color:#FBBF24;font-size:10.5px;letter-spacing:0;}
+.gb-gauge{display:flex;gap:2px;height:7px;margin:5px 0 6px;}
+.gb-gauge i{display:block;height:100%;flex:1;border-radius:1.5px;background:rgba(148,163,184,.2);}
+.gb-gauge i.on{background:linear-gradient(180deg,#FBBF24,#F59E0B);box-shadow:0 0 6px rgba(245,158,11,.55);}
+.gb-mid{display:flex;align-items:center;gap:7px;}
+.gb-speed{display:flex;align-items:baseline;gap:3px;flex:1;min-width:0;}
+#gSpeed{font-size:27px;font-weight:800;line-height:1;color:#38BDF8;font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-shadow:0 0 12px rgba(56,189,248,.45);}
+.gb-speed span{font-size:9px;font-weight:800;color:#64748B;}
+.gb-vis{position:relative;width:56px;height:40px;border-radius:7px;overflow:hidden;flex:none;
+  background:linear-gradient(180deg,rgba(56,189,248,.14) 0%,rgba(15,23,42,.1) 58%,rgba(180,120,60,.55) 58%,rgba(120,72,32,.75) 100%);
+  border:1px solid rgba(56,189,248,.22);}
+.gb-bed{position:absolute;left:6px;bottom:10px;width:40px;height:6px;border-radius:2px;background:#F59E0B;
+  box-shadow:0 0 6px rgba(245,158,11,.5);transform-origin:5px 50%;transition:transform .12s linear;}
+.gb-dirt{position:absolute;left:7px;top:-6px;width:22px;height:7px;border-radius:50% 50% 0 0;background:#B45309;opacity:0;
+  transform-origin:0% 100%;transition:opacity .2s, transform .2s;}
+#gGearBox{flex:none;width:38px;height:38px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;
+  border:1px solid rgba(56,189,248,.5);background:rgba(56,189,248,.12);}
+#gGearBox .gb-gear-cap{font-size:8px;font-weight:800;color:#7DD3FC;letter-spacing:.06em;}
+#gGearBox b{font-size:19px;font-weight:800;color:#38BDF8;font-family:'Barlow Condensed',Pretendard,sans-serif;}
+#gGearBox.rev{border-color:rgba(245,158,11,.85);background:rgba(245,158,11,.16);}
+#gGearBox.rev .gb-gear-cap{color:#FBBF24;}
+#gGearBox.rev b{color:#F59E0B;}
+.gb-rows{display:flex;gap:5px;margin-top:6px;}
+.gb-line{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;padding:3px 6px;border-radius:7px;background:rgba(148,163,184,.1);white-space:nowrap;}
+.gb-line span{font-size:8px;font-weight:800;color:#64748B;letter-spacing:.04em;}
+.gb-line b{font-size:11px;font-weight:800;color:#E2E8F0;overflow:hidden;text-overflow:ellipsis;}
+#hud.compact #missionCard,#hud.compact #gaugeBox,#hud.compact #statusChip{display:none;}
 
 /* ---------- 컨트롤 ---------- */
 #controls{position:fixed;inset:0;z-index:15;pointer-events:none;}
-#joyBase{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom) + 16px);
-  width:126px;height:126px;border-radius:50%;pointer-events:auto;touch-action:none;
-  background:radial-gradient(circle at 50% 42%, rgba(28,44,62,.50), rgba(8,15,25,.84));
-  border:2px solid rgba(255,210,26,.6);box-shadow:0 8px 24px rgba(0,0,0,.4), inset 0 0 0 9px rgba(255,255,255,.045);}
-#joyBase.dim{opacity:.45;}
-#joyBase::before,#joyBase::after{content:"";position:absolute;left:50%;top:50%;background:rgba(255,255,255,.14);pointer-events:none;}
-#joyBase::before{width:70%;height:2px;transform:translate(-50%,-50%);}
-#joyBase::after{width:2px;height:70%;transform:translate(-50%,-50%);}
-#joyKnob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;
-  background:radial-gradient(circle at 38% 30%, #fff3a8, #ffd21a 45%, #f0991a 100%);
-  border:2px solid rgba(255,255,255,.8);box-shadow:0 5px 14px rgba(0,0,0,.5);
-  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#221605;
-  pointer-events:none;will-change:transform;}
-.joy-cap{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:10.5px;font-weight:800;
-  color:rgba(255,255,255,.72);letter-spacing:.12em;pointer-events:none;}
-.joy-arrow{position:absolute;left:50%;font-size:10px;color:rgba(255,255,255,.5);pointer-events:none;}
-.joy-arrow.up{top:5px;transform:translateX(-50%);}
-.joy-arrow.down{bottom:22px;transform:translateX(-50%);}
-#actions{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 16px);
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:min(200px,52vw);pointer-events:auto;}
-.act{min-height:48px;border-radius:13px;border:1px solid rgba(255,255,255,.22);background:rgba(12,22,34,.9);
-  color:#fff;font-size:13px;font-weight:800;padding:4px 6px;line-height:1.14;white-space:nowrap;
+/* ---------- 차량 핸들 (좌하단) ---------- */
+#wheel{position:absolute;left:max(10px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom) + 14px);
+  width:132px;height:132px;border-radius:50%;pointer-events:auto;touch-action:none;cursor:grab;
+  background:radial-gradient(circle at 50% 42%, rgba(26,40,58,.62), rgba(6,12,20,.86));
+  border:2px solid rgba(255,210,26,.55);box-shadow:0 8px 24px rgba(0,0,0,.45), inset 0 0 0 6px rgba(255,255,255,.04);}
+#wheel.grab{cursor:grabbing;border-color:rgba(255,210,26,.95);}
+#wheel.dim{opacity:.45;}
+#wheel::before{content:"";position:absolute;left:50%;top:-11px;margin-left:-7px;width:0;height:0;
+  border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid #ffd21a;opacity:.9;pointer-events:none;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.6));}
+#wheelSvg{display:block;width:100%;height:100%;transform-origin:50% 50%;will-change:transform;
+  filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));pointer-events:none;}
+
+/* ---------- 오토 기어(D/R) + 페달 (우하단) ---------- */
+#drivePad{position:absolute;right:max(10px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 14px);
+  display:flex;flex-direction:column;align-items:flex-end;gap:7px;pointer-events:none;}
+.miniSq{width:48px;height:44px;border-radius:11px;border:1px solid rgba(255,255,255,.2);background:rgba(12,20,30,.72);
+  color:#fff;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;pointer-events:auto;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.32);}
+.miniSq:active{transform:scale(.94);}
+#gearBox{display:flex;align-items:center;gap:5px;padding:3px;border-radius:14px;pointer-events:auto;
+  background:var(--panel);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+.gear-cap{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.06em;padding:0 1px 0 5px;}
+.gear{min-height:46px;min-width:60px;padding:2px 9px;border-radius:11px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.06);color:#cfd9e4;display:flex;align-items:center;justify-content:center;gap:4px;line-height:1;}
+.gear b{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:23px;font-weight:800;}
+.gear i{font-style:normal;font-size:10.5px;font-weight:800;opacity:.9;}
+.gear:active{transform:scale(.96);}
+#gearD.on{background:linear-gradient(180deg,#7DD3FC,#0EA5E9);border-color:rgba(255,255,255,.65);color:#041E2E;box-shadow:0 2px 12px rgba(56,189,248,.55);}
+#gearR.on{background:linear-gradient(180deg,#FBBF24,#D97706);border-color:rgba(255,255,255,.65);color:#1C1206;box-shadow:0 2px 12px rgba(245,158,11,.55);}
+#gearR.rev{animation:revblink .36s steps(1) infinite;}
+@keyframes revblink{0%,100%{filter:brightness(1.35);}50%{filter:brightness(.72);}}
+#pedals{display:flex;align-items:flex-end;gap:10px;pointer-events:auto;perspective:520px;}
+.pedal{position:relative;padding:0;margin:0;border:0;background:none;box-shadow:none;touch-action:none;overflow:visible;
+  display:block;transform-style:preserve-3d;}
+.pedal svg{display:block;width:100%;height:100%;transform-origin:50% 8%;
+  filter:drop-shadow(0 7px 8px rgba(0,0,0,.55));transition:transform .07s ease-out, filter .07s ease-out;}
+#brakePedal{width:78px;height:92px;}
+#accelPedal{width:64px;height:120px;}
+.pedal .p-lbl{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:-.02em;
+  color:#f8fafc;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 6px rgba(0,0,0,.7);pointer-events:none;}
+#accelPedal .p-lbl{color:#1a1204;text-shadow:0 1px 0 rgba(255,255,255,.45);}
+/* 누름: 3D 틸트 + 언더글로우 (브레이크 붉은빛 / 엑셀 시안·앰버) */
+#brakePedal.down svg{transform:rotateX(18deg) translateY(5px) scale(.975);
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.65)) drop-shadow(0 10px 16px rgba(239,68,68,.9)) brightness(.9);}
+#accelPedal.down svg{transform:rotateX(11deg) translateY(3px) scale(.975);
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.65)) drop-shadow(0 10px 16px rgba(56,189,248,.85)) brightness(1.05);}
+#accelPedal.down .p-lbl{text-shadow:0 0 8px rgba(56,189,248,.9),0 1px 0 rgba(255,255,255,.45);}
+/* 하단 중앙: 컴팩트 반투명 아이콘+라벨 버튼 가로 줄 (장비 전환 + 상황별 조작) */
+#actions{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 256px);
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;
+  width:max-content;max-width:calc(100vw - 16px);pointer-events:auto;}
+.act{min-height:48px;min-width:56px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(10,18,28,.72);
+  color:#fff;font-size:11.5px;font-weight:800;padding:4px 8px;line-height:1.12;white-space:nowrap;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   box-shadow:0 4px 14px rgba(0,0,0,.32);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);touch-action:manipulation;}
+.act.eqb{background:rgba(10,18,28,.6);color:#cfd9e4;}
+.act.eqb.on{background:linear-gradient(180deg,#ffe066,#f5a91b);color:#171006;border-color:rgba(255,255,255,.65);}
 .act .ico{font-size:15px;line-height:1;}
 .act.primary{background:linear-gradient(180deg,#ffe066,#f5a91b);color:#1a1204;border-color:rgba(255,255,255,.6);}
 .act.on{background:linear-gradient(180deg,#ff9a3c,#ef6a12);color:#fff;border-color:rgba(255,255,255,.6);}
@@ -235,21 +319,43 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
 .act:disabled{opacity:.36;}
 .act:active:not(:disabled){transform:scale(.96);}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,210,26,.55),0 4px 14px rgba(0,0,0,.32);}50%{box-shadow:0 0 0 7px rgba(255,210,26,0),0 4px 14px rgba(0,0,0,.32);}}
-#statusChip{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom) + 154px);
-  min-width:144px;max-width:min(162px,42vw);padding:7px 11px;border-radius:12px;background:var(--panel);
-  border:1px solid var(--line);text-align:center;pointer-events:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
-#statusText{font-size:12.5px;font-weight:800;color:#fff;display:block;white-space:nowrap;}
-.mini-bar{height:5px;border-radius:3px;background:rgba(255,255,255,.16);margin-top:5px;overflow:hidden;}
-.mini-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#ffe066,#ff8a1f);}
-#kbdHint{display:none;position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:5px 12px;border-radius:9px;
-  background:rgba(6,12,20,.6);font-size:11.5px;color:rgba(255,255,255,.74);font-weight:600;white-space:nowrap;pointer-events:none;}
+#kbdHint{display:none;position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:5px 11px;border-radius:9px;
+  background:rgba(6,12,20,.62);font-size:11px;color:rgba(255,255,255,.78);font-weight:600;line-height:1.35;text-align:center;
+  white-space:normal;width:max-content;max-width:min(520px,calc(100vw - 440px));pointer-events:none;}
 
-/* ---------- 토스트 ---------- */
-#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 132px);transform:translateX(-50%) translateY(-8px);
-  z-index:70;max-width:calc(100% - 30px);padding:10px 16px;border-radius:13px;background:rgba(7,14,23,.95);
-  border:1px solid var(--line);color:#fff;font-size:13.5px;font-weight:700;text-align:center;line-height:1.35;
-  box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .18s, transform .18s;}
-#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+/* ---------- 기초반(튜토리얼) 스포트라이트 + 말풍선 ---------- */
+#tutSpot{position:fixed;z-index:46;border-radius:16px;border:3px solid #F59E0B;pointer-events:none;
+  box-shadow:0 0 0 9999px rgba(2,6,23,.42), 0 0 0 4px rgba(245,158,11,.35), 0 0 22px rgba(245,158,11,.85);
+  animation:tutpulse 1.1s ease-in-out infinite;}
+@keyframes tutpulse{
+  0%,100%{border-color:#F59E0B;box-shadow:0 0 0 9999px rgba(2,6,23,.42), 0 0 0 4px rgba(245,158,11,.35), 0 0 18px rgba(245,158,11,.8);}
+  50%{border-color:#38BDF8;box-shadow:0 0 0 9999px rgba(2,6,23,.42), 0 0 0 7px rgba(56,189,248,.42), 0 0 30px rgba(56,189,248,.95);}
+}
+#tutTip{position:fixed;z-index:47;max-width:min(262px,74vw);padding:8px 11px 9px;border-radius:12px;
+  background:rgba(15,23,42,.96);border:1px solid rgba(56,189,248,.55);color:#E2E8F0;box-shadow:0 10px 30px rgba(2,6,23,.55);
+  pointer-events:none;font-size:12.5px;line-height:1.4;}
+#tutTip .tut-head{display:flex;align-items:center;gap:6px;margin-bottom:3px;font-size:11px;font-weight:800;color:#38BDF8;font-variant-numeric:tabular-nums;}
+#tutTip .tut-title{color:#FBBF24;}
+#tutMsg{font-weight:700;word-break:keep-all;}
+#tutSkip{pointer-events:auto;margin-top:7px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(56,189,248,.45);
+  background:rgba(56,189,248,.12);color:#E0F2FE;font-size:12.5px;font-weight:800;}
+#tutSkip:active{transform:scale(.96);}
+
+/* ---------- 충격 비네트 플래시 ---------- */
+#hitFlash{position:fixed;inset:0;z-index:14;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse at center, rgba(255,60,30,0) 44%, rgba(255,64,30,.62) 100%);}
+#hitFlash.rough{background:radial-gradient(ellipse at center, rgba(255,190,40,0) 52%, rgba(255,170,30,.55) 100%);}
+
+/* ---------- 중앙 알림 토스트 (다크 네이비 교신 바 + 앰버 무전기) ---------- */
+#toast{position:fixed;left:50%;top:30%;transform:translateX(-50%) translateY(-6px);
+  z-index:70;max-width:calc(100% - 24px);padding:7px 16px 7px 8px;border-radius:999px;background:rgba(15,23,42,.9);
+  border:1px solid rgba(56,189,248,.35);color:#E2E8F0;font-size:12.5px;font-weight:700;text-align:left;line-height:1.35;
+  box-shadow:0 8px 26px rgba(2,6,23,.5);opacity:0;pointer-events:none;transition:opacity .18s, transform .18s;
+  display:flex;align-items:center;gap:8px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);width:max-content;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto;cursor:pointer;}
+.toast-ic{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.7);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 0 10px rgba(245,158,11,.35);}
+#toastMsg{min-width:0;}
 
 /* ---------- 모달 ---------- */
 .modal{position:fixed;inset:0;z-index:60;background:rgba(3,8,14,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
@@ -297,17 +403,24 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
 
 /* ---------- 넓은 화면 ---------- */
 @media (min-width:700px){
-  #hud{padding-left:max(18px,calc((100vw - 780px)/2));padding-right:max(18px,calc((100vw - 780px)/2));}
   #kbdHint{display:block;}
-  #joyBase{width:136px;height:136px;left:max(26px,env(safe-area-inset-left));bottom:26px;}
-  #actions{width:236px;right:max(26px,env(safe-area-inset-right));bottom:26px;}
-  .act{min-height:52px;font-size:14px;}
+  #wheel{width:156px;height:156px;left:max(26px,env(safe-area-inset-left));bottom:26px;}
+  #drivePad{right:max(26px,env(safe-area-inset-right));bottom:26px;gap:8px;}
+  #brakePedal{width:92px;height:106px;}
+  #accelPedal{width:72px;height:138px;}
+  #actions{bottom:calc(env(safe-area-inset-bottom) + 284px);gap:7px;}
+  .act{min-height:52px;font-size:12.5px;padding:5px 11px;}
+  #gaugeBox{width:228px;}
+  .ubtn{width:52px;height:52px;}
+  .ubtn .u-ic{font-size:16px;}
+  .ubtn .u-lb{font-size:9.5px;}
+  #missionCard{max-width:400px;}
+  #hud{padding-left:max(16px,calc((100vw - 940px)/2));padding-right:max(16px,calc((100vw - 940px)/2));}
   .t-scroll{align-items:center;}
   .t-top,.t-hero,.t-list,.t-foot{width:min(620px,100%);}
   .t-hero{margin-top:min(19vh,170px);}
   .t-hero p{font-size:16px;}
-  #statusChip{left:max(26px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom) + 182px);max-width:230px;}
-  #toast{top:calc(env(safe-area-inset-top) + 128px);font-size:14.5px;}
+  #toast{font-size:14px;}
   .card{padding:20px;}
 }
 @media (max-height:700px){
@@ -356,48 +469,173 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
   </div>
 </div>
 
-<!-- HUD -->
+<!-- HUD: 다크 네이비·앰버·시안 운송 계기판 -->
 <div id="hud" hidden>
-  <div class="hrow r1">
-    <div class="mission-box">
-      <span id="mTag" class="tag">미션 1</span>
-      <span id="mTitle" class="mtitle">토사 상차·운반</span>
+  <!-- 좌상단: 슬림 운행 바 -->
+  <div id="hudLeft">
+    <div id="missionCard">
+      <div class="mcard-head"><span class="mcard-dot"></span><span id="mTag">배차 1</span><span id="mTitle">토사 상차·운반</span></div>
+      <div class="mcard-row"><div class="mcard-bar"><i id="mBar"></i></div><b class="mcard-v" id="mVal">0%</b></div>
+      <div class="mcard-steps" id="mSteps">…</div>
+      <div class="mcard-foot"><span>운행 기록 <b id="mTime">00:00</b></span><span id="mWallet">₩ 0만 · Lv.1</span></div>
     </div>
-    <div class="equip-switch" role="tablist" aria-label="장비 전환">
-      <button type="button" class="eq-btn on" id="eqDump" data-eq="dump" role="tab">🚛 덤프트럭</button>
-      <button type="button" class="eq-btn" id="eqTrailer" data-eq="trailer" role="tab">🚚 트레일러</button>
+    <div id="statusChip" hidden><span id="statusText">상차 중…</span><div class="mini-bar"><i id="statusBar"></i></div></div>
+  </div>
+  <!-- 우상단: 라운드 아이콘 버튼 + 디지털 운행 트립미터 -->
+  <div id="hudRight">
+    <div id="topBtns">
+      <button type="button" id="btnFold" class="ubtn" aria-label="계기판 접기"><span class="u-ic" id="foldIc">⌃</span><span class="u-lb" id="foldLbl">접기</span></button>
+      <button type="button" id="camBtn" class="ubtn" aria-label="시점 변경"><span class="u-ic">🎥</span><span class="u-lb" id="camLbl">3인칭</span></button>
+      <button type="button" id="btnFull" class="ubtn" aria-label="전체화면"><span class="u-ic">⛶</span><span class="u-lb" id="fullLbl">전체</span></button>
+      <button type="button" id="menuBtn" class="ubtn" aria-label="설정 메뉴"><span class="u-ic">☰</span><span class="u-lb">메뉴</span></button>
     </div>
-    <button type="button" id="menuBtn" class="ibtn" aria-label="설정 메뉴">☰</button>
+    <div id="gaugeBox">
+      <div class="gb-top"><span class="gb-cap">운행 트립</span><span id="gLoad">적재 0%</span></div>
+      <div class="gb-gauge" id="gLoadBar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="gb-mid">
+        <div class="gb-speed"><b id="gSpeed">0</b><span>km/h</span></div>
+        <div class="gb-vis" aria-hidden="true"><div class="gb-bed" id="gBed"><i class="gb-dirt" id="gDirt"></i></div></div>
+        <div id="gGearBox"><span class="gb-gear-cap">기어</span><b id="gGear">D</b></div>
+      </div>
+      <div class="gb-rows">
+        <div class="gb-line"><span>경사</span><b id="gAuxV">+0°</b></div>
+        <div class="gb-line"><span id="gAux3K">적재함</span><b id="gAux3V">0°</b></div>
+        <div class="gb-line"><span>결박</span><b id="gAux2V">해제</b></div>
+      </div>
+    </div>
   </div>
-  <div class="hrow r2">
-    <div class="steps-box" id="mSteps">…</div>
-    <div id="mStats"><span class="money" id="hMoney">₩ 0만</span><span class="lv" id="hLv">Lv.1 · XP 0</span></div>
-    <button type="button" id="camBtn" class="ibtn" aria-label="시점 변경"><span class="ic">🎥</span><b id="camLbl">3인칭</b></button>
-  </div>
-  <div class="m-progress"><i id="mBar"></i></div>
 </div>
 
 <!-- 컨트롤 -->
 <div id="controls" hidden>
-  <div id="joyBase" aria-label="주행·조향 조이스틱">
-    <span class="joy-arrow up">▲</span>
-    <span class="joy-arrow down">▼</span>
-    <div id="joyKnob">GO</div>
-    <span class="joy-cap">주행 · 조향</span>
+  <div id="wheel" role="slider" aria-label="차량 핸들 (좌우로 드래그해 조향)" aria-valuemin="-450" aria-valuemax="450" aria-valuenow="0">
+    <svg id="wheelSvg" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <radialGradient id="wRimG" cx="50%" cy="36%" r="68%">
+          <stop offset="0%" stop-color="#6a7789"/>
+          <stop offset="45%" stop-color="#2b3542"/>
+          <stop offset="100%" stop-color="#0b1017"/>
+        </radialGradient>
+        <linearGradient id="wSpokeG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7c8a9d"/>
+          <stop offset="55%" stop-color="#39444f"/>
+          <stop offset="100%" stop-color="#161d26"/>
+        </linearGradient>
+        <radialGradient id="wHubG" cx="42%" cy="34%" r="72%">
+          <stop offset="0%" stop-color="#55657a"/>
+          <stop offset="55%" stop-color="#1c2531"/>
+          <stop offset="100%" stop-color="#090e15"/>
+        </radialGradient>
+      </defs>
+      <circle cx="60" cy="60" r="47" fill="none" stroke="url(#wRimG)" stroke-width="14"/>
+      <circle cx="60" cy="60" r="47" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="2" stroke-dasharray="2.5 6"/>
+      <circle cx="60" cy="60" r="53.6" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.4"/>
+      <circle cx="60" cy="60" r="40.4" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="2"/>
+      <rect x="14" y="54" width="46" height="12" rx="6" fill="url(#wSpokeG)"/>
+      <rect x="60" y="54" width="46" height="12" rx="6" fill="url(#wSpokeG)"/>
+      <rect x="54" y="60" width="12" height="44" rx="6" fill="url(#wSpokeG)"/>
+      <rect x="20" y="56.6" width="22" height="2.2" rx="1.1" fill="rgba(255,255,255,.22)"/>
+      <rect x="78" y="56.6" width="22" height="2.2" rx="1.1" fill="rgba(255,255,255,.22)"/>
+      <rect x="56.6" y="80" width="2.2" height="20" rx="1.1" fill="rgba(255,255,255,.18)"/>
+      <rect x="28" y="55.5" width="9" height="9" rx="3" fill="#ffd21a"/>
+      <rect x="83" y="55.5" width="9" height="9" rx="3" fill="#ffd21a"/>
+      <circle cx="60" cy="60" r="19" fill="url(#wHubG)" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/>
+      <circle cx="60" cy="60" r="13.5" fill="none" stroke="rgba(255,210,26,.55)" stroke-width="1.2"/>
+      <text x="60" y="65.2" text-anchor="middle" font-size="13.5" font-weight="900" fill="#ffd21a" font-family="Pretendard,'Noto Sans KR',sans-serif">혼</text>
+      <path d="M 51.84 13.71 A 47 47 0 0 1 68.16 13.71" fill="none" stroke="#ffd21a" stroke-width="15" stroke-linecap="round"/>
+    </svg>
   </div>
-  <div id="actions"></div>
-  <div id="statusChip" hidden><span id="statusText">상차 중…</span><div class="mini-bar"><i id="statusBar"></i></div></div>
-  <div id="kbdHint" aria-hidden="true">W/S 주행·후진 · A/D 조향 · E 적재함/램프 · F 화물적재 · G 고정 · H 연결 · C 시점</div>
+  <div id="drivePad">
+    <button type="button" id="hornBtn" class="miniSq" aria-label="경적">📢</button>
+    <div id="gearBox" role="group" aria-label="오토 기어 (D 전진 / R 후진)">
+      <span class="gear-cap">기어</span>
+      <button type="button" id="gearD" class="gear on" aria-pressed="true" aria-label="D 전진 기어"><b>D</b><i>전진</i></button>
+      <button type="button" id="gearR" class="gear" aria-pressed="false" aria-label="R 후진 기어"><b>R</b><i>후진</i></button>
+    </div>
+    <div id="pedals">
+      <button type="button" id="brakePedal" class="pedal" aria-label="브레이크 페달">
+        <svg viewBox="0 0 120 92" aria-hidden="true">
+          <defs>
+            <linearGradient id="bArmG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cbd5e1"/><stop offset="1" stop-color="#475569"/></linearGradient>
+            <linearGradient id="bRubG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#64748b"/><stop offset=".2" stop-color="#334155"/><stop offset="1" stop-color="#0f172a"/></linearGradient>
+            <radialGradient id="bBoltG" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#475569"/></radialGradient>
+          </defs>
+          <path d="M46 0 H74 L70 19 H50 Z" fill="url(#bArmG)" stroke="#0b1220" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="60" cy="6" r="3.4" fill="#0f172a"/><circle cx="60" cy="6" r="1.6" fill="#cbd5e1"/>
+          <rect x="4" y="14" width="112" height="76" rx="11" fill="url(#bRubG)" stroke="#0b1220" stroke-width="3"/>
+          <rect x="8" y="18" width="104" height="68" rx="8" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/>
+          <g fill="#020617" opacity=".62">
+            <rect x="16" y="28" width="88" height="5.5" rx="2.7"/>
+            <rect x="16" y="40" width="88" height="5.5" rx="2.7"/>
+            <rect x="16" y="52" width="88" height="5.5" rx="2.7"/>
+            <rect x="16" y="64" width="88" height="5.5" rx="2.7"/>
+            <rect x="16" y="76" width="88" height="5.5" rx="2.7"/>
+          </g>
+          <g fill="rgba(255,255,255,.13)">
+            <rect x="16" y="34.5" width="88" height="1.4" rx=".7"/>
+            <rect x="16" y="46.5" width="88" height="1.4" rx=".7"/>
+            <rect x="16" y="58.5" width="88" height="1.4" rx=".7"/>
+            <rect x="16" y="70.5" width="88" height="1.4" rx=".7"/>
+          </g>
+          <circle cx="13" cy="23" r="3.4" fill="url(#bBoltG)"/><circle cx="107" cy="23" r="3.4" fill="url(#bBoltG)"/>
+          <circle cx="13" cy="81" r="3.4" fill="url(#bBoltG)"/><circle cx="107" cy="81" r="3.4" fill="url(#bBoltG)"/>
+          <rect x="44" y="87" width="32" height="4" rx="2" fill="#ef4444" opacity=".9"/>
+        </svg>
+        <span class="p-lbl">브레이크</span>
+      </button>
+      <button type="button" id="accelPedal" class="pedal" aria-label="엑셀 가속 페달">
+        <svg viewBox="0 0 84 132" aria-hidden="true">
+          <defs>
+            <linearGradient id="aArmG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#475569"/></linearGradient>
+            <linearGradient id="aMetG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbd5e1"/><stop offset=".35" stop-color="#64748b"/><stop offset=".72" stop-color="#334155"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+            <radialGradient id="aRivG" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f1f5f9"/><stop offset="1" stop-color="#64748b"/></radialGradient>
+          </defs>
+          <rect x="26" y="0" width="32" height="14" rx="5" fill="url(#aArmG)" stroke="#0b1220" stroke-width="2.5"/>
+          <circle cx="42" cy="7" r="3.2" fill="#0f172a"/><circle cx="42" cy="7" r="1.5" fill="#e2e8f0"/>
+          <path d="M14 12 H70 Q78 12 78 20 L74 118 Q73 128 62 128 H22 Q11 128 10 118 L6 20 Q6 12 14 12 Z" fill="url(#aMetG)" stroke="#0b1220" stroke-width="3"/>
+          <path d="M15 16 H69 Q74 16 74 21 L70.5 116 Q69.8 124 61 124 H23 Q14.2 124 13.5 116 L10 21 Q10 16 15 16 Z" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.4"/>
+          <g fill="#020617" opacity=".62">
+            <rect x="22" y="34" width="6.5" height="46" rx="3.2"/>
+            <rect x="34" y="30" width="6.5" height="50" rx="3.2"/>
+            <rect x="46" y="30" width="6.5" height="50" rx="3.2"/>
+            <rect x="58" y="34" width="6.5" height="46" rx="3.2"/>
+          </g>
+          <g fill="#020617" opacity=".62">
+            <rect x="24" y="92" width="6" height="20" rx="3" transform="rotate(24 27 102)"/>
+            <rect x="39" y="94" width="6" height="20" rx="3" transform="rotate(24 42 104)"/>
+            <rect x="54" y="96" width="6" height="18" rx="3" transform="rotate(24 57 105)"/>
+          </g>
+          <g fill="url(#aRivG)"><circle cx="18" cy="24" r="2.8"/><circle cx="66" cy="24" r="2.8"/><circle cx="20" cy="116" r="2.8"/><circle cx="64" cy="116" r="2.8"/></g>
+          <rect x="73" y="30" width="2.6" height="76" rx="1.3" fill="#f59e0b" opacity=".85"/>
+        </svg>
+        <span class="p-lbl">엑셀</span>
+      </button>
+    </div>
+  </div>
+  <div id="actions" role="toolbar" aria-label="장비 전환·조작"></div>
+  <div id="kbdHint" aria-hidden="true">W/↑ 엑셀 · S/↓ 브레이크 · A/D 핸들 · Shift 기어 · E 적재함/램프 · F 화물적재 · G 고정 · H 연결 · C 시점</div>
 </div>
 
-<!-- 토스트 -->
-<div id="toast" role="status" aria-live="polite"></div>
+<!-- 기초반(튜토리얼) 스포트라이트 + 말풍선 -->
+<div id="tutSpot" hidden aria-hidden="true"></div>
+<div id="tutTip" hidden role="dialog" aria-label="기초반 안내">
+  <div class="tut-head"><span id="tutStep">1 / 5</span><span class="tut-title">기초반</span></div>
+  <div id="tutMsg">…</div>
+  <button type="button" id="tutSkip">건너뛰기 ›</button>
+</div>
+
+<!-- 충격 비네트 플래시 -->
+<div id="hitFlash" aria-hidden="true"></div>
+
+<!-- 중앙 알림 토스트 -->
+<div id="toast" role="status" aria-live="polite"><span class="toast-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="12" height="14" rx="2.5"/><path d="M9 4l1.4-1.8M12 7V3.2"/><path d="M9.5 11.5h5M9.5 15h5"/></svg></span><span id="toastMsg"></span></div>
 
 <!-- 설정 -->
 <div id="settings" class="modal" hidden>
   <div class="card">
     <div class="card-h"><h2>설정</h2><button type="button" id="setClose" class="ibtn" aria-label="닫기">✕</button></div>
     <div class="set-row"><span>🔊 사운드</span><button type="button" id="setSound" class="toggle">켜짐</button></div>
+    <div class="set-row"><span>📳 진동 (햅틱)</span><button type="button" id="setVibrate" class="toggle">켜짐</button></div>
     <div class="set-row"><span>🎥 카메라 시점</span>
       <div class="seg" id="setCam">
         <button type="button" data-cam="0">3인칭</button>
@@ -531,14 +769,18 @@ const store={
 ============================================================ */
 const game={
   screen:'loading', active:'dump', camMode:0, mission:null,
-  money:0, xp:0, sound:true,
+  money:0, xp:0, sound:true, vibrate:true,
   cleared:{}, paints:{dump:'yellow', trailer:'yellow'},
   t:0, titleT:0, inputLock:false, uiPaused:false,
   cargoCycle:0,
 };
-const joy={x:0,y:0,id:null};
+/* 조향 핸들(각도) + 오토 기어(D/R) + 페달 상태 */
+const WHEEL_MAX=450;          // 핸들 최대 회전각(±도)
+const STEER_FULL_DEG=360;     // 조향 100%가 되는 핸들 회전각(도)
+const wheel={deg:0, shown:null, dragId:null, lastAng:0};
+const ctrl={gear:'D', accelPtrs:new Set(), brakePtrs:new Set()};
 const keys={};
-const ZERO_IN={thr:0,str:0};
+const ZERO_IN={thr:0,str:0,brake:false};
 let settingsOpen=false;
 
 /* ============================================================
@@ -1106,6 +1348,7 @@ function buildSite(){
   buildEmbankment();
   buildMarkers();
   buildGuides();
+  buildRoadSamples();
 }
 function buildGuides(){
   const g=new THREE.Group(); g.visible=false; scene.add(g);
@@ -1654,8 +1897,10 @@ function buildTruckModel(){
   const plate=new THREE.Mesh(new THREE.PlaneGeometry(0.72,0.26), new THREE.MeshStandardMaterial({map:TEX.plate, roughness:.6}));
   plate.position.set(-4.575,0.8,0.3); plate.rotation.y=-Math.PI/2; body.add(plate);
 
-  // ---- bed
-  const bed=new THREE.Group(); bed.position.set(1.25,1.45,0); body.add(bed);
+  // ---- bed (적재함) — 피벗(힌지)은 트럭 뒤쪽 끝(테일게이트·후미등 위)
+  // bedRoot: 힌지 기준 회전 그룹 · bed: 기존 좌표(앞쪽 기준) 유지용 오프셋 그룹
+  const bedRoot=new THREE.Group(); bedRoot.position.set(-4.35,1.45,0); body.add(bedRoot);
+  const bed=new THREE.Group(); bed.position.set(5.6,0,0); bedRoot.add(bed);
   bx(5.6,0.16,2.5,M.steelD,-2.8,0.08,0,bed);
   bx(5.6,0.22,0.14,M.steelD,-2.8,-0.1,0.42,bed); bx(5.6,0.22,0.14,M.steelD,-2.8,-0.1,-0.42,bed);
   const wallMat=new THREE.MeshStandardMaterial({color:0x4b5560, metalness:.45, roughness:.55});
@@ -1704,7 +1949,7 @@ function buildTruckModel(){
   const seat=new THREE.Object3D(); seat.position.set(3.15,3.08,-0.58); body.add(seat);
   const seatTarget=new THREE.Object3D(); seatTarget.position.set(10,-1.0,0); seat.add(seatTarget);
 
-  return {root, body, paint, bed, tailgate, heaps, pourPoint, cyls, wheels, frontPivots, seat, seatTarget};
+  return {root, body, paint, bed, bedRoot, tailgate, heaps, pourPoint, cyls, wheels, frontPivots, seat, seatTarget};
 }
 
 function buildTractorModel(){
@@ -1962,7 +2207,12 @@ const sound={
       const bo=ctx.createOscillator(); bo.type='square'; bo.frequency.value=1020;
       const bg=ctx.createGain(); bg.gain.value=0;
       bo.connect(bg); bg.connect(this.master); bo.start();
-      this.nodes={o1,o2,o3,lp,chug,lfo,eng,hg,pg,bg,pf};
+      // off-road rough gravel noise (비포장 잔진동 사운드)
+      const rs=ctx.createBufferSource(); rs.buffer=buf; rs.loop=true;
+      const rf=ctx.createBiquadFilter(); rf.type='bandpass'; rf.frequency.value=640; rf.Q.value=0.6;
+      const rg=ctx.createGain(); rg.gain.value=0;
+      rs.connect(rf); rf.connect(rg); rg.connect(this.master); rs.start();
+      this.nodes={o1,o2,o3,lp,chug,lfo,eng,hg,pg,bg,pf,rf,rg};
     }catch(e){ this.ctx=null; }
   },
   resume(){ if(this.ctx && this.ctx.state==='suspended'){ this.ctx.resume().catch(()=>{}); } },
@@ -1984,6 +2234,9 @@ const sound={
       let beep=0;
       if(info.reverse){ if((this.beepT % 0.72) < 0.36) beep=0.07; } else this.beepT=0;
       n.bg.gain.setTargetAtTime(beep, t, 0.012);
+      const rough=info.rough||0;
+      n.rg.gain.setTargetAtTime(rough*0.22, t, 0.05);
+      n.rf.frequency.setTargetAtTime(460 + rough*640, t, 0.08);
     }catch(e){}
   },
   blip(freq, dur, type, vol, delay){
@@ -2011,6 +2264,17 @@ const sound={
   clunk(){ this.burst(0.22, 220, 0.3, 'lowpass'); this.blip(72, 0.25, 'sine', 0.26); },
   horn(){ this.blip(370, 0.55, 'sawtooth', 0.085); this.blip(440, 0.55, 'sawtooth', 0.085); },
   click(){ this.blip(880, 0.06, 'square', 0.06); },
+  crash(power){
+    if(!this.ctx || !this.master) return;
+    try{
+      const t=this.ctx.currentTime, p=clamp(power||0.5, 0.2, 1);
+      const o=this.ctx.createOscillator(), g=this.ctx.createGain();
+      o.type='sine'; o.frequency.setValueAtTime(118, t); o.frequency.exponentialRampToValueAtTime(34, t+0.3);
+      g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.5*p, t+0.012); g.gain.exponentialRampToValueAtTime(0.0001, t+0.38);
+      o.connect(g); g.connect(this.master); o.start(t); o.stop(t+0.45);
+      this.burst(0.22+0.22*p, 780, 0.34*p, 'lowpass');
+    }catch(e){}
+  },
   fanfare(){
     const seq=[[523,0,0.16],[659,0.13,0.16],[784,0.26,0.16],[1047,0.40,0.2],[1319,0.62,0.6]];
     for(const s of seq) this.blip(s[0], s[2], 'triangle', 0.19, s[1]);
@@ -2018,6 +2282,129 @@ const sound={
     this.burst(0.5, 6000, 0.05, 'highpass', 0.62);
   }
 };
+
+/* ============================================================
+   HAPTICS (진동) · 추돌/도로이탈 피드백 · 충격 카메라 셰이크
+============================================================ */
+const fx={
+  trauma:0, rumble:0, flash:0, flashKind:'crash', flashShown:false,
+  offRoad:false, offRoadT:0, dustT:0,
+  lastCrashAt:0, lastRoughVib:0,
+  crashCount:0, crashVibCount:0, roughVibCount:0, vibeLog:[],
+};
+function vibrateNow(pat){
+  try{ if(typeof navigator!=='undefined' && typeof navigator.vibrate==='function') navigator.vibrate(pat); }catch(e){}
+}
+function haptic(pat, kind){
+  if(!game.vibrate) return false;
+  vibrateNow(pat);
+  fx.vibeLog.push({t:Math.round(performance.now()), kind:kind||'vib', pat});
+  if(fx.vibeLog.length>16) fx.vibeLog.shift();
+  return true;
+}
+function crashPattern(sp){
+  if(sp<3.5) return 45;                 // 가벼운 접촉
+  if(sp<7.5) return [70,35,110];        // 보통 추돌
+  return [110,50,150];                  // 강한 추돌(속도 비례)
+}
+function onCrash(speed){
+  if(game.screen!=='play') return;
+  const sp=Math.abs(speed||0);
+  if(sp<1.0) return;
+  const now=performance.now();
+  if(now-fx.lastCrashAt<240) return;      // 연속 호출 쿨다운(≥220ms)
+  fx.lastCrashAt=now; fx.crashCount++;
+  const p=clamp((sp-1)/11, 0.22, 1);
+  if(haptic(crashPattern(sp),'crash')) fx.crashVibCount++;
+  fx.trauma=Math.max(fx.trauma, clamp(0.26+0.065*sp, 0.26, 1));
+  fx.flash=Math.max(fx.flash, clamp(0.34+0.05*sp, 0.34, 1)); fx.flashKind='crash';
+  sound.crash(p);
+}
+/* 포장면(아스파트 도로 + 콘크리트 패드) 판정 — 여기 밖은 흙/비포장 */
+const PADS_PAVED=[
+  {x:-31.4,z:-20,w:26,d:12},      // 호프 패드
+  {x:-14,z:12,w:32,d:16},         // 화물 상차 패드
+  {x:40,z:-13,w:30,d:22},         // 납품 패드
+  {x:-46,z:13,w:20,d:13},         // 주차장
+  {x:-12,z:25.5,w:30,d:11},       // 자재 야드
+  {x:-49,z:31,w:12,d:8},          // 사무실
+];
+const roadPts={A:[], B:[]};
+function buildRoadSamples(){
+  for(const k of ['A','B']){
+    const r=world['road'+k]; if(!r || !r.curve) continue;
+    const n=Math.max(8, Math.ceil(r.len/1.0));
+    roadPts[k]=r.curve.getSpacedPoints(n).map(v=>[v.x, v.z]);
+  }
+}
+function distSqToPts(pts, x, z){
+  let m=1e18;
+  for(let i=0;i<pts.length;i++){ const dx=pts[i][0]-x, dz=pts[i][1]-z; const d=dx*dx+dz*dz; if(d<m) m=d; }
+  return m;
+}
+function isPavedAt(x,z){
+  for(let i=0;i<PADS_PAVED.length;i++){
+    const p=PADS_PAVED[i];
+    if(Math.abs(x-p.x)<=p.w/2+2.0 && Math.abs(z-p.z)<=p.d/2+2.0) return true;
+  }
+  if(roadPts.A.length && distSqToPts(roadPts.A,x,z) <= 4.7*4.7) return true;
+  if(roadPts.B.length && distSqToPts(roadPts.B,x,z) <= 4.8*4.8) return true;
+  return false;
+}
+const hitFlashEl=$('hitFlash');
+function updateHapticsFx(dt){
+  const act=game.active==='dump' ? truck : tractor;
+  const sp=Math.abs(act.v);
+  const canDrive=game.screen==='play' && !dockAssist && !game.inputLock;
+  const off=canDrive && sp>2.2 && !isPavedAt(act.x, act.z);
+  if(off){
+    fx.offRoadT+=dt;
+    if(fx.offRoadT>0.45){
+      fx.offRoad=true;
+      const now=performance.now();
+      if(now-fx.lastRoughVib>=300){       // 잔진동 쿨다운 300ms (260~360ms)
+        fx.lastRoughVib=now;
+        if(haptic(25,'rough')) fx.roughVibCount++;
+        fx.flash=Math.max(fx.flash, 0.13); fx.flashKind='rough';
+      }
+      fx.dustT+=dt;
+      if(fx.dustT>0.05){
+        fx.dustT=0;
+        const f=fwd(act.h);
+        spawnDust(act.x-f.x*2.6+(Math.random()<0.5?1:-1)*1.1, act.y, act.z-f.z*2.6+(Math.random()<0.5?1:-1)*1.1);
+        if(Math.random()<0.5) spawnDust(act.x-f.x*3.4+(Math.random()<0.5?1:-1)*1.0, act.y, act.z-f.z*3.4+(Math.random()<0.5?1:-1)*1.0);
+      }
+    }
+  } else { fx.offRoadT=0; fx.dustT=0; fx.offRoad=false; }
+  fx.rumble=fx.offRoad ? clamp(sp/12, 0.3, 1) : 0;
+  if(fx.flash>0) fx.flash=Math.max(0, fx.flash - dt*1.7);
+  if(hitFlashEl){
+    const show=fx.flash>0.004;
+    if(show || fx.flashShown){
+      hitFlashEl.style.opacity=show ? Math.min(1,fx.flash).toFixed(3) : '0';
+      const cls=fx.flashKind==='rough' ? 'rough' : '';
+      if(hitFlashEl.className!==cls) hitFlashEl.className=cls;
+      fx.flashShown=show;
+    }
+  }
+}
+function applyCamShake(dt){
+  const t=game.t; let ax=0, ay=0, az=0;
+  if(fx.trauma>0.001){
+    const s=fx.trauma*fx.trauma;
+    ax+=Math.sin(t*47.3)*s*1.05 + Math.sin(t*29.3+1.3)*s*0.55;
+    ay+=Math.sin(t*53.1+0.7)*s*0.8;
+    az+=Math.cos(t*41.9+2.1)*s*1.05;
+    fx.trauma=Math.max(0, fx.trauma - dt*1.7);
+  }
+  if(fx.rumble>0.001){
+    const r=fx.rumble;
+    ax+=(Math.sin(t*63.7)*0.11 + Math.sin(t*17.3+0.5)*0.06)*r;
+    ay+=Math.sin(t*71.9+0.4)*0.09*r;
+    az+=Math.cos(t*57.1+1.1)*0.08*r;
+  }
+  if(ax||ay||az){ camera.translateX(ax); camera.translateY(ay); camera.translateZ(az); }
+}
 
 /* ============================================================
    CRANE / CARGO STATE
@@ -2060,7 +2447,8 @@ function pushOut(ax,az,rad){
 function stepDrive(m, dt, inp, cfg){
   const s=clamp(inp.str,-1,1), thr=clamp(inp.thr,-1,1);
   m.px=m.x; m.pz=m.z; m.ph=m.h;
-  if(thr>0.03){ if(m.v<-0.2) m.v+=13*dt; else m.v+=cfg.acc*thr*dt; }
+  if(inp.brake){ const dec=11*dt; if(Math.abs(m.v)<=dec) m.v=0; else m.v-=Math.sign(m.v)*dec; }
+  else if(thr>0.03){ if(m.v<-0.2) m.v+=13*dt; else m.v+=cfg.acc*thr*dt; }
   else if(thr<-0.03){ if(m.v>0.2) m.v-=14*dt; else m.v+=cfg.revAcc*thr*dt; }
   else { const dec=2.1*dt; if(Math.abs(m.v)<=dec) m.v=0; else m.v-=Math.sign(m.v)*dec; }
   m.v -= m.v*0.2*dt;
@@ -2165,7 +2553,9 @@ function syncTruckWithTrailer(dt){
     const hitCenter = loc.lx>-12.0 && loc.lx<-6.15 && Math.abs(loc.lz)<2.3;
     const hitFront  = lf.lx>-12.0 && lf.lx<3.0 && Math.abs(lf.lz)<2.3 && loc.lx<-3.0;
     if(hitCenter || hitFront){
+      const hitV=tk.v;
       tk.x=tk.px; tk.z=tk.pz; tk.h=tk.ph; tk.v=0;
+      if(game.active==='dump') onCrash(hitV);      // 올려 있는 램프와 추돌
       hintOnce('rampUp','먼저 [램프 내리기]를 눌러 경사로를 펼치세요');
       clearOnTrailer(tk);
       tk.y=groundH(tk.x,tk.z); tk.pitch=terrainPitchAt(tk.x,tk.z,tk.h,2.8); tk.roll=0;
@@ -2190,7 +2580,9 @@ function syncTruckWithTrailer(dt){
     if(lx>2.0){ lx=2.0; changed=true; }
     if(changed){
       const w=trailerToWorld(lx,lz);
-      tk.x=w.x; tk.z=w.z; tk.v*=0.4;
+      tk.x=w.x; tk.z=w.z;
+      if(game.active==='dump') onCrash(tk.v);      // 데크 측면·적재함 앞벽 충돌
+      tk.v*=0.4;
     }
   }
   const f=fwd(tk.h);
@@ -2219,13 +2611,29 @@ function syncTruckWithTrailer(dt){
 
 function resolvePhysics(step){
   const tr=tractor, ts=trailer, tk=truck;
+  const playing=game.screen==='play';
   // fence clamp truck
+  const tx0=tk.x, tz0=tk.z;
   tk.x=clamp(tk.x,-58,58); tk.z=clamp(tk.z,-42,42);
+  if(tk.x!==tx0 || tk.z!==tz0){
+    if(playing && game.active==='dump'){
+      let nx=0, nz=0;
+      if(tk.x!==tx0) nx = tx0>tk.x ? 1 : -1;
+      if(tk.z!==tz0) nz = tz0>tk.z ? 1 : -1;
+      const nl=Math.hypot(nx,nz)||1; nx/=nl; nz/=nl;
+      const ft0=fwd(tk.h);
+      onCrash((ft0.x*nx + ft0.z*nz)*tk.v);     // 울타리로 파고드는 속도 성분
+    }
+    tk.v*=0.25;
+  }
   const ft=fwd(tk.h);
   let p=[0,0];
   for(const off of [3.6,0,-3.6]){ const q=pushOut(tk.x+ft.x*off, tk.z+ft.z*off, off===0?1.9:1.45); p[0]+=q[0]; p[1]+=q[1]; }
   const pm=Math.hypot(p[0],p[1]);
-  if(pm>0.001){ const k=Math.min(1, 1.2/pm); tk.x+=p[0]*k; tk.z+=p[1]*k; tk.v*=0.8; }
+  if(pm>0.001){
+    if(playing && game.active==='dump') onCrash(tk.v);     // 구조물·장애물 추돌
+    const k=Math.min(1, 1.2/pm); tk.x+=p[0]*k; tk.z+=p[1]*k; tk.v*=0.8;
+  }
   tk.x=clamp(tk.x,-58,58); tk.z=clamp(tk.z,-42,42);
   // rig
   let rp=[0,0];
@@ -2234,8 +2642,22 @@ function resolvePhysics(step){
   const fS=fwd(ts.t);
   for(const off of [5.9,0,-5.8]){ const q=pushOut(ts.x+fS.x*off, ts.z+fS.z*off, off===0?1.7:1.5); rp[0]+=q[0]; rp[1]+=q[1]; }
   const rm=Math.hypot(rp[0],rp[1]);
-  if(rm>0.001){ const k=Math.min(1, 1.2/rm); tr.x+=rp[0]*k; tr.z+=rp[1]*k; tr.v*=0.8; ts.x+=rp[0]*k; ts.z+=rp[1]*k; }
+  if(rm>0.001){
+    if(playing && game.active==='trailer') onCrash(tr.v);
+    const k=Math.min(1, 1.2/rm); tr.x+=rp[0]*k; tr.z+=rp[1]*k; tr.v*=0.8; ts.x+=rp[0]*k; ts.z+=rp[1]*k;
+  }
+  const trx0=tr.x, trz0=tr.z;
   tr.x=clamp(tr.x,-57.5,57.5); tr.z=clamp(tr.z,-41.5,41.5);
+  if(tr.x!==trx0 || tr.z!==trz0){
+    if(playing && game.active==='trailer'){
+      let nx=0, nz=0;
+      if(tr.x!==trx0) nx = trx0>tr.x ? 1 : -1;
+      if(tr.z!==trz0) nz = trz0>tr.z ? 1 : -1;
+      const nl=Math.hypot(nx,nz)||1; nx/=nl; nz/=nl;
+      onCrash((fT.x*nx + fT.z*nz)*tr.v);
+    }
+    tr.v*=0.25;
+  }
   if(ts.coupled){
     const fh=fwd(tr.h); const hx=tr.x+fh.x*W.hitchX, hz=tr.z+fh.z*W.hitchX;
     const f2=fwd(ts.t); ts.x=hx-W.kingpinX*f2.x; ts.z=hz-W.kingpinX*f2.z;
@@ -2244,6 +2666,31 @@ function resolvePhysics(step){
   }
   tr.y=groundH(tr.x,tr.z); ts.y=groundH(ts.x,ts.z);
   syncTruckWithTrailer(step);
+  if(playing && game.active==='dump' && !tk.secured && !tk.snap) collideTruckWithTrailer(tk);
+}
+/* 덤프트럭 ↔ 트레일러(적재함 몸체) 접촉 — 데크 밖에서 옆·앞쪽을 들이받았을 때 */
+function collideTruckWithTrailer(tk){
+  const ts=trailer;
+  if(!ts.model || tk.onZone) return;
+  const f=fwd(tk.h), cT=Math.cos(ts.t), sT=Math.sin(ts.t);
+  let px=0, pz=0, hit=false;
+  for(const c of [[3.6,1.35],[0,1.8],[-3.6,1.35]]){
+    const loc=worldToTrailer(tk.x+f.x*c[0], tk.z+f.z*c[0]);
+    const r=c[1];
+    // 램프가 내려져 있으면 뒤쪽 진입로(로컬 lx<-6.5, 중앙 폭)는 개방
+    if(ts.rampT>0.5 && loc.lx<-6.5 && Math.abs(loc.lz)<=2.35) continue;
+    const ex=6.5+r-Math.abs(loc.lx), ez=1.85+r-Math.abs(loc.lz);
+    if(ex>0 && ez>0){
+      hit=true;
+      let nlx=0, nlz=0;
+      if(ex<ez) nlx=Math.sign(loc.lx||1)*ex; else nlz=Math.sign(loc.lz||1)*ez;
+      px += nlx*cT + nlz*sT; pz += -nlx*sT + nlz*cT;
+    }
+  }
+  if(hit && (px||pz)){
+    if(game.active==='dump') onCrash(tk.v);
+    tk.x+=px; tk.z+=pz; tk.v*=0.45;
+  }
 }
 
 /* ============================================================
@@ -2731,7 +3178,20 @@ function startMission(id){
   game.inputLock=false; game.uiPaused=false;
   game.screen='play';
   hideToast();
-  if(id==='sandbox'){
+  tutStop();
+  setGear('D', true); wheel.deg=0; fx.offRoad=false; fx.offRoadT=0; fx.rumble=0; fx.trauma=0; fx.flash=0;
+  if(id==='tutorial'){
+    game.mission={id:'tutorial', phase:0, startT:performance.now(), done:false};
+    resetRig(W.spawnRig.x, W.spawnRig.z, W.spawnRig.h);
+    resetTruck(-22, -20, 0);      // 호퍼 상차 영역을 벗어난 도로 위(튜토리얼 전용 시작점)
+    clearCargo(true);
+    crane.active=false; if(crane.group){ scene.remove(crane.group); crane.group=null; }
+    game.cargoCycle=0;
+    setActive('dump', true);
+    cam.modeReset('dump');
+    tut.active=true; tut.step=0; tut.d=0; tut.maxV=0; tut.shownStep=-1;
+    toast('기초반 시작! 노란 테두리가 가리키는 조작을 따라 해 보세요.');
+  } else if(id==='sandbox'){
     game.mission={id:'sandbox', phase:0, startT:performance.now(), done:false};
     resetRig(W.spawnRig.x, W.spawnRig.z, W.spawnRig.h);
     resetTruck(W.spawnTruck.x, W.spawnTruck.z, W.spawnTruck.h);
@@ -2740,14 +3200,14 @@ function startMission(id){
     game.cargoCycle=0;
     setActive('dump', true);
     cam.modeReset('dump');
-    toast('자유 운용 시작! 위 탭에서 덤프트럭 ↔ 트레일러를 바꿀 수 있어요');
+    toast('자유 운용입니다. 아래 단추로 장비를 바꾸고 핸들·기어 D/R·페달로 몰아보세요.');
   } else {
     const def=MISSIONS.find(m=>m.id===id) || MISSIONS[0];
     game.mission={id:def.id, def, phase:0, round:1, startT:performance.now(), reversed:false, done:false, bonus:0};
     setupMission(def.id);
     setActive(def.eq, true);
     cam.modeReset(def.eq);
-    toast('미션 '+def.n+' 시작 — '+def.title);
+    toast('배차 '+def.n+' 출발 — '+def.title);
   }
   setCamMode(0, true);
   updateHUD(true);
@@ -2755,6 +3215,7 @@ function startMission(id){
 function setActive(eq, silent){
   if(game.active===eq && !silent) return;
   game.active=eq;
+  setGear('D', true);
   renderActions();
   cam.orbitYaw = eq==='dump'?0:-0.55; cam.snap=true;
   cam.dist = eq==='dump'?26:38;
@@ -2809,7 +3270,7 @@ function missionTick(dt){
   if(!M || M.id==='sandbox' || M.done) return;
   const id=M.id;
   if(id==='m4'){
-    if(inDeliveryPad(trailer.x, trailer.z, 1.5, 1.5) && M.phase===0){ M.phase=1; toast('패드 진입! 이제 후진(조이스틱 ▼)으로 도크 베이에 정렬하세요'); }
+    if(inDeliveryPad(trailer.x, trailer.z, 1.5, 1.5) && M.phase===0){ M.phase=1; toast('패드 진입! 이제 R 기어로 후진해 도크 베이에 정렬하세요'); }
     if(M.phase===1 && M.reversed){ M.phase=2; }
     if(M.phase>=1 && dockReady()) completeMission();
   }
@@ -2858,11 +3319,122 @@ function closeBanner(){
 function fmtTime(s){ s=Math.max(0, Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
 
 /* ============================================================
+   기초반 (조작 튜토리얼) — 5단계 UI 스포트라이트
+============================================================ */
+const TUTORIAL_DEF={id:'tutorial', n:0, title:'기초반', desc:'핸들·오토 기어 D/R·페달을 5단계로 익히기', reward:10, xp:25, eq:'dump'};
+const TUT_STEPS=[
+  {label:'1 / 5', msg:'좌하단 핸들을 좌우로 드래그해서 돌려보세요', sel:['#wheel']},
+  {label:'2 / 5', msg:'기어 D인지 확인하고, 오른쪽 노란 엑셀(▲)을 누르고 있으면 전진해요', sel:['#gearD','#accelPedal']},
+  {label:'3 / 5', msg:'움직일 때 브레이크(■)를 눌러 정지해 보세요', sel:['#brakePedal']},
+  {label:'4 / 5', msg:'R 기어를 누른 뒤 엑셀(▲)을 누르면 후진합니다', sel:['#gearR','#accelPedal']},
+  {label:'5 / 5', msg:'하단의 [적재함 들기]를 눌러 보세요 (장비 전환도 좋아요)', sel:['[data-act="bed"]','#eqTrailer']},
+];
+const tut={active:false, step:0, d:0, maxV:0, shownStep:-1};
+function tutStop(){
+  tut.active=false;
+  const s=$('tutSpot'), t=$('tutTip'); if(s) s.hidden=true; if(t) t.hidden=true;
+}
+function refreshTutSpot(){
+  const spot=$('tutSpot'), tip=$('tutTip');
+  if(!tut.active || game.screen!=='play'){ spot.hidden=true; tip.hidden=true; return; }
+  const s=TUT_STEPS[tut.step];
+  if(!s){ spot.hidden=true; tip.hidden=true; return; }
+  let x0=1e9, y0=1e9, x1=-1e9, y1=-1e9;
+  for(const sel of s.sel){
+    const el=document.querySelector(sel); if(!el) continue;
+    const r=el.getBoundingClientRect(); if(r.width<1 || r.height<1) continue;
+    x0=Math.min(x0,r.left); y0=Math.min(y0,r.top); x1=Math.max(x1,r.right); y1=Math.max(y1,r.bottom);
+  }
+  if(x1<x0){ spot.hidden=true; tip.hidden=true; return; }
+  const pad=6;
+  x0-=pad; y0-=pad; x1+=pad; y1+=pad;
+  spot.hidden=false; tip.hidden=false;
+  spot.style.left=x0+'px'; spot.style.top=y0+'px'; spot.style.width=(x1-x0)+'px'; spot.style.height=(y1-y0)+'px';
+  if(tut.shownStep!==tut.step){
+    tut.shownStep=tut.step;
+    $('tutStep').textContent=s.label;
+    $('tutMsg').textContent=s.msg;
+  }
+  const tw=tip.offsetWidth, th=tip.offsetHeight, vw=window.innerWidth, vh=window.innerHeight;
+  const tx=clamp(x0+(x1-x0)/2-tw/2, 8, Math.max(8, vw-tw-8));
+  let ty=y0-th-12;
+  if(ty<8) ty=Math.min(vh-th-8, y1+12);
+  tip.style.left=Math.round(tx)+'px'; tip.style.top=Math.round(ty)+'px';
+}
+function tutNext(){
+  tut.step++; tut.d=0; tut.maxV=0;
+  if(tut.step>=TUT_STEPS.length){ completeTutorial(); return; }
+  sound.click(); sound.blip(660, 0.09, 'triangle', 0.12);
+  toast('잘했어요! → '+TUT_STEPS[tut.step].msg, 2600);
+}
+function updateTutorial(dt){
+  if(!tut.active || game.screen!=='play' || !game.mission || game.mission.id!=='tutorial') return;
+  if(tut.step===0){
+    if(Math.abs(wheel.deg)>=90) tutNext();
+  } else if(tut.step===1){
+    if(ctrl.gear==='D' && accelHeld() && truck.v>0.3) tut.d+=truck.v*dt;
+    if(tut.d>=5) tutNext();
+  } else if(tut.step===2){
+    tut.maxV=Math.max(tut.maxV, Math.abs(truck.v));
+    if(brakeHeld() && Math.abs(truck.v)<0.15 && tut.maxV>=1.0) tutNext();
+  } else if(tut.step===3){
+    if(ctrl.gear==='R' && truck.v<-0.9) tutNext();
+  } else if(tut.step===4){
+    if(truck.bedUp || game.active!=='dump') tutNext();
+  }
+  refreshTutSpot();
+}
+function completeTutorial(){
+  tutStop();
+  const M=game.mission;
+  if(!M || M.id!=='tutorial' || M.done) return;
+  M.done=true;
+  const first=!game.cleared['tutorial'];
+  game.cleared['tutorial']=true;
+  let lines='';
+  if(first){
+    game.money+=TUTORIAL_DEF.reward; game.xp+=TUTORIAL_DEF.xp;
+    store.set('hf_money', game.money); store.set('hf_xp', game.xp); store.set('hf_clear_tutorial','1');
+    lines=`<div class="bn-line"><span>기초반 보상</span><b>+${TUTORIAL_DEF.reward}만원</b></div>`+
+          `<div class="bn-line"><span>경험치</span><b>+${TUTORIAL_DEF.xp} XP</b></div>`+
+          `<div class="bn-line total"><span>누적 수입</span><b>₩ ${game.money}만원</b></div>`;
+    $('bnTitle').textContent='기초반 완료!';
+    $('bnSub').textContent='조작을 모두 익혔어요 — 이제 미션 1에 도전해 보세요';
+  } else {
+    lines=`<div class="bn-line"><span>기초반 복습</span><b>완료</b></div>`;
+    $('bnTitle').textContent='기초반 복습 완료!';
+    $('bnSub').textContent='조작을 다시 한 번 익혔어요 (보상은 첫 완료 시 지급)';
+  }
+  $('bnStars').textContent='★★★';
+  $('bnLines').innerHTML=lines;
+  updateStatsUI(); renderMissions(); sound.fanfare();
+  const btns=$('bnBtns'); btns.innerHTML='';
+  const b1=document.createElement('button'); b1.type='button'; b1.className='btn yellow'; b1.textContent='미션 1 시작 ▶';
+  b1.onclick=()=>{ closeBanner(); startMission('m1'); }; btns.appendChild(b1);
+  const b2=document.createElement('button'); b2.type='button'; b2.className='btn'; b2.textContent='현장에 남기';
+  b2.onclick=()=>{ closeBanner(); game.mission={id:'sandbox', phase:0, startT:performance.now(), done:false}; toast('자유 운용으로 전환됐어요'); updateHUD(true); }; btns.appendChild(b2);
+  $('banner').hidden=false;
+  game.inputLock=true; setMarkersList([]);
+  updateHUD(true);
+}
+function skipTutorial(){
+  if(!tut.active) return;
+  tutStop();
+  showTitle();
+  toast('기초반을 건너뛰었어요 — 미션 목록에서 언제든 다시 할 수 있어요');
+}
+
+/* ============================================================
    HUD INFO
 ============================================================ */
-function missionInfo(){
+function missionInfo(){ 
   const M=game.mission;
   if(!M) return {tag:'중장비', title:'중장비 운전', steps:'', prog:0, markers:[]};
+  if(M.id==='tutorial'){
+    const s=TUT_STEPS[Math.min(tut.step, TUT_STEPS.length-1)];
+    return {tag:'기초반', title:'조작 배우기', steps: s ? ('단계 '+s.label+' · '+s.msg) : '완료',
+      prog: clamp(tut.step/TUT_STEPS.length, 0, 1), markers:[]};
+  }
   if(M.id==='sandbox'){
     const cn = trailer.cargo ? trailer.cargo.name : (crane.active ? CARGO[crane.type].name : null);
     return {tag:'자유 운용', title:'자유 운용 모드',
@@ -2872,11 +3444,11 @@ function missionInfo(){
   const pct=Math.round(clamp(truck.loadProg,0,1)*100);
   switch(M.id){
     case 'm1': {
-      if(M.phase===0) return {tag:'미션 1', title:'토사 상차·운반',
+      if(M.phase===0) return {tag:'배차 1', title:'토사 상차·운반',
         steps: truck.loading? `① 토사 호퍼에서 상차 중… ${pct}%` : '① 토사 호퍼 아래에 정차하면 자동으로 상차돼요',
         prog: truck.loading? truck.loadProg*0.35 : 0, markers:['hopper']};
       const draining = truck.bedAngle>0.4 && truck.cargo>0;
-      return {tag:'미션 1', title:'토사 상차·운반',
+      return {tag:'배차 1', title:'토사 상차·운반',
         steps: draining? `② 하차 중… 남은 흙 ${Math.ceil(truck.cargo)}/3` : (truck.bedUp? '② 적재함이 올라갔어요 — 흙을 다 쏟으세요' : '② 성토장으로 이동해 [적재함 들기]를 누르세요'),
         prog: 0.35+0.65*(1-truck.cargo/3), markers:['unload']};
     }
@@ -2888,27 +3460,27 @@ function missionInfo(){
       else if(M.phase===1) s='② 1회차: 성토장에서 [적재함 들기]로 하차';
       else if(M.phase===2) s='③ 2회차: 다시 호퍼로 가서 상차';
       else s='④ 2회차: 성토장에서 하차하면 완료!';
-      return {tag:'미션 2', title:'대형 토사 연속 납품', steps: s+' · ⏱ '+fmtTime(el)+t,
+      return {tag:'배차 2', title:'대형 토사 연속 납품', steps: s+' · ⏱ '+fmtTime(el)+t,
         prog: (M.phase + (M.phase===0? (truck.loading?truck.loadProg:0) : M.phase===1? (1-truck.cargo/3) : M.phase===2? (truck.loading?truck.loadProg:0) : (1-truck.cargo/3)))/4,
         markers: (M.phase===0||M.phase===2)? ['hopper'] : ['unload']};
     }
     case 'm3': {
-      if(M.phase===0) return {tag:'미션 3', title:'컨테이너 트레일러 이송',
+      if(M.phase===0) return {tag:'배차 3', title:'컨테이너 트레일러 이송',
         steps: crane.active? `① 크레인 적재 중… ${Math.round(crane.t/crane.dur*100)}%` : '① 화물 상차 구역에 트레일러를 정렬 주차하고 [화물 적재]',
         prog: crane.active? crane.t/crane.dur*0.3 : 0, markers:['cargo']};
-      if(M.phase===1) return {tag:'미션 3', title:'컨테이너 트레일러 이송', steps:'② [화물 고정]을 눌러 컨테이너를 결박하세요', prog:0.5, markers:['cargo']};
-      return {tag:'미션 3', title:'컨테이너 트레일러 이송', steps:'③ 납품 구역으로 이송해 정차하세요', prog:0.75, markers:['delivery']};
+      if(M.phase===1) return {tag:'배차 3', title:'컨테이너 트레일러 이송', steps:'② [화물 고정]을 눌러 컨테이너를 결박하세요', prog:0.5, markers:['cargo']};
+      return {tag:'배차 3', title:'컨테이너 트레일러 이송', steps:'③ 납품 구역으로 이송해 정차하세요', prog:0.75, markers:['delivery']};
     }
     case 'm4': {
-      if(M.phase===0) return {tag:'미션 4', title:'정밀 후진 주차', steps:'① S자 진입로를 지나 납품 구역 패드로 진입하세요', prog:0, markers:['delivery']};
-      if(M.phase===1) return {tag:'미션 4', title:'정밀 후진 주차', steps: dockAssist? '② 후진 정렬 보조 주차 중…' : '② 후진(조이스틱 ▼)으로 정렬 주차 — 또는 [후진 정렬] 보조', prog:0.45, markers:['dock']};
-      return {tag:'미션 4', title:'정밀 후진 주차', steps: dockAssist? '③ 도크 베이로 후진 정렬 중…' : '③ 베이에 정렬됐어요! 천천히 후진해 정차하세요', prog:0.8, markers:['dock']};
+      if(M.phase===0) return {tag:'배차 4', title:'정밀 후진 주차', steps:'① S자 진입로를 지나 납품 구역 패드로 진입하세요', prog:0, markers:['delivery']};
+      if(M.phase===1) return {tag:'배차 4', title:'정밀 후진 주차', steps: dockAssist? '② 후진 정렬 보조 주차 중…' : '② R 기어로 후진 정렬 주차 — 또는 [후진 정렬] 보조', prog:0.45, markers:['dock']};
+      return {tag:'배차 4', title:'정밀 후진 주차', steps: dockAssist? '③ 도크 베이로 후진 정렬 중…' : '③ 베이에 정렬됐어요! 천천히 후진해 정차하세요', prog:0.8, markers:['dock']};
     }
     case 'm5': {
-      if(M.phase===0) return {tag:'미션 5', title:'덤프 트레일러 이송', steps:'① [램프 내리기] → 덤프트럭으로 갈아타 램프로 올라가세요', prog:0, markers:['ramp']};
-      if(M.phase===1) return {tag:'미션 5', title:'덤프 트레일러 이송', steps: truck.snap? '② 덤프 정렬·결박 중…' : '② 데크 중앙에 정차 후 [덤프 고정]으로 결박하세요', prog:0.25, markers:['ramp']};
-      if(M.phase===2) return {tag:'미션 5', title:'덤프 트레일러 이송', steps:'③ 트레일러로 납품 구역까지 이송하세요', prog:0.5, markers:['delivery']};
-      return {tag:'미션 5', title:'덤프 트레일러 이송', steps:'④ [덤프 고정 해제] → [램프 내리기] → 덤프트럭으로 후진 하차', prog:0.8, markers:['delivery']};
+      if(M.phase===0) return {tag:'배차 5', title:'덤프 트레일러 이송', steps:'① [램프 내리기] → 덤프트럭으로 갈아타 램프로 올라가세요', prog:0, markers:['ramp']};
+      if(M.phase===1) return {tag:'배차 5', title:'덤프 트레일러 이송', steps: truck.snap? '② 덤프 정렬·결박 중…' : '② 데크 중앙에 정차 후 [덤프 고정]으로 결박하세요', prog:0.25, markers:['ramp']};
+      if(M.phase===2) return {tag:'배차 5', title:'덤프 트레일러 이송', steps:'③ 트레일러로 납품 구역까지 이송하세요', prog:0.5, markers:['delivery']};
+      return {tag:'배차 5', title:'덤프 트레일러 이송', steps:'④ [덤프 고정 해제] → [램프 내리기] → 덤프트럭으로 후진 하차', prog:0.8, markers:['delivery']};
     }
   }
   return {tag:'중장비', title:'중장비 운전', steps:'', prog:0, markers:[]};
@@ -2926,26 +3498,65 @@ function statusInfo(){
 
 const HUD={steps:'', tag:'', title:''};
 let dockAssist=null;
+function updateGauge(){
+  const tk=truck, ts=trailer, tr=tractor;
+  const isD=game.active==='dump';
+  const act=isD?tk:tr;
+  const load=isD ? clamp(tk.cargo/3, 0, 1) : (ts.cargo ? 1 : 0);
+  $('gLoad').textContent='적재 '+Math.round(load*100)+'%';
+  const segs=$('gLoadBar').children, on=Math.round(load*segs.length);
+  for(let i=0;i<segs.length;i++) segs[i].classList.toggle('on', i<on);
+  $('gSpeed').textContent=String(Math.round(Math.abs(act.v)*3.6));
+  $('gGear').textContent=ctrl.gear;
+  $('gGearBox').classList.toggle('rev', ctrl.gear==='R');
+  const deg=isD ? tk.bedAngle*180/Math.PI : ts.rampT*22;
+  $('gBed').style.transform='rotate('+(-deg).toFixed(1)+'deg)';
+  const hasDirt=isD ? tk.cargo>0.05 : !!ts.cargo;
+  $('gDirt').style.opacity=hasDirt?'1':'0';
+  $('gDirt').style.transform='scaleX('+clamp(load,0.15,1).toFixed(2)+')';
+  const slope=Math.round((isD ? tk.pitch : terrainPitchAt(tr.x, tr.z, tr.h, 3.2))*180/Math.PI);
+  $('gAuxV').textContent=(slope>0?'+':'')+slope+'°';
+  if(isD){
+    $('gAux3K').textContent='적재함'; $('gAux3V').textContent=Math.round(deg)+'°';
+    $('gAux2V').textContent=tk.secured?'결박됨':(tk.snap?'정렬 중':(tk.loading?'상차 중':'해제'));
+  } else {
+    $('gAux3K').textContent='램프'; $('gAux3V').textContent=ts.rampDown?'내림':'올림';
+    $('gAux2V').textContent=ts.cargo ? (ts.cargo.secured?'고정':'미고정') : (tk.secured?'덤프':'없음');
+  }
+}
+
 function updateHUD(force){
   if(game.screen==='loading') return;
   const info=missionInfo();
   if(force || HUD.tag!==info.tag) { HUD.tag=info.tag; $('mTag').textContent=info.tag; }
   if(force || HUD.title!==info.title) { HUD.title=info.title; $('mTitle').textContent=info.title; }
   if(force || HUD.steps!==info.steps) { HUD.steps=info.steps; $('mSteps').textContent=info.steps; }
-  $('mBar').style.width=Math.round(clamp(info.prog,0,1)*100)+'%';
-  $('hMoney').textContent='₩ '+game.money+'만';
+  const pct=Math.round(clamp(info.prog,0,1)*100);
+  $('mBar').style.width=pct+'%';
+  $('mVal').textContent=pct+'%';
   const lv=1+Math.floor(game.xp/100);
-  $('hLv').textContent='Lv.'+lv+' · XP '+game.xp;
+  $('mWallet').textContent='₩ '+game.money+'만 · Lv.'+lv;
+  const M=game.mission;
+  const elSec=(M && M.startT) ? (performance.now()-M.startT)/1000 : 0;
+  $('mTime').textContent=fmtTime(elSec);
   $('camLbl').textContent=['3인칭','운전석','전경'][game.camMode];
-  $('eqDump').classList.toggle('on', game.active==='dump');
-  $('eqTrailer').classList.toggle('on', game.active==='trailer');
+  const ed=$('eqDump'), et=$('eqTrailer');
+  if(ed) ed.classList.toggle('on', game.active==='dump');
+  if(et) et.classList.toggle('on', game.active==='trailer');
   setMarkersList(info.markers);
   updateActions();
+  updateGauge();
   const st=statusInfo();
   if(st){ $('statusChip').hidden=false; $('statusText').textContent=st.text; $('statusBar').style.width=Math.round(st.prog*100)+'%'; }
   else $('statusChip').hidden=true;
   const blocked=(game.active==='dump' && (truck.secured||truck.loading||!!truck.snap)) || (game.active==='trailer' && (crane.active||!!truck.snap||!!trailer.cargoAnim||game.inputLock||!!dockAssist)) || game.inputLock;
-  $('joyBase').classList.toggle('dim', !!blocked);
+  $('wheel').classList.toggle('dim', !!blocked);
+  updateGearUI();
+  syncPedalUI();
+  const actv=game.active==='dump'?truck:tractor;
+  const revBeep=ctrl.gear==='R' && (actv.v<-0.4 || driveInput().thr<-0.3);
+  $('gearR').classList.toggle('rev', revBeep);
+  $('wheel').setAttribute('aria-valuenow', Math.round(wheel.deg));
 }
 
 /* ============================================================
@@ -2953,14 +3564,16 @@ function updateHUD(force){
 ============================================================ */
 function renderActions(){
   const box=$('actions');
+  const eq=
+    '<button type="button" class="act eqb" id="eqDump" data-eq="dump" role="tab" aria-label="덤프트럭으로 전환"><span class="ico">🚛</span><span class="lbl">덤프</span></button>'+
+    '<button type="button" class="act eqb" id="eqTrailer" data-eq="trailer" role="tab" aria-label="트레일러로 전환"><span class="ico">🚚</span><span class="lbl">트레일러</span></button>';
   if(game.active==='dump'){
-    box.innerHTML=
+    box.innerHTML= eq+
       '<button type="button" class="act primary" data-act="bed"><span class="ico">▲</span><span class="lbl">적재함 들기</span></button>'+
-      '<button type="button" class="act" data-act="horn"><span class="ico">📢</span><span class="lbl">경음기</span></button>'+
       '<button type="button" class="act" data-act="secureDump" id="actSecureDump" hidden><span class="ico">⛓️</span><span class="lbl">덤프 고정</span></button>';
   } else {
-    box.innerHTML=
-      '<button type="button" class="act primary" data-act="ramp"><span class="ico">🛠</span><span class="lbl">램프 내리기</span></button>'+
+    box.innerHTML= eq+
+      '<button type="button" class="act primary" data-act="ramp"><span class="ico">🛠</span><span class="lbl">램프 내리기</span></button>'+ 
       '<button type="button" class="act" data-act="secureDump" id="actSecureDump"><span class="ico">⛓️</span><span class="lbl">덤프 고정</span></button>'+
       '<button type="button" class="act primary" data-act="loadCargo"><span class="ico">📦</span><span class="lbl">화물 적재</span></button>'+
       '<button type="button" class="act" data-act="secureCargo"><span class="ico">🪢</span><span class="lbl">화물 고정</span></button>'+
@@ -3036,11 +3649,13 @@ function updateActions(force){
 ============================================================ */
 let toastTimer=0, hintLast={};
 function toast(msg, dur){
-  const el=$('toast'); el.textContent=msg; el.classList.add('show');
+  const el=$('toast'); const m=$('toastMsg');
+  if(m) m.textContent=msg; else el.textContent=msg;
+  el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>{ el.classList.remove('show'); }, dur||2300);
+  toastTimer=setTimeout(()=>{ el.classList.remove('show'); }, dur||3000);   // 3초 자동 숨김 · 탭하면 바로 닫힘
 }
-function hideToast(){ $('toast').classList.remove('show'); }
+function hideToast(){ clearTimeout(toastTimer); $('toast').classList.remove('show'); }
 function hintOnce(key, msg){
   const now=performance.now();
   if(hintLast[key] && now-hintLast[key]<3200) return;
@@ -3053,7 +3668,8 @@ function updateStatsUI(){
   $('tSound').textContent=game.sound?'🔊':'🔇';
   $('setSound').textContent=game.sound?'켜짐':'꺼짐';
   $('setSound').classList.toggle('off', !game.sound);
-  const clearedN=Object.keys(game.cleared).filter(k=>game.cleared[k]).length;
+  const sv=$('setVibrate'); if(sv){ sv.textContent=game.vibrate?'켜짐':'꺼짐'; sv.classList.toggle('off', !game.vibrate); }
+  const clearedN=Object.keys(game.cleared).filter(k=>/^m\d$/.test(k) && game.cleared[k]).length;
   $('setStats').innerHTML=
     `<span class="stat-pill">₩ 누적 수입 ${game.money}만원</span>`+
     `<span class="stat-pill">Lv.${lv} · XP ${game.xp}</span>`+
@@ -3066,9 +3682,29 @@ function toggleSound(){
   if(game.sound){ sound.ensure(); sound.resume(); sound.click(); }
   updateStatsUI();
 }
+function toggleVibrate(){
+  game.vibrate=!game.vibrate;
+  store.set('hf_vibrate', game.vibrate?'1':'0');
+  if(!game.vibrate){ try{ if(typeof navigator!=='undefined' && typeof navigator.vibrate==='function') navigator.vibrate(0); }catch(e){} }
+  updateStatsUI();
+  sound.click();
+  toast(game.vibrate?'진동 켜짐':'진동 꺼짐', 1400);
+}
 function renderMissions(){
   const list=$('missionList'); if(!list) return;
   let html='';
+  const tutDone=!!game.cleared['tutorial'];
+  html+=`<button type="button" class="mc tutorial ${tutDone?'cleared':''}" data-mid="tutorial">
+      <div class="mc-num">🎓</div>
+      <div class="mc-body">
+        <div class="mc-title">기초반 — 조작 배우기</div>
+        <div class="mc-desc">핸들 · 오토 기어 D/R · 엑셀·브레이크를 5단계 스포트라이트로 차근차근 (건너뛰기 가능)</div>
+      </div>
+      <div class="mc-side">
+        <span class="mc-reward">+10만 · 25XP</span>
+        <span class="mc-tag">${tutDone?'완료 · 다시 하기':'기초 튜토리얼'}</span>
+      </div>
+    </button>`;
   MISSIONS.forEach((def,i)=>{
     const unlocked=isUnlocked(def);
     const cleared=!!game.cleared[def.id];
@@ -3096,6 +3732,7 @@ function renderMissions(){
 }
 function showTitle(){
   game.screen='title';
+  tutStop();
   $('title').hidden=false; $('hud').hidden=true; $('controls').hidden=true;
   $('banner').hidden=true; $('settings').hidden=true; settingsOpen=false;
   game.inputLock=false; game.uiPaused=false;
@@ -3187,6 +3824,7 @@ function updateCamera(dt){
     const tgt=_v2.set(0,0,2);
     camera.position.set(tgt.x + d*Math.cos(az)*Math.cos(p), d*Math.sin(p), tgt.z - d*Math.sin(az)*Math.cos(p));
     camera.lookAt(0,0,2);
+    applyCamShake(dt);
     if(Math.abs(camera.fov-52)>0.1){ camera.fov=52; camera.updateProjectionMatrix(); }
     return;
   }
@@ -3199,6 +3837,7 @@ function updateCamera(dt){
       mdl.seatTarget.getWorldPosition(_v2);
       camera.position.copy(_v1);
       camera.lookAt(_v2);
+      applyCamShake(dt);
     }
     if(Math.abs(camera.fov-68)>0.1){ camera.fov=68; camera.updateProjectionMatrix(); }
     return;
@@ -3229,6 +3868,7 @@ function updateCamera(dt){
   }
   camera.position.copy(cam.curPos);
   camera.lookAt(cam.curTgt);
+  applyCamShake(dt);
   if(Math.abs(camera.fov-56)>0.1){ camera.fov=56; camera.updateProjectionMatrix(); }
 }
 
@@ -3297,32 +3937,108 @@ canvasEl.addEventListener('wheel', (e)=>{
   else if(game.camMode===0) cam.dist=clamp(cam.dist*k, 9, 92);
 }, {passive:false});
 
-// joystick
-const joyBase=$('joyBase'), joyKnob=$('joyKnob');
-function setJoyFromEvent(e){
-  const r=joyBase.getBoundingClientRect();
-  const cx=r.left+r.width/2, cy=r.top+r.height/2;
-  let dx=e.clientX-cx, dy=e.clientY-cy;
-  const maxR=r.width*0.31; const len=Math.hypot(dx,dy);
-  if(len>maxR){ dx=dx/len*maxR; dy=dy/len*maxR; }
-  joy.x=dx/maxR; joy.y=-dy/maxR;
-  if(Math.abs(joy.x)<0.08) joy.x=0; if(Math.abs(joy.y)<0.08) joy.y=0;
-  joyKnob.style.transform=`translate(${dx}px,${dy}px)`;
+// ---------- 스티어링 휠 (포인터 드래그 회전 + 자동 센터 복귀) ----------
+const wheelEl=$('wheel'), wheelSvg=$('wheelSvg');
+function wheelPointerAngle(e){
+  const r=wheelEl.getBoundingClientRect();
+  return Math.atan2(e.clientY-(r.top+r.height/2), e.clientX-(r.left+r.width/2))*180/Math.PI;
 }
-joyBase.addEventListener('pointerdown', (e)=>{
+wheelEl.addEventListener('pointerdown', (e)=>{
   sound.ensure(); sound.resume();
   e.preventDefault();
-  joy.id=e.pointerId;
-  try{ joyBase.setPointerCapture(e.pointerId); }catch(err){}
-  setJoyFromEvent(e);
+  if(wheel.dragId!==null) return;
+  wheel.dragId=e.pointerId;
+  wheel.lastAng=wheelPointerAngle(e);
+  try{ wheelEl.setPointerCapture(e.pointerId); }catch(err){}
+  wheelEl.classList.add('grab');
 });
-joyBase.addEventListener('pointermove', (e)=>{ if(joy.id===e.pointerId) setJoyFromEvent(e); });
-function joyEnd(e){
-  if(joy.id!==e.pointerId) return;
-  joy.id=null; joy.x=0; joy.y=0; joyKnob.style.transform='translate(0px,0px)';
+wheelEl.addEventListener('pointermove', (e)=>{
+  if(wheel.dragId!==e.pointerId) return;
+  const a=wheelPointerAngle(e);
+  let d=a-wheel.lastAng;
+  while(d>180) d-=360; while(d<-180) d+=360;
+  wheel.lastAng=a;
+  wheel.deg=clamp(wheel.deg+d, -WHEEL_MAX, WHEEL_MAX);
+  wheelEl.setAttribute('aria-valuenow', Math.round(wheel.deg));
+});
+function wheelEnd(e){
+  if(wheel.dragId!==e.pointerId) return;
+  wheel.dragId=null;
+  wheelEl.classList.remove('grab');
 }
-joyBase.addEventListener('pointerup', joyEnd);
-joyBase.addEventListener('pointercancel', joyEnd);
+wheelEl.addEventListener('pointerup', wheelEnd);
+wheelEl.addEventListener('pointercancel', wheelEnd);
+wheelEl.addEventListener('lostpointercapture', wheelEnd);
+
+function updateSteering(dt){
+  const kL=(keys.KeyA||keys.ArrowLeft)?1:0, kR=(keys.KeyD||keys.ArrowRight)?1:0;
+  if(wheel.dragId===null){
+    if(kL!==kR){
+      wheel.deg=clamp(wheel.deg+(kR-kL)*540*dt, -WHEEL_MAX, WHEEL_MAX);   // 키보드 조향: 초당 540°
+    } else if(wheel.deg!==0){
+      const c=480*dt;                                                     // 손을 뗀 뒤 자동 센터 복귀
+      if(Math.abs(wheel.deg)<=c) wheel.deg=0; else wheel.deg-=Math.sign(wheel.deg)*c;
+    }
+  }
+  if(wheel.deg!==wheel.shown){
+    wheel.shown=wheel.deg;
+    wheelSvg.style.transform='rotate('+wheel.deg.toFixed(1)+'deg)';
+  }
+}
+
+// ---------- 오토 기어 (D 전진 / R 후진) ----------
+function updateGearUI(){
+  const d=$('gearD'), r=$('gearR'); if(!d||!r) return;
+  const gd=ctrl.gear==='D', gr=!gd;
+  if(d.classList.contains('on')!==gd){ d.classList.toggle('on', gd); d.setAttribute('aria-pressed', gd?'true':'false'); }
+  if(r.classList.contains('on')!==gr){ r.classList.toggle('on', gr); r.setAttribute('aria-pressed', gr?'true':'false'); }
+}
+function setGear(g, silent){
+  g=(g==='R') ? 'R' : 'D';
+  if(ctrl.gear===g) return;
+  ctrl.gear=g;
+  updateGearUI();
+  if(game.screen==='play' && !silent){
+    sound.click();
+    toast(g==='D' ? '기어 D · 전진' : '기어 R · 후진 (후진 경고음 켜짐)');
+  }
+  updateHUD(true);
+}
+function toggleGear(){ setGear(ctrl.gear==='D' ? 'R' : 'D'); }
+
+// ---------- 페달 (엑셀 / 브레이크 — 포인터 길게 누르기) ----------
+function bindPedal(el, set){
+  const on=(e)=>{
+    if(e.pointerType==='mouse' && e.button!==0) return;
+    sound.ensure(); sound.resume();
+    e.preventDefault();
+    set.add(e.pointerId);
+    try{ el.setPointerCapture(e.pointerId); }catch(err){}
+    syncPedalUI();
+  };
+  const off=(e)=>{
+    if(!set.has(e.pointerId)) return;
+    set.delete(e.pointerId);
+    syncPedalUI();
+  };
+  el.addEventListener('pointerdown', on);
+  el.addEventListener('pointerup', off);
+  el.addEventListener('pointercancel', off);
+  el.addEventListener('lostpointercapture', off);
+  el.addEventListener('contextmenu', (e)=>e.preventDefault());
+}
+function accelHeld(){ return ctrl.accelPtrs.size>0 || !!keys.KeyW || !!keys.ArrowUp; }
+function brakeHeld(){ return ctrl.brakePtrs.size>0 || !!keys.KeyS || !!keys.ArrowDown; }
+function syncPedalUI(){
+  const a=$('accelPedal'), b=$('brakePedal');
+  if(a) a.classList.toggle('down', accelHeld());
+  if(b) b.classList.toggle('down', brakeHeld());
+}
+bindPedal($('accelPedal'), ctrl.accelPtrs);
+bindPedal($('brakePedal'), ctrl.brakePtrs);
+$('gearD').addEventListener('click', ()=>{ sound.ensure(); sound.resume(); setGear('D'); });
+$('gearR').addEventListener('click', ()=>{ sound.ensure(); sound.resume(); setGear('R'); });
+$('hornBtn').addEventListener('click', ()=>{ sound.ensure(); sound.resume(); doAction('horn'); });
 
 // keyboard
 window.addEventListener('keydown', (e)=>{
@@ -3331,9 +4047,11 @@ window.addEventListener('keydown', (e)=>{
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].indexOf(code)>=0 && game.screen==='play') e.preventDefault();
   if(keys[code]) return;
   keys[code]=true;
+  syncPedalUI();
   if(game.screen!=='play' || settingsOpen) return;
   if(e.repeat) return;
-  if(code==='Space' || code==='KeyE'){ doAction(game.active==='dump'?'bed':'ramp'); }
+  if(code==='ShiftLeft' || code==='ShiftRight'){ toggleGear(); }
+  else if(code==='Space' || code==='KeyE'){ doAction(game.active==='dump'?'bed':'ramp'); }
   else if(code==='KeyF'){ doAction('loadCargo'); }
   else if(code==='KeyG'){ if(game.active==='trailer' && trailer.cargo) doAction('secureCargo'); else doAction('secureDump'); }
   else if(code==='KeyT'){ doAction('secureDump'); }
@@ -3341,17 +4059,19 @@ window.addEventListener('keydown', (e)=>{
   else if(code==='KeyB'){ doAction('horn'); }
   else if(code==='KeyC'){ cycleCam(); }
 });
-window.addEventListener('keyup', (e)=>{ keys[e.code]=false; });
+window.addEventListener('keyup', (e)=>{ keys[e.code]=false; syncPedalUI(); });
 
 function driveInput(){
-  let thr=0, str=0;
+  let thr=0, str=0, brake=false;
   if(game.screen==='play' && !settingsOpen && !game.inputLock && !game.uiPaused && !dockAssist){
-    thr=clamp(joy.y + ((keys.KeyW||keys.ArrowUp)?1:0) - ((keys.KeyS||keys.ArrowDown)?1:0), -1, 1);
-    str=clamp(joy.x + ((keys.KeyD||keys.ArrowRight)?1:0) - ((keys.KeyA||keys.ArrowLeft)?1:0), -1, 1);
-    if(game.active==='dump' && (truck.secured || truck.loading || truck.snap)){ thr=0; str=0; }
-    if(game.active==='trailer' && (crane.active || truck.snap || trailer.cargoAnim)){ thr=0; str=0; }
+    // 엑셀 = 현재 기어 방향(D 전진 / R 후진) 가속, 브레이크 = 제동 후 정지 유지 (브레이크 우선)
+    if(brakeHeld()) brake=true;
+    else if(accelHeld()) thr=(ctrl.gear==='R' ? -1 : 1);
+    str=clamp(wheel.deg/STEER_FULL_DEG, -1, 1);          // 핸들 각도(±450°) → 조향 입력
+    if(game.active==='dump' && (truck.secured || truck.loading || truck.snap)){ thr=0; str=0; brake=false; }
+    if(game.active==='trailer' && (crane.active || truck.snap || trailer.cargoAnim)){ thr=0; str=0; brake=false; }
   }
-  return {thr, str};
+  return {thr, str, brake};
 }
 
 /* ============================================================
@@ -3370,25 +4090,22 @@ function applyPoses(dt){
     // wheels
     for(const p of m.frontPivots) p.rotation.y = tk.steer;
     for(const w of m.wheels) w.rotation.z = tk.spin;
-    // bed & tailgate
-    m.bed.rotation.z = -tk.bedAngle;
+    // bed & tailgate — 뒤쪽 힌지 기준: bedAngle>0 이면 앞쪽(캡 뒤)이 올라가고 테일게이트는 낮게 유지
+    m.bedRoot.rotation.z = tk.bedAngle;
     m.tailgate.rotation.z = -tk.tgAngle;
-    // hydraulic cylinders
-    const a=tk.bedAngle;
+    // hydraulic cylinders — 섀시 앞쪽(캡 바로 뒤)에서 적재함 앞쪽 하단을 밀어 올림
+    const a=tk.bedAngle, ca=Math.cos(a), sa=Math.sin(a);
+    const HX=-4.35, HY=1.45;                    // 뒤쪽 힌지 (body 좌표)
+    const rx=-0.6-HX, ry=1.30-HY;              // 힌지 기준: 적재함 앞쪽 하단 부착점 (−0.6, 1.30)
     for(const c of m.cyls){
       const s=c.s;
-      const A={x:0.55, y:1.1, z:s*0.42};
-      const dx=-2.55, dy=-0.03;
-      const Bx=1.25 + dx*Math.cos(a) - dy*Math.sin(a);
-      const By=1.45 + dx*Math.sin(a) + dy*Math.cos(a);
-      // note bed rotation is -a about z: use exact matrix
-      const rot=-a;
-      const Bx2=1.25 + dx*Math.cos(rot) - dy*Math.sin(rot);
-      const By2=1.45 + dx*Math.sin(rot) + dy*Math.cos(rot);
+      const A={x:1.5, y:1.15, z:s*0.42};        // 섀시 앞쪽 실린더 베이스
+      const Bx=HX + rx*ca - ry*sa;
+      const By=HY + rx*sa + ry*ca;
       const Bz=s*0.42;
-      const len=Math.hypot(Bx2-A.x, By2-A.y, Bz-A.z);
-      orientCyl(c.cb, A.x,A.y,A.z, Bx2,By2,Bz, 0, Math.min(0.62, 1.3/Math.max(len,0.01)), 0.17);
-      orientCyl(c.cr, A.x,A.y,A.z, Bx2,By2,Bz, Math.max(0.38, 1-1.3/Math.max(len,0.01)), 1, 0.095);
+      const len=Math.hypot(Bx-A.x, By-A.y, Bz-A.z);
+      orientCyl(c.cb, A.x,A.y,A.z, Bx,By,Bz, 0, Math.min(0.7, 1.4/Math.max(len,0.01)), 0.17);
+      orientCyl(c.cr, A.x,A.y,A.z, Bx,By,Bz, Math.max(0.3, 1-1.5/Math.max(len,0.01)), 1, 0.095);
     }
     // cargo heaps
     for(let i=0;i<m.heaps.length;i++){
@@ -3446,6 +4163,7 @@ function frame(now){
   if(dt>0.1) dt=0.1;
   game.t+=dt;
   if(game.screen==='title') game.titleT+=dt;
+  updateSteering(dt);
 
   if(game.screen==='play'){
     const inp=driveInput();
@@ -3468,12 +4186,14 @@ function frame(now){
     updateMechanics(dt);
     applyPoses(dt);
     missionTick(dt);
+    updateTutorial(dt);
+    updateHapticsFx(dt);
 
     // audio info
     const act = game.active==='dump' ? truck : tractor;
     const cfg = game.active==='dump' ? TRUCK_CFG : TRACTOR_CFG;
     const rpm = 0.16 + 0.52*Math.min(1, Math.abs(act.v)/cfg.maxF) + 0.3*Math.abs(inp.thr) + (truck.loading?0.08:0) + (crane.active?0.1:0);
-    const reverse = (game.active==='dump' ? truck.v < -0.4 : tractor.v < -0.4);
+    const reverse = (act.v < -0.4) || (ctrl.gear==='R' && inp.thr < -0.3);
     let pouring=0;
     if(truck.loading) pouring=0.9;
     else if(truck.bedAngle>0.5 && truck.cargo>0.001) pouring=1;
@@ -3483,14 +4203,15 @@ function frame(now){
     if(truck.snap) hydraulic=0.8;
     if(crane.active) hydraulic=Math.max(hydraulic,0.5);
     if(trailer.cargoAnim) hydraulic=0.7;
-    sound.update(dt, {rpm:clamp(rpm,0.1,1.2), reverse, pouring, hydraulic:clamp(hydraulic,0,1)});
+    sound.update(dt, {rpm:clamp(rpm,0.1,1.2), reverse, pouring, hydraulic:clamp(hydraulic,0,1), rough:fx.rumble});
 
     hudAcc+=dt;
     if(hudAcc>0.12){ hudAcc=0; updateHUD(false); }
   } else {
+    fx.rumble=0; fx.offRoad=false; fx.offRoadT=0; fx.trauma=0;
     applyPoses(dt);
     if(game.screen==='title') updateShowcase(dt);
-    sound.update(dt, {rpm:0.1, reverse:false, pouring:0, hydraulic:0});
+    sound.update(dt, {rpm:0.1, reverse:false, pouring:0, hydraulic:0, rough:0});
   }
 
   updateParticles(dt);
@@ -3528,6 +4249,7 @@ $('missionList').addEventListener('click', (e)=>{
   const b=e.target.closest('.mc'); if(!b) return;
   const mid=b.dataset.mid;
   sound.ensure(); sound.resume(); sound.click();
+  if(mid==='tutorial'){ startMission('tutorial'); return; }
   if(mid==='sandbox'){ startMission('sandbox'); return; }
   const def=MISSIONS.find(m=>m.id===mid); if(!def) return;
   if(!isUnlocked(def)){ toast('이전 미션을 완료하면 열려요 🔒'); return; }
@@ -3535,23 +4257,64 @@ $('missionList').addEventListener('click', (e)=>{
 });
 $('tSound').addEventListener('click', ()=>{ toggleSound(); });
 $('tSettings').addEventListener('click', ()=>{ sound.ensure(); sound.resume(); openSettings(); });
-$('menuBtn').addEventListener('click', ()=>{ openSettings(); });
+$('menuBtn').addEventListener('click', ()=>{ sound.ensure(); sound.resume(); openSettings(); });
 $('setClose').addEventListener('click', closeSettings);
 $('setResume').addEventListener('click', closeSettings);
 $('setTitleBtn').addEventListener('click', ()=>{ closeSettings(); showTitle(); });
 $('setSound').addEventListener('click', ()=>{ toggleSound(); });
+$('setVibrate').addEventListener('click', ()=>{ toggleVibrate(); });
 $('setCam').addEventListener('click', (e)=>{ const b=e.target.closest('button[data-cam]'); if(b) { setCamMode(Number(b.dataset.cam)); sound.click(); } });
-$('camBtn').addEventListener('click', cycleCam);
-$('eqDump').addEventListener('click', ()=>{ if(game.active!=='dump'){ sound.click(); setActive('dump'); } });
-$('eqTrailer').addEventListener('click', ()=>{ if(game.active!=='trailer'){ sound.click(); setActive('trailer'); } });
-$('actions').addEventListener('click', (e)=>{ const b=e.target.closest('button[data-act]'); if(b && !b.disabled) doAction(b.dataset.act); });
+$('camBtn').addEventListener('click', ()=>{ sound.click(); cycleCam(); });
+$('toast').addEventListener('click', hideToast);
+$('tutSkip').addEventListener('click', ()=>{ sound.ensure(); sound.resume(); skipTutorial(); });
+$('actions').addEventListener('click', (e)=>{
+  const eq=e.target.closest('button[data-eq]');
+  if(eq){ const v=eq.dataset.eq; if(game.active!==v){ sound.ensure(); sound.resume(); sound.click(); setActive(v); } return; }
+  const b=e.target.closest('button[data-act]'); if(b && !b.disabled) doAction(b.dataset.act);
+});
+// 접기: 미션 카드·게이지를 접어서 장면 시야를 넓힘
+$('btnFold').addEventListener('click', ()=>{
+  const hud=$('hud'); const on=hud.classList.toggle('compact');
+  $('foldLbl').textContent = on ? '펼치기' : '접기';
+  $('foldIc').textContent = on ? '⌄' : '⌃';
+  $('btnFold').setAttribute('aria-pressed', on?'true':'false');
+  sound.ensure(); sound.resume(); sound.click();
+});
+// 전체(전체화면) 토글 — requestFullscreen / exitFullscreen
+function toggleFullscreen(){
+  const d=document, el=d.documentElement;
+  try{
+    const on=!!(d.fullscreenElement || d.webkitFullscreenElement);
+    if(on){
+      const ex=d.exitFullscreen || d.webkitExitFullscreen;
+      if(ex){ const p=ex.call(d); if(p && p.catch) p.catch(()=>{}); }
+    } else {
+      const req=el.requestFullscreen || el.webkitRequestFullscreen;
+      if(!req){ toast('이 브라우저는 전체화면을 지원하지 않아요'); return; }
+      const p=req.call(el);
+      if(p && p.catch) p.catch(()=>{ toast('전체화면을 열 수 없어요 — 브라우저가 막았어요'); });
+    }
+  }catch(err){ toast('전체화면을 열 수 없어요'); }
+}
+function syncFullBtn(){
+  const on=!!(document.fullscreenElement || document.webkitFullscreenElement);
+  const b=$('btnFull'); if(!b) return;
+  b.classList.toggle('on', on);
+  b.setAttribute('aria-pressed', on?'true':'false');
+  $('fullLbl').textContent = on ? '나가기' : '전체';
+}
+document.addEventListener('fullscreenchange', syncFullBtn);
+document.addEventListener('webkitfullscreenchange', syncFullBtn);
+$('btnFull').addEventListener('click', ()=>{ sound.ensure(); sound.resume(); sound.click(); toggleFullscreen(); });
 
 function readSaves(){
   game.money=parseInt(store.get('hf_money','0'),10)||0;
   game.xp=parseInt(store.get('hf_xp','0'),10)||0;
   game.sound=store.get('hf_sound','1')!=='0';
+  game.vibrate=store.get('hf_vibrate','1')!=='0';
   sound.on=game.sound;
   for(let i=1;i<=5;i++) if(store.get('hf_clear_m'+i,'')==='1') game.cleared['m'+i]=true;
+  if(store.get('hf_clear_tutorial','')==='1') game.cleared['tutorial']=true;
   const pd=store.get('hf_paint_dump','yellow'); game.paints.dump=PAINT[pd]?pd:'yellow';
   const pt=store.get('hf_paint_trailer','yellow'); game.paints.trailer=PAINT[pt]?pt:'yellow';
 }
@@ -3625,7 +4388,7 @@ window.__hf={
     }
     return {
       screen:game.screen, active:game.active, camMode:game.camMode,
-      money:game.money, xp:game.xp, sound:game.sound,
+      money:game.money, xp:game.xp, sound:game.sound, vibrate:game.vibrate, gear:ctrl.gear, wheelDeg:+wheel.deg.toFixed(1),
       cleared:Object.assign({}, game.cleared),
       mission:M?{id:M.id, phase:M.phase, round:M.round, done:!!M.done, reversed:!!M.reversed}:null,
       truck:{x:+truck.x.toFixed(3), z:+truck.z.toFixed(3), y:+truck.y.toFixed(3), h:+truck.h.toFixed(3), pitch:+truck.pitch.toFixed(3), v:+truck.v.toFixed(2),
@@ -3642,9 +4405,36 @@ window.__hf={
       fps: game.fps||0,
     };
   },
+  input(){
+    const inp=driveInput(); const act=game.active==='dump'?truck:tractor;
+    return {gear:ctrl.gear, wheelDeg:+wheel.deg.toFixed(1), str:+inp.str.toFixed(3), thr:inp.thr, brake:inp.brake,
+      accelHeld:accelHeld(), brakeHeld:brakeHeld(), vibrate:game.vibrate, offRoad:fx.offRoad, offRoadT:+fx.offRoadT.toFixed(2),
+      rumble:+fx.rumble.toFixed(2), trauma:+fx.trauma.toFixed(2), flash:+fx.flash.toFixed(2),
+      crashCount:fx.crashCount, crashVibCount:fx.crashVibCount, roughVibCount:fx.roughVibCount, vibeLog:fx.vibeLog.slice(-8),
+      paved:isPavedAt(act.x, act.z), v:+act.v.toFixed(2),
+      tut:{active:tut.active, step:tut.step, dist:+(tut.d||0).toFixed(2), maxV:+(tut.maxV||0).toFixed(2)}};
+  },
+  bedInfo(){
+    const m=truck.model; if(!m) return null;
+    m.root.updateMatrixWorld(true);
+    const frontTop=m.bedRoot.localToWorld(new THREE.Vector3(5.6, 1.62, 0));
+    const hinge=m.bedRoot.localToWorld(new THREE.Vector3(0, 0, 0));
+    const tailBottom=m.tailgate.localToWorld(new THREE.Vector3(0, -1.32, 0));
+    const pour=m.pourPoint.getWorldPosition(new THREE.Vector3());
+    const cyl=[];
+    for(const c of m.cyls){
+      cyl.push({barrelLen:+c.cb.scale.y.toFixed(2), rodLen:+c.cr.scale.y.toFixed(2),
+                barrelY:+c.cb.position.y.toFixed(2), rodY:+c.cr.position.y.toFixed(2)});
+    }
+    return {bedAngle:+truck.bedAngle.toFixed(3), bedAngleDeg:+(truck.bedAngle*180/Math.PI).toFixed(1), cargo:+truck.cargo.toFixed(2),
+      frontTopY:+frontTop.y.toFixed(2), frontTopX:+frontTop.x.toFixed(2), hingeY:+hinge.y.toFixed(2), hingeX:+hinge.x.toFixed(2),
+      tailBottomY:+tailBottom.y.toFixed(2), tailBottomX:+tailBottom.x.toFixed(2),
+      truckX:+truck.x.toFixed(2), truckY:+truck.y.toFixed(2), truckZ:+truck.z.toFixed(2), truckH:+truck.h.toFixed(2),
+      pour:{x:+pour.x.toFixed(2), y:+pour.y.toFixed(2), z:+pour.z.toFixed(2)}, cyl};
+  },
   setTitleCam(o){ Object.assign(TCAM, o||{}); },
   _dbg:{ get scene(){return scene;}, get camera(){return camera;}, get renderer(){return renderer;}, get rendererCfg(){return rendererCfg;} },
-  version:'hf-1.0.1'
+  version:'hf-1.1.0'
 };
 
 // fps meter for diagnostics
