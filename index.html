@@ -274,17 +274,33 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
   color:#fff;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;pointer-events:auto;
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.32);}
 .miniSq:active{transform:scale(.94);}
-#gearBox{display:flex;align-items:center;gap:5px;padding:3px;border-radius:14px;pointer-events:auto;
-  background:var(--panel);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
-.gear-cap{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.06em;padding:0 1px 0 5px;}
-.gear{min-height:46px;min-width:60px;padding:2px 9px;border-radius:11px;border:1px solid rgba(255,255,255,.16);
-  background:rgba(255,255,255,.06);color:#cfd9e4;display:flex;align-items:center;justify-content:center;gap:4px;line-height:1;}
-.gear b{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:23px;font-weight:800;}
-.gear i{font-style:normal;font-size:10.5px;font-weight:800;opacity:.9;}
-.gear:active{transform:scale(.96);}
+/* 세로 3단 오토 기어 레버 (D 전진 / N 중립 / R 후진) — 슬롯 게이트 스타일 */
+#pedalRow{display:flex;align-items:flex-end;gap:8px;pointer-events:auto;}
+#gearBox{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:4px 5px 5px;border-radius:14px;pointer-events:auto;
+  background:var(--panel);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+.gear-cap{font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:.08em;text-align:center;line-height:1.1;}
+#gearRail{position:relative;display:flex;flex-direction:column;gap:4px;padding-left:13px;}
+#gearRail::before{content:"";position:absolute;left:3px;top:9px;bottom:9px;width:4px;border-radius:2px;background:rgba(2,6,23,.9);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);}
+.gl-knob{position:absolute;left:-1px;top:0;width:12px;height:12px;border-radius:50%;pointer-events:none;z-index:2;
+  background:linear-gradient(180deg,#7DD3FC,#0EA5E9);border:1px solid rgba(2,6,23,.85);box-shadow:0 1px 5px rgba(0,0,0,.65);
+  transform:translateY(16px);transition:transform .16s cubic-bezier(.3,1.25,.5,1), background .16s;}
+#gearBox[data-gear="N"] .gl-knob{transform:translateY(64px);background:linear-gradient(180deg,#E2E8F0,#94A3B8);}
+#gearBox[data-gear="R"] .gl-knob{transform:translateY(112px);background:linear-gradient(180deg,#FBBF24,#D97706);}
+.gear{height:44px;min-width:46px;padding:0 6px 0 1px;border-radius:10px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.05);color:#cfd9e4;display:flex;align-items:center;justify-content:center;gap:3px;line-height:1;
+  transition:background .15s,color .15s,border-color .15s,box-shadow .15s,transform .08s;touch-action:none;}
+.gear b{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:21px;font-weight:800;line-height:1;}
+.gear i{font-style:normal;font-size:9.5px;font-weight:800;opacity:.85;}
+.gear:active{transform:scale(.95);}
 #gearD.on{background:linear-gradient(180deg,#7DD3FC,#0EA5E9);border-color:rgba(255,255,255,.65);color:#041E2E;box-shadow:0 2px 12px rgba(56,189,248,.55);}
+#gearN.on{background:linear-gradient(180deg,#E2E8F0,#94A3B8);border-color:rgba(255,255,255,.7);color:#0F172A;box-shadow:0 2px 12px rgba(226,232,240,.45);}
 #gearR.on{background:linear-gradient(180deg,#FBBF24,#D97706);border-color:rgba(255,255,255,.65);color:#1C1206;box-shadow:0 2px 12px rgba(245,158,11,.55);}
 #gearR.rev{animation:revblink .36s steps(1) infinite;}
+#gGearBox.neutral{border-color:rgba(226,232,240,.7);background:rgba(226,232,240,.12);}
+#gGearBox.neutral .gb-gear-cap{color:#CBD5E1;}
+#gGearBox.neutral b{color:#F1F5F9;}
 @keyframes revblink{0%,100%{filter:brightness(1.35);}50%{filter:brightness(.72);}}
 #pedals{display:flex;align-items:flex-end;gap:10px;pointer-events:auto;perspective:520px;}
 .pedal{position:relative;padding:0;margin:0;border:0;background:none;box-shadow:none;touch-action:none;overflow:visible;
@@ -403,7 +419,6 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
 
 /* ---------- 넓은 화면 ---------- */
 @media (min-width:700px){
-  #kbdHint{display:block;}
   #wheel{width:156px;height:156px;left:max(26px,env(safe-area-inset-left));bottom:26px;}
   #drivePad{right:max(26px,env(safe-area-inset-right));bottom:26px;gap:8px;}
   #brakePedal{width:92px;height:106px;}
@@ -422,6 +437,17 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
   .t-hero p{font-size:16px;}
   #toast{font-size:14px;}
   .card{padding:20px;}
+}
+@media (min-width:860px){
+  /* 키보드 단축키 힌트는 넓은 화면(키보드 사용)에서만 — 세로 기어 레버와 겹치지 않게 왼쪽으로 살짝 이동 */
+  #kbdHint{display:block;left:calc(50% - 26px);max-width:min(440px,calc(100vw - 590px));}
+}
+@media (max-width:374px){
+  #wheel{width:116px;height:116px;}
+  #brakePedal{width:68px;height:82px;}
+  #accelPedal{width:56px;height:104px;}
+  #pedals{gap:8px;}
+  #pedalRow{gap:6px;}
 }
 @media (max-height:700px){
   .t-hero{margin-top:10vh;}
@@ -508,7 +534,7 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
 
 <!-- 컨트롤 -->
 <div id="controls" hidden>
-  <div id="wheel" role="slider" aria-label="차량 핸들 (좌우로 드래그해 조향)" aria-valuemin="-450" aria-valuemax="450" aria-valuenow="0">
+  <div id="wheel" role="slider" aria-label="차량 핸들 (좌우로 드래그해 조향)" aria-valuemin="-200" aria-valuemax="200" aria-valuenow="0">
     <svg id="wheelSvg" viewBox="0 0 120 120" aria-hidden="true">
       <defs>
         <radialGradient id="wRimG" cx="50%" cy="36%" r="68%">
@@ -547,12 +573,17 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
   </div>
   <div id="drivePad">
     <button type="button" id="hornBtn" class="miniSq" aria-label="경적">📢</button>
-    <div id="gearBox" role="group" aria-label="오토 기어 (D 전진 / R 후진)">
-      <span class="gear-cap">기어</span>
-      <button type="button" id="gearD" class="gear on" aria-pressed="true" aria-label="D 전진 기어"><b>D</b><i>전진</i></button>
-      <button type="button" id="gearR" class="gear" aria-pressed="false" aria-label="R 후진 기어"><b>R</b><i>후진</i></button>
-    </div>
-    <div id="pedals">
+    <div id="pedalRow">
+      <div id="gearBox" role="group" data-gear="D" aria-label="오토 기어 레버 (위 D 전진 / 가운데 N 중립 / 아래 R 후진)">
+        <span class="gear-cap">기어</span>
+        <div id="gearRail">
+          <i class="gl-knob" aria-hidden="true"></i>
+          <button type="button" id="gearD" class="gear on" data-gear="D" aria-pressed="true" aria-label="D 전진 기어"><b>D</b><i>전진</i></button>
+          <button type="button" id="gearN" class="gear" data-gear="N" aria-pressed="false" aria-label="N 중립 기어"><b>N</b><i>중립</i></button>
+          <button type="button" id="gearR" class="gear" data-gear="R" aria-pressed="false" aria-label="R 후진 기어"><b>R</b><i>후진</i></button>
+        </div>
+      </div>
+      <div id="pedals">
       <button type="button" id="brakePedal" class="pedal" aria-label="브레이크 페달">
         <svg viewBox="0 0 120 92" aria-hidden="true">
           <defs>
@@ -610,10 +641,11 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
         </svg>
         <span class="p-lbl">엑셀</span>
       </button>
+      </div>
     </div>
   </div>
   <div id="actions" role="toolbar" aria-label="장비 전환·조작"></div>
-  <div id="kbdHint" aria-hidden="true">W/↑ 엑셀 · S/↓ 브레이크 · A/D 핸들 · Shift 기어 · E 적재함/램프 · F 화물적재 · G 고정 · H 연결 · C 시점</div>
+  <div id="kbdHint" aria-hidden="true">W/↑ 엑셀 · S/↓ 브레이크 · A/D 핸들 · Shift 기어(D→N→R) · E 적재함/램프 · F 화물적재 · G 고정 · H 연결 · C 시점</div>
 </div>
 
 <!-- 기초반(튜토리얼) 스포트라이트 + 말풍선 -->
@@ -775,13 +807,26 @@ const game={
   cargoCycle:0,
 };
 /* 조향 핸들(각도) + 오토 기어(D/R) + 페달 상태 */
-const WHEEL_MAX=450;          // 핸들 최대 회전각(±도)
-const STEER_FULL_DEG=360;     // 조향 100%가 되는 핸들 회전각(도)
+const WHEEL_MAX=200;          // 핸들 최대 회전각(±200°) — 오버스티어 방지
+const STEER_FULL_DEG=WHEEL_MAX; // 핸들 최대에서 조향 100%
+const STEER_DEAD_DEG=6;       // 중앙 미세 조향 데드존(±6°)
+const STEER_CURVE=1.35;       // 비선형 조향 곡선(중앙은 부드럽게, 끝은 묵직하게)
+const STEER_REV_SCALE=0.7;    // 후진 시 최대 조향각·회전율 배율(전진 대비 0.7×)
+const JACK_MAX=1.08;          // 트랙터-트레일러 최대 굴절각 ±1.08 rad(±62°) — 잭나이프 하드 클램프
+const JACK_VIB_CD=900;        // 접힘 한계 경고 햅틱 쿨다운(ms)
+const JACK_TOAST_CD=2200;     // 접힘 한계 토스트 쿨다운(ms)
 const wheel={deg:0, shown:null, dragId:null, lastAng:0};
 const ctrl={gear:'D', accelPtrs:new Set(), brakePtrs:new Set()};
 const keys={};
 const ZERO_IN={thr:0,str:0,brake:false};
 let settingsOpen=false;
+/* 핸들 각도(도) → 조향 입력(-1..1): 중앙 ±6° 데드존 + sign*|x|^1.35 비선형 곡선 */
+function steerInputFromWheel(deg){
+  const a=Math.abs(deg);
+  if(a<=STEER_DEAD_DEG) return 0;
+  const u=clamp((a-STEER_DEAD_DEG)/(STEER_FULL_DEG-STEER_DEAD_DEG), 0, 1);
+  return Math.sign(deg)*Math.pow(u, STEER_CURVE);
+}
 
 /* ============================================================
    TEXTURES
@@ -1928,11 +1973,11 @@ function buildTruckModel(){
   }
   const pourPoint=new THREE.Object3D(); pourPoint.position.set(-5.2,0.7,0); bed.add(pourPoint);
 
-  // hydraulic cylinders (body coords)
+  // hydraulic cylinders (body coords) — 겉통(노랑)·크롬봉·상단 캡(짙은 강철)
   const cyls=[];
   for(const s of [-1,1]){
-    const cb=cylMesh(M.yellowP, body); const cr=cylMesh(M.chrome, body);
-    cyls.push({cb,cr,s});
+    const cb=cylMesh(M.yellowP, body); const cr=cylMesh(M.chrome, body); const cc=cylMesh(M.steelD, body);
+    cyls.push({cb,cr,cc,s});
   }
 
   // wheels
@@ -2289,8 +2334,8 @@ const sound={
 const fx={
   trauma:0, rumble:0, flash:0, flashKind:'crash', flashShown:false,
   offRoad:false, offRoadT:0, dustT:0,
-  lastCrashAt:0, lastRoughVib:0,
-  crashCount:0, crashVibCount:0, roughVibCount:0, vibeLog:[],
+  lastCrashAt:0, lastRoughVib:0, lastJackAt:0, lastJackToast:0,
+  crashCount:0, crashVibCount:0, roughVibCount:0, jackCount:0, jackVibCount:0, jackToastCount:0, vibeLog:[],
 };
 function vibrateNow(pat){
   try{ if(typeof navigator!=='undefined' && typeof navigator.vibrate==='function') navigator.vibrate(pat); }catch(e){}
@@ -2454,8 +2499,10 @@ function stepDrive(m, dt, inp, cfg){
   m.v -= m.v*0.2*dt;
   m.v = clamp(m.v, -cfg.maxR, cfg.maxF);
   if(Math.abs(m.v)<0.025 && Math.abs(thr)<0.03) m.v=0;
-  const maxSteer=cfg.maxSteer*(1-0.32*Math.min(1,Math.abs(m.v)/cfg.maxF));
-  m.steer=damp(m.steer, -s*maxSteer, 5.5, dt);
+  // 후진(v<0) 시 최대 조향각을 0.7×로 완화 — 후진 중 확 꺾여 잭나이프가 나지 않게
+  const reversing = m.v < -0.05;
+  const maxSteer=cfg.maxSteer*(reversing?STEER_REV_SCALE:1)*(1-0.32*Math.min(1,Math.abs(m.v)/cfg.maxF));
+  m.steer=damp(m.steer, -s*maxSteer, reversing?4.6:5.5, dt);
   const yawRate = Math.abs(m.v)>0.01 ? (m.v/cfg.wb)*Math.tan(m.steer) : 0;
   m.h += yawRate*dt;
   m.x += Math.cos(m.h)*m.v*dt; m.z += -Math.sin(m.h)*m.v*dt;
@@ -2480,11 +2527,39 @@ function stepRig(dt, inp){
     // cannot haul unsecured dump truck
     eff=ZERO_IN; tr.v=damp(tr.v,0,10,dt);
   }
+  const hBefore=tr.h, tBefore=ts.t;
   stepDrive(tr, dt, eff, TRACTOR_CFG);
   if(ts.coupled){
-    let d=wrap(tr.h - ts.t);
-    d=clamp(d, -1.35, 1.35);
-    ts.t += (tr.v / W.lts) * Math.sin(d) * dt;
+    const d0=wrap(hBefore - tBefore);
+    // 굴절 트레일러 요각(자전거 모델): 굴절각이 한계를 넘지 않도록 clamp 된 sin만 사용
+    ts.t += (tr.v / W.lts) * Math.sin(clamp(d0, -JACK_MAX, JACK_MAX)) * dt;
+    const d1=wrap(tr.h - ts.t);
+    if(Math.abs(d1) > JACK_MAX){
+      // ---- 잭나이프 하드 클램프: |tractor.yaw − trailer.yaw| ≤ ±62°(1.08 rad) ----
+      // 접히는 방향으로 더 돌아가려는 요각 변화를 차단: 트랙터 요각은 직전 값으로 묶고,
+      // 트레일러 요각은 한계선(tr.h ∓ JACK_MAX)에 정확히 고정한다.
+      const sgn=Math.sign(d1)||1;
+      ts.t = hBefore - sgn*JACK_MAX;
+      const hRaw = tr.h;                       // stepDrive가 적용한 요각
+      tr.h = hBefore;
+      // 요각을 되돌린 만큼 이번 스텝의 이동 변위도 보정(위치 적분 일관성)
+      tr.x += (Math.cos(tr.h) - Math.cos(hRaw)) * tr.v * dt;
+      tr.z += (-Math.sin(tr.h) + Math.sin(hRaw)) * tr.v * dt;
+      tr.yawRate = 0;
+      // 한계에 걸리면 속도도 살짝 감쇠(묶이는 느낌) — 후진 중에도 겹침/관통 없이 정지 가능
+      tr.v *= Math.max(0, 1 - 2.4*dt);
+      fx.jackCount++;
+      const now=performance.now();
+      if(now-fx.lastJackAt>=JACK_VIB_CD){
+        fx.lastJackAt=now;
+        if(haptic(30,'jack')) fx.jackVibCount++;          // 짧은 30ms 경고 햅틱
+      }
+      if(now-fx.lastJackToast>=JACK_TOAST_CD){
+        fx.lastJackToast=now; fx.jackToastCount++;
+        toast('접힘 한계! — 핸들을 반대로 돌려 펴세요', 1500);
+      }
+      fx.flash=Math.max(fx.flash, 0.14); fx.flashKind='rough';
+    }
     const f=fwd(tr.h);
     const hx=tr.x + f.x*W.hitchX, hz=tr.z + f.z*W.hitchX;
     const fT=fwd(ts.t);
@@ -3324,9 +3399,9 @@ function fmtTime(s){ s=Math.max(0, Math.floor(s)); return Math.floor(s/60)+':'+S
 const TUTORIAL_DEF={id:'tutorial', n:0, title:'기초반', desc:'핸들·오토 기어 D/R·페달을 5단계로 익히기', reward:10, xp:25, eq:'dump'};
 const TUT_STEPS=[
   {label:'1 / 5', msg:'좌하단 핸들을 좌우로 드래그해서 돌려보세요', sel:['#wheel']},
-  {label:'2 / 5', msg:'기어 D인지 확인하고, 오른쪽 노란 엑셀(▲)을 누르고 있으면 전진해요', sel:['#gearD','#accelPedal']},
+  {label:'2 / 5', msg:'세로 기어 레버가 D(맨 위)인지 확인하고, 오른쪽 노란 엑셀(▲)을 누르고 있으면 전진해요', sel:['#gearD','#accelPedal']},
   {label:'3 / 5', msg:'움직일 때 브레이크(■)를 눌러 정지해 보세요', sel:['#brakePedal']},
-  {label:'4 / 5', msg:'R 기어를 누른 뒤 엑셀(▲)을 누르면 후진합니다', sel:['#gearR','#accelPedal']},
+  {label:'4 / 5', msg:'기어 레버를 아래 R로 내린 뒤 엑셀(▲)을 누르면 후진합니다', sel:['#gearR','#accelPedal']},
   {label:'5 / 5', msg:'하단의 [적재함 들기]를 눌러 보세요 (장비 전환도 좋아요)', sel:['[data-act="bed"]','#eqTrailer']},
 ];
 const tut={active:false, step:0, d:0, maxV:0, shownStep:-1};
@@ -3509,6 +3584,7 @@ function updateGauge(){
   $('gSpeed').textContent=String(Math.round(Math.abs(act.v)*3.6));
   $('gGear').textContent=ctrl.gear;
   $('gGearBox').classList.toggle('rev', ctrl.gear==='R');
+  $('gGearBox').classList.toggle('neutral', ctrl.gear==='N');
   const deg=isD ? tk.bedAngle*180/Math.PI : ts.rampT*22;
   $('gBed').style.transform='rotate('+(-deg).toFixed(1)+'deg)';
   const hasDirt=isD ? tk.cargo>0.05 : !!ts.cargo;
@@ -3698,7 +3774,7 @@ function renderMissions(){
       <div class="mc-num">🎓</div>
       <div class="mc-body">
         <div class="mc-title">기초반 — 조작 배우기</div>
-        <div class="mc-desc">핸들 · 오토 기어 D/R · 엑셀·브레이크를 5단계 스포트라이트로 차근차근 (건너뛰기 가능)</div>
+        <div class="mc-desc">핸들 · 오토 기어 D·N·R · 엑셀·브레이크를 5단계 스포트라이트로 차근차근 (건너뛰기 가능)</div>
       </div>
       <div class="mc-side">
         <span class="mc-reward">+10만 · 25XP</span>
@@ -3974,10 +4050,11 @@ function updateSteering(dt){
   const kL=(keys.KeyA||keys.ArrowLeft)?1:0, kR=(keys.KeyD||keys.ArrowRight)?1:0;
   if(wheel.dragId===null){
     if(kL!==kR){
-      wheel.deg=clamp(wheel.deg+(kR-kL)*540*dt, -WHEEL_MAX, WHEEL_MAX);   // 키보드 조향: 초당 540°
+      wheel.deg=clamp(wheel.deg+(kR-kL)*420*dt, -WHEEL_MAX, WHEEL_MAX);   // 키보드 조향: 초당 420° (최대 ±200°)
     } else if(wheel.deg!==0){
-      const c=480*dt;                                                     // 손을 뗀 뒤 자동 센터 복귀
-      if(Math.abs(wheel.deg)<=c) wheel.deg=0; else wheel.deg-=Math.sign(wheel.deg)*c;
+      // 손을 뗀 뒤 자동 센터 복귀 — 임계 감쇠(출렁거림 없음)로 빠르게 중앙으로
+      wheel.deg=damp(wheel.deg, 0, 13, dt);
+      if(Math.abs(wheel.deg)<0.05) wheel.deg=0;
     }
   }
   if(wheel.deg!==wheel.shown){
@@ -3986,25 +4063,72 @@ function updateSteering(dt){
   }
 }
 
-// ---------- 오토 기어 (D 전진 / R 후진) ----------
+// ---------- 오토 기어 세로 레버 (D 전진 / N 중립 / R 후진) ----------
+const GEAR_ORDER=['D','N','R'];
 function updateGearUI(){
-  const d=$('gearD'), r=$('gearR'); if(!d||!r) return;
-  const gd=ctrl.gear==='D', gr=!gd;
-  if(d.classList.contains('on')!==gd){ d.classList.toggle('on', gd); d.setAttribute('aria-pressed', gd?'true':'false'); }
-  if(r.classList.contains('on')!==gr){ r.classList.toggle('on', gr); r.setAttribute('aria-pressed', gr?'true':'false'); }
+  const box=$('gearBox');
+  for(const g of GEAR_ORDER){
+    const b=$('gear'+g); if(!b) continue;
+    const on=ctrl.gear===g;
+    if(b.classList.contains('on')!==on){ b.classList.toggle('on', on); b.setAttribute('aria-pressed', on?'true':'false'); }
+  }
+  if(box && box.dataset.gear!==ctrl.gear) box.dataset.gear=ctrl.gear;
 }
 function setGear(g, silent){
-  g=(g==='R') ? 'R' : 'D';
+  g=(g==='R'||g==='N') ? g : 'D';
   if(ctrl.gear===g) return;
   ctrl.gear=g;
   updateGearUI();
   if(game.screen==='play' && !silent){
     sound.click();
-    toast(g==='D' ? '기어 D · 전진' : '기어 R · 후진 (후진 경고음 켜짐)');
+    toast(g==='D' ? '기어 D · 전진' : (g==='N' ? '기어 N · 중립 (엑셀을 밟아도 차가 굴러가지 않아요)' : '기어 R · 후진 (후진 경고음 켜짐)'));
   }
   updateHUD(true);
 }
-function toggleGear(){ setGear(ctrl.gear==='D' ? 'R' : 'D'); }
+function toggleGear(){ setGear(ctrl.gear==='D' ? 'N' : (ctrl.gear==='N' ? 'R' : 'D')); }   // Shift: D → N → R → D
+let gearDragGuard=0;
+(function bindGearLever(){
+  const box=$('gearBox'), rail=$('gearRail');
+  if(box && rail){
+    let dragId=null, lastY=0, dragged=false, downBtn=null;
+    const stepPx=()=>{ const r=rail.getBoundingClientRect(); return r.height/3; };
+    box.addEventListener('pointerdown', (e)=>{
+      if(e.pointerType==='mouse' && e.button!==0) return;
+      sound.ensure(); sound.resume();
+      e.preventDefault();
+      dragId=e.pointerId; lastY=e.clientY; dragged=false;
+      downBtn=e.target.closest ? e.target.closest('button.gear') : null;
+      try{ rail.setPointerCapture(e.pointerId); }catch(err){}
+    });
+    rail.addEventListener('pointermove', (e)=>{
+      if(dragId!==e.pointerId) return;
+      const st=stepPx();
+      let dy=e.clientY-lastY;
+      while(Math.abs(dy)>=st*0.5){
+        const dir=dy>0 ? 1 : -1;
+        const idx=clamp(GEAR_ORDER.indexOf(ctrl.gear)+dir, 0, GEAR_ORDER.length-1);
+        if(GEAR_ORDER[idx]!==ctrl.gear){ setGear(GEAR_ORDER[idx]); dragged=true; }
+        lastY += dir*st; dy=e.clientY-lastY;
+      }
+    });
+    const end=(e)=>{
+      if(dragId!==e.pointerId) return;
+      dragId=null;
+      if(dragged){ gearDragGuard=performance.now(); return; }   // 드래그로 이미 기어가 바뀐 경우 탭(클릭) 무시
+      if(downBtn && downBtn.dataset.gear) setGear(downBtn.dataset.gear);
+    };
+    rail.addEventListener('pointerup', end);
+    rail.addEventListener('pointercancel', end);
+    rail.addEventListener('lostpointercapture', (e)=>{ if(dragId===e.pointerId){ dragId=null; } });
+  }
+  for(const g of GEAR_ORDER){
+    const b=$('gear'+g); if(!b) continue;
+    b.addEventListener('click', ()=>{
+      if(performance.now()-gearDragGuard<350) return;    // 슬라이드 직후 발생하는 click 중복 무시
+      sound.ensure(); sound.resume(); setGear(g);
+    });
+  }
+})();
 
 // ---------- 페달 (엑셀 / 브레이크 — 포인터 길게 누르기) ----------
 function bindPedal(el, set){
@@ -4036,8 +4160,6 @@ function syncPedalUI(){
 }
 bindPedal($('accelPedal'), ctrl.accelPtrs);
 bindPedal($('brakePedal'), ctrl.brakePtrs);
-$('gearD').addEventListener('click', ()=>{ sound.ensure(); sound.resume(); setGear('D'); });
-$('gearR').addEventListener('click', ()=>{ sound.ensure(); sound.resume(); setGear('R'); });
 $('hornBtn').addEventListener('click', ()=>{ sound.ensure(); sound.resume(); doAction('horn'); });
 
 // keyboard
@@ -4064,10 +4186,10 @@ window.addEventListener('keyup', (e)=>{ keys[e.code]=false; syncPedalUI(); });
 function driveInput(){
   let thr=0, str=0, brake=false;
   if(game.screen==='play' && !settingsOpen && !game.inputLock && !game.uiPaused && !dockAssist){
-    // 엑셀 = 현재 기어 방향(D 전진 / R 후진) 가속, 브레이크 = 제동 후 정지 유지 (브레이크 우선)
+    // 엑셀 = 현재 기어 방향(D 전진 / R 후진) 가속, N 중립에서는 엑셀이 먹지 않고 자연 감속, 브레이크 = 제동 후 정지 유지 (브레이크 우선)
     if(brakeHeld()) brake=true;
-    else if(accelHeld()) thr=(ctrl.gear==='R' ? -1 : 1);
-    str=clamp(wheel.deg/STEER_FULL_DEG, -1, 1);          // 핸들 각도(±450°) → 조향 입력
+    else if(accelHeld() && ctrl.gear!=='N') thr=(ctrl.gear==='R' ? -1 : 1);
+    str=steerInputFromWheel(wheel.deg);                  // 핸들 각도(±200°) → 데드존 ±6° + 비선형 곡선 조향 입력
     if(game.active==='dump' && (truck.secured || truck.loading || truck.snap)){ thr=0; str=0; brake=false; }
     if(game.active==='trailer' && (crane.active || truck.snap || trailer.cargoAnim)){ thr=0; str=0; brake=false; }
   }
@@ -4094,9 +4216,11 @@ function applyPoses(dt){
     m.bedRoot.rotation.z = tk.bedAngle;
     m.tailgate.rotation.z = -tk.tgAngle;
     // hydraulic cylinders — 섀시 앞쪽(캡 바로 뒤)에서 적재함 앞쪽 하단을 밀어 올림
+    // 겉통(노랑)은 고정 길이 2.9m, 크롬 봉은 겉통 속(0.42m 삽입)에서 뽑혀 나와 B에 정확히 닿는다 → 최대 상승(52°)에도 틈 없음
     const a=tk.bedAngle, ca=Math.cos(a), sa=Math.sin(a);
     const HX=-4.35, HY=1.45;                    // 뒤쪽 힌지 (body 좌표)
     const rx=-0.6-HX, ry=1.30-HY;              // 힌지 기준: 적재함 앞쪽 하단 부착점 (−0.6, 1.30)
+    const CY_BARREL=2.9, CY_INSET=0.42, CY_CAP=0.12;
     for(const c of m.cyls){
       const s=c.s;
       const A={x:1.5, y:1.15, z:s*0.42};        // 섀시 앞쪽 실린더 베이스
@@ -4104,8 +4228,13 @@ function applyPoses(dt){
       const By=HY + rx*sa + ry*ca;
       const Bz=s*0.42;
       const len=Math.hypot(Bx-A.x, By-A.y, Bz-A.z);
-      orientCyl(c.cb, A.x,A.y,A.z, Bx,By,Bz, 0, Math.min(0.7, 1.4/Math.max(len,0.01)), 0.17);
-      orientCyl(c.cr, A.x,A.y,A.z, Bx,By,Bz, Math.max(0.3, 1-1.5/Math.max(len,0.01)), 1, 0.095);
+      const barrelFrac=Math.min(1, CY_BARREL/len);
+      const rodStart=Math.max(0, barrelFrac - CY_INSET/len);
+      const capStart=Math.max(0, barrelFrac - CY_CAP/len);
+      orientCyl(c.cb, A.x,A.y,A.z, Bx,By,Bz, 0, barrelFrac, 0.17);
+      orientCyl(c.cr, A.x,A.y,A.z, Bx,By,Bz, rodStart, 1, 0.095);
+      if(c.cc) orientCyl(c.cc, A.x,A.y,A.z, Bx,By,Bz, capStart, barrelFrac, 0.195);
+      c.dbg={len:+len.toFixed(3), barrelFrac:+barrelFrac.toFixed(3), rodStart:+rodStart.toFixed(3), gap:+((rodStart-barrelFrac)*len).toFixed(3)};
     }
     // cargo heaps
     for(let i=0;i<m.heaps.length;i++){
@@ -4391,7 +4520,7 @@ window.__hf={
       money:game.money, xp:game.xp, sound:game.sound, vibrate:game.vibrate, gear:ctrl.gear, wheelDeg:+wheel.deg.toFixed(1),
       cleared:Object.assign({}, game.cleared),
       mission:M?{id:M.id, phase:M.phase, round:M.round, done:!!M.done, reversed:!!M.reversed}:null,
-      truck:{x:+truck.x.toFixed(3), z:+truck.z.toFixed(3), y:+truck.y.toFixed(3), h:+truck.h.toFixed(3), pitch:+truck.pitch.toFixed(3), v:+truck.v.toFixed(2),
+      truck:{x:+truck.x.toFixed(3), z:+truck.z.toFixed(3), y:+truck.y.toFixed(3), h:+truck.h.toFixed(3), pitch:+truck.pitch.toFixed(3), v:+truck.v.toFixed(2), steer:+truck.steer.toFixed(3),
         cargo:+truck.cargo.toFixed(2), bedUp:truck.bedUp, bedAngle:+truck.bedAngle.toFixed(3), tailgate:+truck.tgAngle.toFixed(3),
         loading:truck.loading, loadProg:+truck.loadProg.toFixed(2), onDeck:truck.onDeck, onZone:truck.onZone, secured:truck.secured, snap:!!truck.snap,
         local, offsetErr:+offsetErr.toFixed(5)},
@@ -4410,9 +4539,37 @@ window.__hf={
     return {gear:ctrl.gear, wheelDeg:+wheel.deg.toFixed(1), str:+inp.str.toFixed(3), thr:inp.thr, brake:inp.brake,
       accelHeld:accelHeld(), brakeHeld:brakeHeld(), vibrate:game.vibrate, offRoad:fx.offRoad, offRoadT:+fx.offRoadT.toFixed(2),
       rumble:+fx.rumble.toFixed(2), trauma:+fx.trauma.toFixed(2), flash:+fx.flash.toFixed(2),
-      crashCount:fx.crashCount, crashVibCount:fx.crashVibCount, roughVibCount:fx.roughVibCount, vibeLog:fx.vibeLog.slice(-8),
+      crashCount:fx.crashCount, crashVibCount:fx.crashVibCount, roughVibCount:fx.roughVibCount,
+      jackCount:fx.jackCount, jackVibCount:fx.jackVibCount, jackToastCount:fx.jackToastCount, vibeLog:fx.vibeLog.slice(-8),
       paved:isPavedAt(act.x, act.z), v:+act.v.toFixed(2),
       tut:{active:tut.active, step:tut.step, dist:+(tut.d||0).toFixed(2), maxV:+(tut.maxV||0).toFixed(2)}};
+  },
+  rigInfo(){
+    const d=wrap(tractor.h - trailer.t);
+    let hitchErr=0;
+    if(trailer.coupled){
+      const f=fwd(tractor.h); const hx=tractor.x+f.x*W.hitchX, hz=tractor.z+f.z*W.hitchX;
+      const fT=fwd(trailer.t); const kx=trailer.x+W.kingpinX*fT.x, kz=trailer.z+W.kingpinX*fT.z;
+      hitchErr=Math.hypot(hx-kx, hz-kz);
+    }
+    // 트레일러 앞 오버행(킹핀 앞 0.9m × 폭 3.3m) 모서리 4점을 트랙터 로컬 좌표로 → 캡 박스(x 1.9..4.6, |z|≤1.3) 최소 간격
+    const ct=Math.cos(tractor.h), st=Math.sin(tractor.h);
+    const toTr=(wx,wz)=>{ const dx=wx-tractor.x, dz=wz-tractor.z; return {x: dx*ct - dz*st, z: dx*st + dz*ct}; };
+    const X0=1.9, X1=4.6, ZH=1.3;
+    let maxX=-1e9, cabGap=1e9;
+    for(const [ox,oz] of [[0,1.65],[0,-1.65],[0.9,1.65],[0.9,-1.65]]){
+      const w=trailerToWorld(W.kingpinX+ox, oz);
+      const c=toTr(w.x, w.z);
+      maxX=Math.max(maxX, c.x);
+      const az=Math.abs(c.z);
+      let g;
+      if(c.x>=X0 && c.x<=X1 && az<=ZH) g=-Math.min(c.x-X0, X1-c.x, ZH-az);
+      else { const dx=c.x<X0 ? X0-c.x : (c.x>X1 ? c.x-X1 : 0); const dz=Math.max(az-ZH, 0); g=Math.hypot(dx, dz); }
+      cabGap=Math.min(cabGap, g);
+    }
+    return {diff:+d.toFixed(4), diffDeg:+(d*180/Math.PI).toFixed(2), absDiffDeg:+(Math.abs(d)*180/Math.PI).toFixed(2),
+      coupled:trailer.coupled, hitchErr:+(hitchErr*1000).toFixed(3), frontMaxX:+maxX.toFixed(3), cabGap:+cabGap.toFixed(3),
+      jackCount:fx.jackCount, jackVibCount:fx.jackVibCount, jackToastCount:fx.jackToastCount};
   },
   bedInfo(){
     const m=truck.model; if(!m) return null;
@@ -4424,7 +4581,8 @@ window.__hf={
     const cyl=[];
     for(const c of m.cyls){
       cyl.push({barrelLen:+c.cb.scale.y.toFixed(2), rodLen:+c.cr.scale.y.toFixed(2),
-                barrelY:+c.cb.position.y.toFixed(2), rodY:+c.cr.position.y.toFixed(2)});
+                barrelY:+c.cb.position.y.toFixed(2), rodY:+c.cr.position.y.toFixed(2),
+                gapM: c.dbg?c.dbg.gap:null, overlapM: c.dbg?+(-c.dbg.gap).toFixed(3):null});
     }
     return {bedAngle:+truck.bedAngle.toFixed(3), bedAngleDeg:+(truck.bedAngle*180/Math.PI).toFixed(1), cargo:+truck.cargo.toFixed(2),
       frontTopY:+frontTop.y.toFixed(2), frontTopX:+frontTop.x.toFixed(2), hingeY:+hinge.y.toFixed(2), hingeX:+hinge.x.toFixed(2),
