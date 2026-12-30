@@ -687,6 +687,89 @@ body.guard-debug #controls .ctrlGuard{display:block;background:rgba(56,189,248,.
 .paint-sw.locked{opacity:.78;}
 .paint-sw.locked small{color:#94A3B8;}
 
+/* ============================================================
+   v3.3 — 차고·상점 실시간 3D 미리보기 쇼룸
+============================================================ */
+body.preview-open #title{visibility:hidden;pointer-events:none;}
+#shopPreview{position:fixed;inset:0;z-index:58;display:none;color:#E2E8F0;touch-action:none;-webkit-user-select:none;user-select:none;}
+#shopPreview:not([hidden]){display:block;}
+#shopPreview .sp-view{position:absolute;inset:0;touch-action:none;cursor:grab;overflow:hidden;}
+#shopPreview .sp-view:active{cursor:grabbing;}
+#shopPreview .sp-vignette{position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(180deg,rgba(2,8,16,.58) 0%,rgba(2,8,16,0) 20%,rgba(2,8,16,0) 56%,rgba(2,8,16,.72) 100%);}
+#shopPreview .sp-top,#shopPreview .sp-bottom{position:absolute;left:50%;transform:translateX(-50%);box-sizing:border-box;
+  width:min(760px,calc(100vw - 20px));z-index:4;pointer-events:auto;}
+#shopPreview .sp-top{top:calc(env(safe-area-inset-top) + 10px);display:flex;align-items:center;gap:10px;padding:8px 10px 8px 12px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(10,24,40,var(--hud-alpha)),rgba(4,12,24,calc(var(--hud-alpha) - 0.05)));
+  border:1px solid rgba(125,211,252,.42);box-shadow:0 10px 28px rgba(2,6,23,.42);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);}
+#shopPreview .sp-title-wrap{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+#shopPreview .sp-title-row{display:flex;align-items:center;gap:6px;min-width:0;}
+#shopPreview .sp-kicker{flex:none;font-size:10px;font-weight:900;letter-spacing:.04em;color:#041E2E;background:linear-gradient(180deg,#7DD3FC,#0EA5E9);padding:2px 7px;border-radius:999px;white-space:nowrap;}
+#shopPreview .sp-title{font-size:16px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.6);}
+#shopPreview .sp-sub{font-size:11px;font-weight:700;color:#A5F3FC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#shopPreview .sp-x{flex:none;width:44px;height:44px;border-radius:13px;border:1px solid rgba(255,255,255,.24);background:rgba(15,23,42,.62);color:#F8FAFC;font-size:19px;font-weight:900;font-family:inherit;}
+#shopPreview .sp-x:active{transform:scale(.95);}
+#shopPreview .sp-drag-hint{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 72px);transform:translateX(-50%);z-index:2;pointer-events:none;
+  font-size:10.5px;font-weight:800;color:#BAE6FD;background:rgba(2,10,20,.48);border:1px solid rgba(125,211,252,.25);border-radius:999px;padding:4px 10px;white-space:nowrap;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
+#shopPreview .sp-bottom{bottom:calc(env(safe-area-inset-bottom) + 10px);display:flex;flex-direction:column;gap:6px;padding:8px 10px 9px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(10,24,40,var(--hud-alpha)),rgba(3,10,20,calc(var(--hud-alpha) - 0.03)));
+  border:1px solid rgba(125,211,252,.38);box-shadow:0 12px 34px rgba(2,6,23,.52);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+#shopPreview .sp-row{display:flex;align-items:stretch;gap:5px;min-width:0;}
+#shopPreview .sp-paints{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;}
+#shopPreview .sp-paint{min-height:46px;padding:3px 2px;border-radius:11px;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);color:#E2E8F0;font-family:inherit;font-size:9.5px;font-weight:800;line-height:1.1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;}
+#shopPreview .sp-paint i{width:17px;height:17px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);box-shadow:0 2px 5px rgba(0,0,0,.4);}
+#shopPreview .sp-paint b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#shopPreview .sp-paint small{font-size:8.5px;font-weight:800;color:#FBBF24;line-height:1;}
+#shopPreview .sp-paint.locked small{color:#94A3B8;}
+#shopPreview .sp-paint.on{border-color:#FBBF24;background:rgba(245,158,11,.2);color:#fff;box-shadow:0 0 0 1px rgba(251,191,36,.28) inset;}
+#shopPreview .sp-variants{gap:6px;}
+#shopPreview .sp-vbtn{flex:1;min-height:40px;border-radius:11px;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);color:#CBD5E1;font-family:inherit;font-size:12px;font-weight:800;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.08;padding:2px 4px;min-width:0;}
+#shopPreview .sp-vbtn small{font-size:9px;font-weight:800;color:#94A3B8;}
+#shopPreview .sp-vbtn.on{border-color:#38BDF8;background:rgba(56,189,248,.2);color:#fff;box-shadow:0 0 0 1px rgba(56,189,248,.24) inset;}
+#shopPreview .sp-vbtn.on small{color:#BAE6FD;}
+#shopPreview .sp-vbtn.prem.on{border-color:#FBBF24;background:rgba(245,158,11,.2);}
+#shopPreview .sp-vbtn.prem.on small{color:#FDE68A;}
+#shopPreview .sp-cmp{display:flex;align-items:stretch;gap:5px;border-radius:11px;padding:4px 5px;background:rgba(2,8,18,.36);border:1px solid rgba(255,255,255,.09);}
+#shopPreview .sp-cmp-side{flex:1;min-width:0;display:flex;align-items:center;gap:4px;font-size:9.5px;font-weight:700;line-height:1.2;color:#94A3B8;white-space:normal;word-break:keep-all;}
+#shopPreview .sp-cmp-side span{min-width:0;}
+#shopPreview .sp-cmp-side b{flex:none;font-size:9px;font-weight:900;padding:1px 5px;border-radius:5px;background:rgba(148,163,184,.18);color:#CBD5E1;}
+#shopPreview .sp-cmp-side.on{color:#F8FAFC;}
+#shopPreview .sp-cmp-side.on b{background:rgba(56,189,248,.25);color:#BAE6FD;}
+#shopPreview .sp-cmp-side.prem.on b{background:rgba(245,158,11,.28);color:#FDE68A;}
+#shopPreview .sp-cmp-vs{flex:none;align-self:center;font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:11px;font-weight:900;color:#64748B;}
+#shopPreview .sp-tools{align-items:center;gap:6px;flex-wrap:wrap;}
+#shopPreview .sp-led{flex:1;min-width:0;min-height:40px;padding:3px 9px;border-radius:11px;border:1.5px solid rgba(125,211,252,.35);background:rgba(56,189,248,.08);color:#BAE6FD;font-family:inherit;font-size:11px;font-weight:800;line-height:1.15;
+  display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#shopPreview .sp-led.on{border-color:#FBBF24;background:rgba(245,158,11,.2);color:#FEF3C7;box-shadow:0 0 16px rgba(245,158,11,.22);}
+#shopPreview .sp-optnote{flex:1;min-width:0;font-size:10px;font-weight:700;color:#A5F3FC;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#shopPreview .sp-actions{display:flex;align-items:center;gap:7px;padding-top:3px;border-top:1px solid rgba(255,255,255,.09);}
+#shopPreview .sp-status{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+#shopPreview .sp-status b{font-size:11.5px;font-weight:900;color:#F8FAFC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#shopPreview .sp-status b.preview{color:#FDE68A;}
+#shopPreview .sp-status b.buy{color:#86EFAC;}
+#shopPreview .sp-status small{font-size:9.5px;font-weight:700;color:#93C5FD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#shopPreview .sp-btns{flex:none;display:flex;gap:6px;}
+#shopPreview .sp-btn{min-height:44px;min-width:76px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.22);font-family:inherit;font-size:12.5px;font-weight:900;white-space:nowrap;}
+#shopPreview .sp-btn.primary{background:linear-gradient(180deg,#ffe066,#f5a91b);color:#1a1204;border-color:rgba(255,255,255,.68);box-shadow:0 4px 14px rgba(245,158,11,.3);}
+#shopPreview .sp-btn.primary:disabled{background:#233040;color:#94A3B8;border-color:rgba(255,255,255,.12);box-shadow:none;}
+#shopPreview .sp-btn.ghost{background:rgba(15,23,42,.55);color:#E2E8F0;}
+#shopPreview .sp-btn:active:not(:disabled){transform:scale(.95);}
+.shop-card .shop-actions{flex:none;display:flex;align-items:center;gap:4px;}
+.shop-card .shop-actions .shop-btn{min-width:56px;padding:0 6px;}
+.shop-btn.preview{min-height:40px;min-width:54px;background:rgba(56,189,248,.1);border-color:rgba(125,211,252,.42);color:#BAE6FD;font-size:10px;}
+.shop-btn.preview .pv-ic{font-size:12px;line-height:1;}
+@media (max-width:380px){
+  #shopPreview .sp-title{font-size:14.5px;} #shopPreview .sp-btn{min-width:68px;padding:0 9px;font-size:12px;}
+  #shopPreview .sp-paint small{font-size:8px;} .shop-card .shop-actions .shop-btn{min-width:50px;font-size:10.5px;}
+}
+@media (min-width:700px){
+  #shopPreview .sp-title{font-size:19px;} #shopPreview .sp-paint{min-height:50px;} #shopPreview .sp-vbtn{min-height:44px;font-size:13px;}
+  #shopPreview .sp-cmp-side{font-size:11px;} #shopPreview .sp-led{min-height:42px;font-size:12px;}
+  #shopPreview .sp-bottom{gap:7px;padding:10px 13px;}
+}
+
 /* 업데이트 탭 */
 .upd-card{border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(15,26,40,.92);padding:9px 11px;display:flex;flex-direction:column;gap:4px;}
 .upd-card.now{border-color:rgba(255,210,26,.55);background:linear-gradient(180deg,rgba(42,35,10,.92),rgba(14,24,36,.94));}
@@ -878,6 +961,31 @@ body.exam-rear #hudLeft{gap:0;}
       </div>
     </div>
     <div class="t-foot">미션을 누르면 바로 현장으로 출발합니다 · 진행 상황은 자동 저장됩니다</div>
+  </div>
+</div>
+
+<!-- v3.3 차고·상점 실시간 3D 미리보기 -->
+<div id="shopPreview" hidden aria-label="차고·상점 3D 미리보기">
+  <div class="sp-view" id="spView" aria-label="차량을 좌우로 드래그해 360도 회전">
+    <div class="sp-vignette"></div>
+    <div class="sp-drag-hint" id="spHint">↔ 드래그해 360° 회전 · 자동 회전 중</div>
+  </div>
+  <div class="sp-top" id="spTop">
+    <div class="sp-title-wrap">
+      <div class="sp-title-row"><span class="sp-kicker">미리보기 중</span><b class="sp-title" id="spTitle">차량 미리보기</b></div>
+      <span class="sp-sub" id="spSub">실시간 3D 쇼룸 · 구매·장착 전 확인</span>
+    </div>
+    <button type="button" class="sp-x" id="spCloseX" aria-label="미리보기 닫기">✕</button>
+  </div>
+  <div class="sp-bottom" id="spBottom">
+    <div class="sp-row sp-paints" id="spPaints"></div>
+    <div class="sp-row sp-variants" id="spVariants"></div>
+    <div class="sp-cmp" id="spCmp"></div>
+    <div class="sp-row sp-tools" id="spTools"></div>
+    <div class="sp-actions">
+      <div class="sp-status"><b class="preview" id="spStatus">미리보기 중 · 구매·장착 전</b><small id="spNote">미리보기 중에는 돈이 차감되지 않아요</small></div>
+      <div class="sp-btns"><button type="button" class="sp-btn primary" id="spPrimary">구매</button><button type="button" class="sp-btn ghost" id="spClose">닫기</button></div>
+    </div>
   </div>
 </div>
 
@@ -3162,13 +3270,13 @@ function addHeadlights(body, model, x, y, zHalf, color){
   heads.work=wk;
   model.heads=heads; return heads;
 }
-function setHeadlights(model, on, power){
+function setHeadlights(model, on, power, ledOverride){
   if(!model || !model.heads) return;
   model.heads.on=!!on;
   const pw=power===undefined?1:power;
   for(const l of model.heads.lights){ l.intensity = on ? 150*pw : 0; l.visible = !!on; }
   for(const c of model.heads.cones) c.visible=!!on;
-  const led=(typeof SHOPFX!=='undefined' && SHOPFX.ledOn);
+  const led=(ledOverride!==undefined) ? !!ledOverride : (typeof SHOPFX!=='undefined' && SHOPFX.ledOn);
   if(model.heads.work){ model.heads.work.visible=!!(led && on); model.heads.work.intensity=(led && on) ? 130*pw : 0; }
 }
 const ENV_CFG={
@@ -5594,7 +5702,7 @@ function applyShopVisuals(){
     if(!mdl) continue;
     if(mdl.ledKit) mdl.ledKit.visible=SHOPFX.ledOn;
   }
-  applyPaint('dump'); applyPaint('trailer'); applyPaint('mixer');
+  applyPaint('dump'); applyPaint('trailer'); applyPaint('mixer'); applyPaint('bus');
   const c=ENV_CFG[ENV.mode]||ENV_CFG.day;
   const hp=(c.head||1)*(SHOPFX.ledOn?1.4:1);
   setHeadlights(truck.model, c.head>0, hp);
@@ -5608,44 +5716,51 @@ function renderShop(){
   const root=$('shopRoot'); if(!root) return;
   const money=game.money;
   let h='';
-  h+=`<div class="shop-top"><div class="shop-wallet"><span>내 자산 · 배차 보상으로 구매</span><b>₩ ${money}만원</b></div><div class="shop-hint">번 돈으로 차량·옵션·도색을<br>구입해 성능을 올리세요</div></div>`;
-  h+=`<div class="shop-sec-h">🚛 차종 구매·장착 <small>기본 차량 4종은 무료 보유</small></div><div class="shop-list">`;
+  h+=`<div class="shop-top"><div class="shop-wallet"><span>내 자산 · 배차 보상으로 구매</span><b>₩ ${money}만원</b></div><div class="shop-hint">카드·도색을 눌러 3D로 미리 본 뒤<br>구매·장착하세요</div></div>`;
+  h+=`<div class="shop-sec-h">🚛 차종 구매·장착 <small>👁 미리보기 후 구매 · 기본 4종 무료</small></div><div class="shop-list">`;
   for(const cat of ['dump','trailer','mixer','bus']){
     const eq=vehicleEquipped(cat);
     const b=GARAGE_BASE[cat];
     h+=`<div class="shop-card ${eq==='base'?'owned equipped':''}" data-cat="${cat}">
       <div class="shop-ico">${GARAGE_CATS[cat].ico}</div>
       <div class="shop-body"><div class="shop-name">${b.name} <small>· 기본</small></div><div class="shop-desc">${b.desc}</div></div>
-      <button type="button" class="shop-btn ${eq==='base'?'on':'equip'}" data-equip="base" data-cat="${cat}" ${eq==='base'?'disabled':''}>${eq==='base'?'장착 중':'장착'}</button>
+      <div class="shop-actions">
+        <button type="button" class="shop-btn preview" data-preview-cat="${cat}" data-preview-variant="base" aria-label="${b.name} 3D 미리보기"><span class="pv-ic">👁</span>미리보기</button>
+        <button type="button" class="shop-btn ${eq==='base'?'on':'equip'}" data-equip="base" data-cat="${cat}" ${eq==='base'?'disabled':''}>${eq==='base'?'장착 중':'장착'}</button>
+      </div>
     </div>`;
     const v=Object.values(GARAGE_VEHICLES).find(x=>x.cat===cat);
     if(v){
       const owned=!!game.garageOwned[v.id], on=eq===v.id;
       h+=`<div class="shop-card ${on?'equipped':(owned?'owned':'')}" data-veh="${v.id}">
         <div class="shop-ico">${v.ico}</div>
-        <div class="shop-body"><div class="shop-name">${v.name}</div><div class="shop-desc">${v.desc}</div></div>`;
+        <div class="shop-body"><div class="shop-name">${v.name}</div><div class="shop-desc">${v.desc}</div></div>
+        <div class="shop-actions">
+          <button type="button" class="shop-btn preview" data-preview-veh="${v.id}" aria-label="${v.name} 3D 미리보기"><span class="pv-ic">👁</span>미리보기</button>`;
       if(!owned) h+=`<button type="button" class="shop-btn buy ${money>=v.price?'':'no'}" data-buy="${v.id}">구매<small>${v.price}만</small></button>`;
       else h+=`<button type="button" class="shop-btn ${on?'on':'equip'}" data-equip="${v.id}" data-cat="${v.cat}" ${on?'disabled':''}>${on?'장착 중':'장착'}</button>`;
-      h+='</div>';
+      h+='</div></div>';
     }
   }
   h+='</div>';
-  h+=`<div class="shop-sec-h">🔧 옵션·튜닝 장착 <small>구매 후 언제든 ON/OFF</small></div><div class="shop-list">`;
+  h+=`<div class="shop-sec-h">🔧 옵션·튜닝 장착 <small>구매 후 언제든 ON/OFF · 👁 미리보기</small></div><div class="shop-list">`;
   for(const id in SHOP_OPTIONS){
     const o=SHOP_OPTIONS[id]; const owned=!!game.optOwned[id], on=owned && !!game.optActive[id];
     h+=`<div class="shop-card ${on?'equipped':(owned?'owned':'')}" data-optcard="${id}">
       <div class="shop-ico">${o.ico}</div>
-      <div class="shop-body"><div class="shop-name">${o.name}</div><div class="shop-desc">${o.desc}</div></div>`;
+      <div class="shop-body"><div class="shop-name">${o.name}</div><div class="shop-desc">${o.desc}</div></div>
+      <div class="shop-actions">
+        <button type="button" class="shop-btn preview" data-preview-opt="${id}" aria-label="${o.name} 미리보기"><span class="pv-ic">👁</span>미리보기</button>`;
     if(!owned) h+=`<button type="button" class="shop-btn buy ${money>=o.price?'':'no'}" data-opt="${id}">구매<small>${o.price}만</small></button>`;
     else h+=`<button type="button" class="shop-btn ${on?'on':'equip'}" data-opt="${id}" aria-pressed="${on?'true':'false'}">${on?'ON ✓':'OFF'}</button>`;
-    h+='</div>';
+    h+='</div></div>';
   }
   h+='</div>';
-  h+=`<div class="shop-sec-h">🎨 차체 프리미엄 도색 <small>구매 후 즉시 적용</small></div><div class="paint-grid">`;
+  h+=`<div class="shop-sec-h">🎨 차체 프리미엄 도색 <small>칩을 탭해 미리보기 · 구매는 미리보기 창에서</small></div><div class="paint-grid">`;
   for(const k in PREMIUM_PAINT){
     const p=PREMIUM_PAINT[k]; const owned=p.price===0 || !!game.optOwned['paint_'+k]; const on=game.shopPaint===k;
-    h+=`<button type="button" class="paint-sw ${on?'on':''} ${owned?'':'locked'}" data-paint="${k}" aria-pressed="${on?'true':'false'}">
-      <i style="background:#${p.hex.toString(16).padStart(6,'0')}"></i>${p.name}${owned?`<small>${on?'적용 중':'적용'}</small>`:`<small>🔒 ${p.price}만</small>`}</button>`;
+    h+=`<button type="button" class="paint-sw ${on?'on':''} ${owned?'':'locked'}" data-paint="${k}" aria-pressed="${on?'true':'false'}" aria-label="${p.name} 도색 3D 미리보기">
+      <i style="background:#${p.hex.toString(16).padStart(6,'0')}"></i>${p.name}${owned?`<small>${on?'적용 중':'👁 보기'}</small>`:`<small>🔒 ${p.price}만</small>`}</button>`;
   }
   h+='</div>';
   root.innerHTML=h;
@@ -5705,6 +5820,337 @@ function shopSelectPaint(k){
   renderShop();
 }
 
+/* ============================================================
+   v3.3 — 차고·상점 실시간 3D 미리보기 쇼룸(무부작용)
+   - 실제 게임 차량 모델을 고속 쇼룸 스테이지(y=300)로 잠시 옮겨 보여 준다.
+   - 원본 상태(장착 차종·도색·LED·환경·카메라)는 game/저장소에 쓰지 않는다.
+============================================================ */
+const PREVIEW_STAGE={ x:0, y:300, z:0, group:null, floor:null, disc:null, ring:null, shadow:null, key:null, fill:null, rim:null, warm:null, discMat:null };
+const PREVIEW={ active:false, cat:'dump', variant:'base', paintKey:'amber', led:false, option:null, action:'vehicle',
+  yaw:0.62, pitch:0.30, auto:true, dragging:false, resumeAt:0, savedEnv:'day', lastCat:'dump', night:false, headOn:false };
+const PREVIEW_COMPARE={
+  dump:{base:'기본 적재량 · 기본 성능', prem:'수익 +15% · 듀얼 크롬 스택 · 루프 스포일러 · 가속/제동 향상'},
+  trailer:{base:'기본 로우베드 · 3축', prem:'수익 +20% · 4축 · 안전 레일 · 스웨이 저항↑ · 코너 안정↑'},
+  mixer:{base:'기본 믹서 · 기본 타설', prem:'타설 ×1.25 · 수익 +20% · 하이루프 · 루프 AC'},
+  bus:{base:'기본 시험 차량 · 흰/파랑', prem:'저상 시내버스 · LED 행선지판 · 루프 AC · 승객 도어'},
+};
+const PREVIEW_STAGE_SPEC={
+  dump:{cx:0, sx:6.7, sz:4.7, shx:8.4, shz:4.2},
+  trailer:{cx:-3.25, sx:12.2, sz:5.8, shx:22.8, shz:5.6},
+  mixer:{cx:0, sx:6.8, sz:4.8, shx:8.6, shz:4.4},
+  bus:{cx:0, sx:7.8, sz:4.8, shx:12.6, shz:4.4},
+};
+function previewShadowTex(){
+  const c=document.createElement('canvas'); c.width=c.height=128; const g=c.getContext('2d');
+  const grd=g.createRadialGradient(64,64,6,64,64,62);
+  grd.addColorStop(0,'rgba(0,0,0,.78)'); grd.addColorStop(.55,'rgba(0,0,0,.42)'); grd.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=grd; g.fillRect(0,0,128,128);
+  const t=new THREE.CanvasTexture(c); t.needsUpdate=true; return t;
+}
+function ensurePreviewStage(){
+  if(PREVIEW_STAGE.group) return;
+  const S=PREVIEW_STAGE;
+  const g=new THREE.Group(); g.position.set(S.x,S.y,S.z); g.visible=false; scene.add(g);
+  const floorGeo=new THREE.CircleGeometry(112,64); floorGeo.rotateX(-Math.PI/2);
+  const floor=new THREE.Mesh(floorGeo, new THREE.MeshStandardMaterial({color:0x09121f, roughness:.93, metalness:.06}));
+  floor.position.y=-0.22; g.add(floor);
+  const discGeo=new THREE.CircleGeometry(1,64); discGeo.rotateX(-Math.PI/2);
+  const discMat=new THREE.MeshStandardMaterial({color:0x16283d, roughness:.44, metalness:.35});
+  const disc=new THREE.Mesh(discGeo, discMat); disc.position.y=0.006; g.add(disc);
+  const ringGeo=new THREE.RingGeometry(0.955,1,64); ringGeo.rotateX(-Math.PI/2);
+  const ring=new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({color:0x38bdf8, transparent:true, opacity:.62, side:THREE.DoubleSide, depthWrite:false}));
+  ring.position.y=0.02; g.add(ring);
+  const shGeo=new THREE.PlaneGeometry(1,1); shGeo.rotateX(-Math.PI/2);
+  const shadow=new THREE.Mesh(shGeo, new THREE.MeshBasicMaterial({map:previewShadowTex(), transparent:true, opacity:.86, depthWrite:false}));
+  shadow.position.y=0.028; g.add(shadow);
+  const key=new THREE.DirectionalLight(0xe5efff, 0.55); key.position.set(10,18,12); key.target.position.set(0,2,0); g.add(key); g.add(key.target);
+  const fill=new THREE.DirectionalLight(0x7dd3fc, 0.22); fill.position.set(-12,10,-10); fill.target.position.set(0,2,0); g.add(fill); g.add(fill.target);
+  const rim=new THREE.PointLight(0x38bdf8, 120, 48, 1.6); rim.position.set(-9,7,-8); g.add(rim);
+  const warm=new THREE.PointLight(0xf59e0b, 80, 44, 1.8); warm.position.set(9,6,8); g.add(warm);
+  S.group=g; S.floor=floor; S.disc=disc; S.ring=ring; S.shadow=shadow; S.key=key; S.fill=fill; S.rim=rim; S.warm=warm; S.discMat=discMat;
+}
+function previewModelsForCat(cat){
+  if(cat==='dump') return [truck.model].filter(Boolean);
+  if(cat==='trailer') return [tractor.model, trailer.model].filter(Boolean);
+  if(cat==='mixer') return [mixer.model].filter(Boolean);
+  if(cat==='bus') return [bus.model].filter(Boolean);
+  return [];
+}
+function applyPreviewPoses(){
+  const S=PREVIEW_STAGE, cat=PREVIEW.cat;
+  if(PREVIEW.led) M.vbeacon.emissiveIntensity=0.8+3.2*Math.abs(Math.sin(game.t*9.0));
+  const tm=truck.model, trm=tractor.model, tsm=trailer.model, mxm=mixer.model, bm=bus.model;
+  if(tm){
+    tm.root.visible=(cat==='dump');
+    if(cat==='dump'){
+      tm.root.position.set(S.x,S.y,S.z); tm.root.rotation.set(0,0,0,'YXZ');
+      tm.body.rotation.set(0,0,0);
+      for(const p of tm.frontPivots) p.rotation.y=0;
+      tm.bedRoot.rotation.z=0; tm.tailgate.rotation.z=0;
+      for(const h of tm.heaps) h.visible=false;
+    }
+  }
+  if(trm){
+    trm.root.visible=(cat==='trailer');
+    if(cat==='trailer'){
+      trm.root.position.set(S.x+3.0,S.y,S.z); trm.root.rotation.set(0,0,0,'YXZ');
+      trm.body.rotation.set(0,0,0);
+      for(const p of trm.frontPivots) p.rotation.y=0;
+    }
+  }
+  if(tsm){
+    tsm.root.visible=(cat==='trailer');
+    if(cat==='trailer'){
+      tsm.root.position.set(S.x-2.85,S.y,S.z); tsm.root.rotation.set(0,0,0,'YXZ');
+      tsm.cargoHolder.visible=false; tsm.tieGroup.visible=false;
+      for(const rg of tsm.rampGroups) rg.rotation.z=0.19;
+    } else {
+      tsm.cargoHolder.visible=true;
+    }
+  }
+  if(mxm){
+    mxm.root.visible=(cat==='mixer');
+    if(cat==='mixer'){
+      mxm.root.position.set(S.x,S.y,S.z); mxm.root.rotation.set(0,0,0,'YXZ');
+      mxm.body.rotation.set(0,0,0);
+      for(const p of mxm.frontPivots) p.rotation.y=0;
+      mxm.spin.rotation.x=0.35; mxm.chuteG.rotation.z=-0.62;
+    }
+  }
+  if(bm){
+    bm.root.visible=(cat==='bus');
+    if(cat==='bus'){
+      bm.root.position.set(S.x,S.y,S.z); bm.root.rotation.set(0,0,0,'YXZ');
+      bm.body.rotation.set(0,0,0);
+      for(const p of bm.frontPivots) p.rotation.y=0;
+    }
+  }
+}
+function applyPreviewVisuals(){
+  if(!PREVIEW.active) return;
+  ensurePreviewStage();
+  const S=PREVIEW_STAGE, spec=PREVIEW_STAGE_SPEC[PREVIEW.cat]||PREVIEW_STAGE_SPEC.dump;
+  if(S.group){
+    S.group.visible=true;
+    S.disc.position.x=spec.cx; S.disc.scale.set(spec.sx,1,spec.sz);
+    S.ring.position.x=spec.cx; S.ring.scale.set(spec.sx,1,spec.sz);
+    S.shadow.position.x=spec.cx; S.shadow.scale.set(spec.shx,1,spec.shz);
+    S.key.intensity=PREVIEW.night?2.25:0.62; S.fill.intensity=PREVIEW.night?0.72:0.22;
+    S.rim.intensity=PREVIEW.night?340:120; S.warm.intensity=PREVIEW.night?260:80;
+    if(S.discMat) S.discMat.color.setHex(PREVIEW.night?0x0c1c30:0x16283d);
+  }
+  const paintHex=previewPaintHex(PREVIEW.cat);
+  const isPrem=PREVIEW.variant!=='base';
+  for(const m of previewModelsForCat(PREVIEW.cat)){
+    if(m.paint) m.paint.color.setHex(paintHex);
+    if(m.premium) m.premium.visible=isPrem;
+    if(m.ledKit) m.ledKit.visible=!!PREVIEW.led;
+    setHeadlights(m, PREVIEW.headOn, PREVIEW.led?1.4:1, PREVIEW.led);
+  }
+}
+function syncPreviewEnvironment(){
+  if(!PREVIEW.active) return;
+  const want=PREVIEW.led ? 'night' : (PREVIEW.savedEnv||'day');
+  if(ENV.mode!==want) applyEnvironment(want, true);
+  PREVIEW.night=(ENV.mode==='night');
+  PREVIEW.headOn=!!(ENV_CFG[ENV.mode] && ENV_CFG[ENV.mode].head>0);
+}
+function previewPaintOwned(k){ const p=PREMIUM_PAINT[k]; return !!(p && (p.price===0 || (game.optOwned && game.optOwned['paint_'+k]))); }
+function previewPaintHex(cat){
+  if(PREVIEW.paintKey && PREMIUM_PAINT[PREVIEW.paintKey]) return PREMIUM_PAINT[PREVIEW.paintKey].hex;
+  if(game.shopPaint && PREMIUM_PAINT[game.shopPaint]) return PREMIUM_PAINT[game.shopPaint].hex;
+  if(cat==='dump') return (PAINT[game.paints.dump]||PAINT.yellow).hex;
+  if(cat==='trailer') return (PAINT[game.paints.trailer]||PAINT.yellow).hex;
+  if(cat==='mixer') return (PAINT[game.paints.mixer]||PAINT.orange).hex;
+  return 0xf2f6fa;
+}
+function previewPaintLabel(cat){
+  if(PREVIEW.paintKey && PREMIUM_PAINT[PREVIEW.paintKey]) return PREMIUM_PAINT[PREVIEW.paintKey].name;
+  if(game.shopPaint && PREMIUM_PAINT[game.shopPaint]) return PREMIUM_PAINT[game.shopPaint].name;
+  return {dump:'기본 옐로', trailer:'기본 옐로', mixer:'기본 오렌지', bus:'기본 흰/파랑'}[cat]||'기본 도색';
+}
+function previewVehicleInfo(){
+  const cat=PREVIEW.cat;
+  const premId=(Object.values(GARAGE_VEHICLES).find(v=>v.cat===cat)||{}).id;
+  const isPrem=PREVIEW.variant!=='base';
+  const name=isPrem && premId ? GARAGE_VEHICLES[premId].name : GARAGE_BASE[cat].name;
+  return {cat, premId, isPrem, name};
+}
+function previewStatusAndPrimary(){
+  if(PREVIEW.action==='paint'){
+    const k=PREVIEW.paintKey, p=PREMIUM_PAINT[k]||PREMIUM_PAINT.amber, owned=previewPaintOwned(k), applied=game.shopPaint===k;
+    if(!owned) return {status:'미리보기 중 · 미구매 '+p.name+' ('+p.price+'만)', cls:'preview', label:'구매 '+p.price+'만', disabled:false};
+    if(applied) return {status:'미리보기 중 · '+p.name+' 적용 중', cls:'buy', label:'적용 중', disabled:true};
+    return {status:'미리보기 중 · '+p.name+' 구매 완료 · 적용 전', cls:'buy', label:'적용', disabled:false};
+  }
+  if(PREVIEW.action==='option'){
+    const id=PREVIEW.option||'ledKit', o=SHOP_OPTIONS[id]||SHOP_OPTIONS.ledKit, owned=!!game.optOwned[id], active=owned && !!game.optActive[id];
+    if(!owned) return {status:'미리보기 중 · 미구매 · '+o.name, cls:'preview', label:'구매 '+o.price+'만', disabled:false};
+    if(active) return {status:'미리보기 중 · '+o.name+' 장착 중 (ON)', cls:'buy', label:'장착 해제', disabled:false};
+    return {status:'미리보기 중 · '+o.name+' 구매 완료 · 장착 전', cls:'buy', label:'장착', disabled:false};
+  }
+  const info=previewVehicleInfo();
+  if(info.isPrem && info.premId){
+    const v=GARAGE_VEHICLES[info.premId], owned=!!game.garageOwned[info.premId], equipped=vehicleEquipped(info.cat)===info.premId;
+    if(!owned) return {status:'미리보기 중 · 구매 전 ('+v.price+'만)', cls:'preview', label:'구매 '+v.price+'만', disabled:false};
+    if(equipped) return {status:'미리보기 중 · '+v.name+' 장착 중', cls:'buy', label:'장착 중', disabled:true};
+    return {status:'미리보기 중 · '+v.name+' 구매 완료 · 장착 전', cls:'buy', label:'장착', disabled:false};
+  }
+  const equipped=vehicleEquipped(info.cat)==='base';
+  if(equipped) return {status:'미리보기 중 · 기본 차량 장착 중', cls:'buy', label:'장착 중', disabled:true};
+  return {status:'미리보기 중 · 무료 기본 차량', cls:'preview', label:'장착', disabled:false};
+}
+function renderShopPreviewUI(){
+  if(!PREVIEW.active) return;
+  const ov=$('shopPreview'); if(ov) ov.hidden=false;
+  const info=previewVehicleInfo();
+  const paintLabel=previewPaintLabel(PREVIEW.cat);
+  const t=$('spTitle'), sub=$('spSub');
+  if(t) t.textContent=info.name;
+  if(sub) sub.textContent=paintLabel+(PREVIEW.led?' · 야간 LED 켜짐':'')+' · 드래그 360° 회전 · 구매·장착 전 확인';
+  const paints=$('spPaints');
+  if(paints){
+    let h='';
+    for(const k in PREMIUM_PAINT){
+      const q=PREMIUM_PAINT[k], owned=previewPaintOwned(k), on=PREVIEW.paintKey===k;
+      h+=`<button type="button" class="sp-paint ${on?'on':''} ${owned?'':'locked'}" data-sp-paint="${k}" aria-pressed="${on?'true':'false'}" aria-label="${q.name} 도색 미리 입혀 보기">
+        <i style="background:#${q.hex.toString(16).padStart(6,'0')}"></i><b>${q.name}</b><small>${owned?(on?'미리보기':'보기'):'🔒 '+q.price+'만'}</small></button>`;
+    }
+    paints.innerHTML=h;
+  }
+  const variants=$('spVariants');
+  if(variants){
+    const premOwned=info.premId ? !!game.garageOwned[info.premId] : false;
+    const premPrice=info.premId ? GARAGE_VEHICLES[info.premId].price : 0;
+    variants.innerHTML=`<button type="button" class="sp-vbtn ${!info.isPrem?'on':''}" data-sp-variant="base" aria-pressed="${!info.isPrem?'true':'false'}"><span>기본</span><small>무료 보유</small></button>
+      <button type="button" class="sp-vbtn prem ${info.isPrem?'on':''}" data-sp-variant="${info.premId||'base'}" aria-pressed="${info.isPrem?'true':'false'}"><span>👑 프리미엄</span><small>${premOwned?'보유 중':(premPrice+'만 · 미구매')}</small></button>`;
+  }
+  const cmp=$('spCmp');
+  if(cmp){
+    const c=PREVIEW_COMPARE[PREVIEW.cat]||PREVIEW_COMPARE.dump;
+    cmp.innerHTML=`<span class="sp-cmp-side ${!info.isPrem?'on':''}"><b>기본</b><span>${c.base}</span></span><span class="sp-cmp-vs">VS</span><span class="sp-cmp-side prem ${info.isPrem?'on':''}"><b>프리미엄</b><span>${c.prem}</span></span>`;
+  }
+  const tools=$('spTools');
+  if(tools){
+    const ledOwned=!!game.optOwned.ledKit;
+    let h=`<button type="button" class="sp-led ${PREVIEW.led?'on':''}" data-sp-led="1" aria-pressed="${PREVIEW.led?'true':'false'}">${PREVIEW.led?'🌙 야간 LED 미리보기 ON':'💡 야간 LED 작업등·비컨 미리보기'}${ledOwned?'':' · 미구매'}</button>`;
+    if(PREVIEW.option && PREVIEW.option!=='ledKit'){
+      const o=SHOP_OPTIONS[PREVIEW.option]; if(o) h+=`<span class="sp-optnote">🔧 ${o.name} · ${o.desc.replace(/<[^>]+>/g,'')}</span>`;
+    }
+    tools.innerHTML=h;
+  }
+  const st=previewStatusAndPrimary();
+  const sb=$('spStatus'); if(sb){ sb.textContent=st.status; sb.className=st.cls; }
+  const pr=$('spPrimary'); if(pr){ pr.textContent=st.label; pr.disabled=!!st.disabled; }
+  const hint=$('spHint'); if(hint) hint.textContent=PREVIEW.dragging?'회전 중…':'↔ 드래그해 360° 회전 · 자동 회전 중';
+}
+function openShopPreview(opts){
+  opts=opts||{};
+  ensurePreviewStage();
+  let cat=opts.cat, variant=opts.variant;
+  if(opts.veh && GARAGE_VEHICLES[opts.veh]){ cat=GARAGE_VEHICLES[opts.veh].cat; variant=opts.veh; }
+  if(!cat || !(cat in GARAGE_CATS)) cat=PREVIEW.lastCat||'dump';
+  const premId=(Object.values(GARAGE_VEHICLES).find(v=>v.cat===cat)||{}).id;
+  if(variant===undefined || variant===null || variant==='') variant=vehicleEquipped(cat);
+  if(variant!=='base' && !(GARAGE_VEHICLES[variant] && GARAGE_VEHICLES[variant].cat===cat)) variant=premId||'base';
+  const first=!PREVIEW.active;
+  if(first){
+    PREVIEW.savedEnv=ENV.mode||'day'; PREVIEW.yaw=cat==='trailer'?0.68:0.62; PREVIEW.pitch=0.30;
+    PREVIEW.auto=true; PREVIEW.dragging=false; PREVIEW.resumeAt=0;
+  }
+  PREVIEW.active=true; PREVIEW.cat=cat; PREVIEW.lastCat=cat; PREVIEW.variant=variant;
+  PREVIEW.paintKey=(opts.paint && PREMIUM_PAINT[opts.paint]) ? opts.paint : ((game.shopPaint && PREMIUM_PAINT[game.shopPaint]) ? game.shopPaint : null);
+  PREVIEW.option=(opts.option && SHOP_OPTIONS[opts.option]) ? opts.option : null;
+  PREVIEW.led=(opts.led!==undefined) ? !!opts.led : (PREVIEW.option==='ledKit' ? true : optionOn('ledKit'));
+  PREVIEW.action=opts.action || (PREVIEW.option ? 'option' : (opts.paint ? 'paint' : 'vehicle'));
+  if(PREVIEW.option==='ledKit') PREVIEW.action='option';
+  document.body.classList.add('preview-open');
+  const ov=$('shopPreview'); if(ov) ov.hidden=false;
+  syncPreviewEnvironment();
+  applyPreviewVisuals();
+  renderShopPreviewUI();
+}
+function closeShopPreview(){
+  if(!PREVIEW.active) return;
+  const saved=PREVIEW.savedEnv||'day';
+  PREVIEW.active=false; PREVIEW.dragging=false; PREVIEW.option=null;
+  document.body.classList.remove('preview-open');
+  const ov=$('shopPreview'); if(ov) ov.hidden=true;
+  if(PREVIEW_STAGE.group) PREVIEW_STAGE.group.visible=false;
+  if(ENV.mode!==saved) applyEnvironment(saved, true);
+  if(truck.model) truck.model.root.visible=true;
+  if(tractor.model) tractor.model.root.visible=true;
+  if(trailer.model){ trailer.model.root.visible=true; trailer.model.cargoHolder.visible=true; }
+  if(mixer.model) mixer.model.root.visible=true;
+  if(bus.model) bus.model.root.visible=false;
+  M.vbeacon.emissiveIntensity=1.2;
+  applyShopVisuals();
+  applyPoses(0);
+  renderShop();
+}
+function previewDoPrimary(){
+  const a=PREVIEW.action;
+  if(a==='paint'){
+    const k=PREVIEW.paintKey;
+    if(previewPaintOwned(k) && game.shopPaint===k){ sound.click(); return; }
+    shopSelectPaint(k);
+  } else if(a==='option'){
+    const id=PREVIEW.option||'ledKit';
+    if(!SHOP_OPTIONS[id]) return;
+    shopBuyOption(id);
+    if(PREVIEW.active && id==='ledKit') PREVIEW.led=!!game.optActive[id];
+  } else {
+    const cat=PREVIEW.cat, info=previewVehicleInfo();
+    if(!info.isPrem){ if(vehicleEquipped(cat)==='base'){ sound.click(); return; } shopEquip(cat,'base'); }
+    else if(info.premId){ if(!game.garageOwned[info.premId]) shopBuyVehicle(info.premId); else shopEquip(cat,info.premId); }
+  }
+  if(PREVIEW.active){ PREVIEW.action=a; syncPreviewEnvironment(); applyPreviewVisuals(); renderShopPreviewUI(); }
+}
+(function bindShopPreview(){
+  const ov=$('shopPreview'); if(!ov) return;
+  ov.addEventListener('click', (e)=>{
+    const b=e.target.closest('button'); if(!b || b.disabled) return;
+    if(b.id==='spClose' || b.id==='spCloseX'){ sound.click(); closeShopPreview(); return; }
+    sound.ensure(); sound.resume(); sound.click();
+    if(b.dataset.spPaint){
+      PREVIEW.paintKey=b.dataset.spPaint; PREVIEW.action='paint';
+      applyPreviewVisuals(); renderShopPreviewUI(); return;
+    }
+    if(b.dataset.spVariant){
+      const v=b.dataset.spVariant; if(v==='base' || (GARAGE_VEHICLES[v] && GARAGE_VEHICLES[v].cat===PREVIEW.cat)) PREVIEW.variant=v;
+      PREVIEW.action='vehicle'; applyPreviewVisuals(); renderShopPreviewUI(); return;
+    }
+    if(b.dataset.spLed){
+      PREVIEW.option='ledKit'; PREVIEW.action='option'; PREVIEW.led=!PREVIEW.led;
+      syncPreviewEnvironment(); applyPreviewVisuals(); renderShopPreviewUI(); return;
+    }
+    if(b.id==='spPrimary'){ previewDoPrimary(); return; }
+  });
+  const view=$('spView'); let ptr=null, lx=0, ly=0;
+  view.addEventListener('pointerdown', (e)=>{
+    if(!PREVIEW.active) return;
+    ptr=e.pointerId; lx=e.clientX; ly=e.clientY; PREVIEW.dragging=true; PREVIEW.auto=false;
+    try{ view.setPointerCapture(ptr); }catch(err){}
+    e.preventDefault();
+    const hint=$('spHint'); if(hint) hint.textContent='↔ 좌우로 끌어 회전 · 놓으면 자동 회전';
+  });
+  view.addEventListener('pointermove', (e)=>{
+    if(ptr!==e.pointerId || !PREVIEW.active) return;
+    const dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY;
+    PREVIEW.yaw -= dx*0.0078;
+    PREVIEW.pitch = clamp(PREVIEW.pitch + dy*0.0034, 0.06, 0.80);
+  });
+  const end=(e)=>{
+    if(ptr!==e.pointerId) return; ptr=null; PREVIEW.dragging=false; PREVIEW.auto=true; PREVIEW.resumeAt=performance.now()+1300;
+    try{ view.releasePointerCapture(e.pointerId); }catch(err){}
+    const hint=$('spHint'); if(hint) hint.textContent='↔ 드래그해 360° 회전 · 자동 회전 중';
+  };
+  view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end);
+  document.addEventListener('keydown', (e)=>{
+    if(PREVIEW.active && e.key==='Escape'){ e.preventDefault(); closeShopPreview(); }
+  });
+})();
+
 /* ---------- v3.0 — 알림창 투명도 (--hud-alpha, 20~90%) ---------- */
 function applyHudAlpha(v, save){
   let n=parseFloat(v); if(!isFinite(n)) n=50;
@@ -5759,7 +6205,10 @@ function switchTab(tab, silent){
   game.titleTab=tab;
   document.querySelectorAll('#title .t-tab').forEach(b=>{ const on=b.dataset.tab===tab; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false'); });
   document.querySelectorAll('#title .t-panel').forEach(p=>{ p.hidden = p.dataset.panel!==tab; });
-  if(tab==='shop') renderShop();
+  if(tab==='shop'){
+    renderShop();
+    if(!silent) openShopPreview({cat:'dump', variant:vehicleEquipped('dump'), action:'vehicle'});
+  }
   if(!silent){
     sound.click();
     const sc=document.querySelector('#title .t-scroll'); if(sc) sc.scrollTop=0;
@@ -5768,7 +6217,15 @@ function switchTab(tab, silent){
 
 /* ---------- v3.0 — 업데이트 내역 탭 ---------- */
 const UPDATES=[
-  {v:'v3.2', date:'2026-12-31', now:true, title:'면허시험 출발선 정비 · 뒷바퀴 통과 판정', 
+  {v:'v3.3', date:'2026-12-31', now:true, title:'차고·상점 실시간 3D 미리보기 쇼룸',
+   items:[
+    '차고·상점 탭을 열거나 차종·옵션·도색의 👁 미리보기를 누르면 실제 게임 3D 차량을 쇼룸 각도로 크게 띄워 실시간 회전·손가락 드래그 360° 회전으로 미리 확인',
+    '미리보기 중에는 돈 차감·localStorage 저장 변경 0 — 창 아래 구매/장착 버튼을 눌렀을 때만 실제 반영, 닫으면 장착 상태·도색·LED·조명·카메라를 그대로 원복',
+    '프리미엄 차종은 기본 ↔ 프리미엄 빠른 토글과 기본 vs 프리미엄 핵심 스펙·외형 비교 배지 표시(수익 +15%, 4축·안전 레일, 하이루프, 저상 버스 등)',
+    '잠긴 도색(레드 30만·화이트 50만·다크 티탄 80만 등)도 탭하면 즉시 미리 입혀 보고 미구매 표시와 구매 버튼으로 이어짐',
+    '야간 LED 작업등·비컨 미리보기는 자동으로 야간 조명으로 전환해 LED 바·경광등 발광을 보여 주고 닫으면 원래 낮/설정으로 복원',
+   ]},
+  {v:'v3.2', date:'2026-12-31', now:false, title:'면허시험 출발선 정비 · 뒷바퀴 통과 판정', 
    items:[
     '출발선 정비: 7개 코스 흰 출발선을 차선 폭 전체를 가로지르는 매끈한 단일 연속 직선으로 다시 그림 — 차체에 가운데가 가려지거나 시안 30cm 가이드에 갉히던 문제 해결(차 앞 9.5~10m · y 0.10 · polygonOffset · 출발 위치도 함께 뒤로 조정)',
     '출발선 라벨 "출발"을 선 오른쪽 바깥(차선 밖)에 또렷하게 정돈 · 굴절 Z 시안 가이드는 출발선 뒤에서 시작',
@@ -5876,7 +6333,7 @@ function refreshSwatches(){
       const b=document.createElement('button'); b.type='button'; b.className='sw'+(game.paints[which]===key?' on':''); b.dataset.color=key;
       b.setAttribute('aria-pressed', game.paints[which]===key?'true':'false');
       b.innerHTML='<i style="background:#'+PAINT[key].hex.toString(16).padStart(6,'0')+'"></i>'+PAINT[key].name;
-      b.onclick=()=>{ game.paints[which]=key; store.set('hf_paint_'+which, key); if(game.shopPaint){ game.shopPaint=''; store.set('hf_paint_premium',''); applyPaint('dump'); applyPaint('trailer'); applyPaint('mixer'); renderShop(); } applyPaint(which); refreshSwatches(); sound.click(); };
+      b.onclick=()=>{ game.paints[which]=key; store.set('hf_paint_'+which, key); if(game.shopPaint){ game.shopPaint=''; store.set('hf_paint_premium',''); applyPaint('dump'); applyPaint('trailer'); applyPaint('mixer'); applyPaint('bus'); renderShop(); } applyPaint(which); refreshSwatches(); sound.click(); };
       box.appendChild(b);
     }
   }
@@ -5896,6 +6353,9 @@ function applyPaint(which){
     const hex=pp ? pp.hex : PAINT[key].hex;
     if(tractor.model) tractor.model.paint.color.setHex(hex);
     if(trailer.model) trailer.model.paint.color.setHex(hex);
+  }
+  if(which==='bus' && bus.model){
+    bus.model.paint.color.setHex(pp ? pp.hex : 0xf2f6fa);
   }
 }
 
@@ -5920,6 +6380,32 @@ function cycleCam(){ setCamMode(game.camMode+1); sound.click(); }
 const TCAM={az:-0.934, sway:0.05, tx:-36, ty:0, tz:-3, d:56, p:0.763};   // v3.1 — 시설 1.5× 확장에 맞춰 타이틀 카메라도 중심 기준 ×1.5
 function updateCamera(dt){
   const w=window.innerWidth, h=window.innerHeight;
+  if(PREVIEW.active){
+    const S=PREVIEW_STAGE, cat=PREVIEW.cat, aspect=w/Math.max(1,h);
+    if(PREVIEW.auto && !PREVIEW.dragging && performance.now()>=PREVIEW.resumeAt) PREVIEW.yaw += dt*0.32;
+    const baseDist={dump:17.0, trailer:24.0, mixer:18.2, bus:20.6}[cat]||17.5;
+    const fitW={dump:9.4, trailer:22.2, mixer:9.4, bus:12.5}[cat]||9.4;
+    const fov=44;
+    const d=Math.max(baseDist, fitW*1.12/(2*Math.tan(fov*Math.PI/360)*Math.max(0.2,aspect)));
+    const cx=S.x + (cat==='trailer' ? -3.25 : 0);
+    // 카메라가 어느 각도로 돌아도 키 라이트가 차체 앞을 비추도록 미리보기 조명을 카메라 쪽으로 따라 옮긴다
+    if(PREVIEW_STAGE.key){
+      PREVIEW_STAGE.key.position.set(cx + Math.cos(PREVIEW.yaw)*11, 18, Math.sin(PREVIEW.yaw)*11 + 4);
+      PREVIEW_STAGE.key.target.position.set(cx, 2.0, 0);
+      PREVIEW_STAGE.fill.position.set(cx - Math.cos(PREVIEW.yaw)*11 - Math.sin(PREVIEW.yaw)*5, 10, -Math.sin(PREVIEW.yaw)*11 + Math.cos(PREVIEW.yaw)*5);
+      PREVIEW_STAGE.fill.target.position.set(cx, 2.0, 0);
+    }
+    const topEl=$('spTop'), botEl=$('spBottom');
+    const topH=topEl?topEl.offsetHeight:58, botH=botEl?botEl.offsetHeight:230;
+    const shiftPx=Math.max(0, (botH-topH)/2);
+    const shiftWorld=(shiftPx/Math.max(1,h))*2*d*Math.tan(fov*Math.PI/360)*0.86;
+    const ty=S.y + 2.15 - shiftWorld;
+    const p=PREVIEW.pitch;
+    camera.position.set(cx + d*Math.cos(PREVIEW.yaw)*Math.cos(p), ty + d*Math.sin(p), S.z + d*Math.sin(PREVIEW.yaw)*Math.cos(p));
+    camera.lookAt(cx, ty, S.z);
+    if(Math.abs(camera.fov-fov)>0.1){ camera.fov=fov; camera.updateProjectionMatrix(); }
+    return;
+  }
   if(game.screen==='loading' || game.screen==='title'){
     const az=TCAM.az + Math.sin(game.titleT*0.16)*TCAM.sway;
     const tx=TCAM.tx, ty=TCAM.ty, tz=TCAM.tz, d=TCAM.d, p=TCAM.p;
@@ -6298,6 +6784,7 @@ function driveInput(){
    VISUAL POSE SYNC
 ============================================================ */
 function applyPoses(dt){
+  if(PREVIEW.active){ applyPreviewPoses(); return; }
   if(EXAM.active){
     if(world.guideGroup) world.guideGroup.visible=false;
     applyExamPoses(dt);
@@ -6967,6 +7454,7 @@ function buildBusModel(){
   const model={root, body, paint:white, wheels, frontPivots, seat, seatTarget, premium:prem,
     dims:{len:11.9, wid:2.5, wb:6.1, frontOver:2.55, rearOver:3.25}};
   addHeadlights(body, model, 5.98, 1.28, 0.9);
+  model.ledKit=makeLedKit(body, 5.72, 3.30, 0.82);
   root.visible=false;
   return model;
 }
@@ -8545,11 +9033,14 @@ document.querySelector('#title .t-panels').addEventListener('click', (e)=>{
 });
 $('shopRoot').addEventListener('click', (e)=>{
   const b=e.target.closest('button'); if(!b || b.disabled) return;
-  sound.ensure(); sound.resume();
+  sound.ensure(); sound.resume(); sound.click();
+  if(b.dataset.previewCat){ openShopPreview({cat:b.dataset.previewCat, variant:b.dataset.previewVariant||'base', action:'vehicle'}); return; }
+  if(b.dataset.previewVeh){ openShopPreview({veh:b.dataset.previewVeh, action:'vehicle'}); return; }
+  if(b.dataset.previewOpt){ openShopPreview({option:b.dataset.previewOpt, action:'option'}); return; }
+  if(b.dataset.paint){ openShopPreview({paint:b.dataset.paint, action:'paint'}); return; }
   if(b.dataset.buy){ shopBuyVehicle(b.dataset.buy); return; }
   if(b.dataset.equip){ shopEquip(b.dataset.cat, b.dataset.equip); return; }
   if(b.dataset.opt){ shopBuyOption(b.dataset.opt); return; }
-  if(b.dataset.paint){ shopSelectPaint(b.dataset.paint); return; }
 });
 $('nickStart').addEventListener('click', submitNick);
 $('nickInput').addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); submitNick(); } });
@@ -8925,7 +9416,7 @@ window.__hf={
   /* ---- v2.3 검증용: 보호 구역 좌표 + 카메라 오빗 상태 ---- */
   guardInfo(){ layoutTouchGuards();
     const rc=(el)=>{ if(!el) return null; const b=el.getBoundingClientRect(); return {l:Math.round(b.left), t:Math.round(b.top), r:Math.round(b.right), b:Math.round(b.bottom), w:Math.round(b.width), h:Math.round(b.height)}; };
-    return { version:'hf-3.2.0', marginWheel:GUARD.marginWheel, marginPedal:GUARD.marginPedal,
+    return { version:'hf-3.3.0', marginWheel:GUARD.marginWheel, marginPedal:GUARD.marginPedal,
       rects:GUARD.rects.map(r=>({l:r.l, t:r.t, r:r.r, b:r.b})),
       wheel:rc($('wheel')), pedalRow:rc($('pedalRow')), gearBox:rc($('gearBox')), brake:rc($('brakePedal')), accel:rc($('accelPedal')), actions:rc($('actions')),
       guardPtCount:GUARD.ptrs.size, camPtrCount:camPtrs.size,
@@ -8966,13 +9457,36 @@ window.__hf={
   guideDbg(on){ if(world.examGuideDebug) world.examGuideDebug.visible=!!on; return !!on; },
   commsInfo(){ return {toast:this.toastInfo(), fps:game.fps||0}; },
   navInfo(){ return navInfo(); },
+  /* ---- v3.3 검증용: 차고·상점 실시간 3D 미리보기 ---- */
+  previewInfo(){ const hex=(m)=>m?('#'+m.color.getHexString()):null; const vis=(m,g)=>!!(m && m[g] && m[g].visible);
+    const rc=(el)=>{ if(!el || el.hidden) return null; const b=el.getBoundingClientRect(); return {l:Math.round(b.left),t:Math.round(b.top),r:Math.round(b.right),b:Math.round(b.bottom),w:Math.round(b.width),h:Math.round(b.height)}; };
+    const mdl=(m)=>m?{rootVisible:!!(m.root&&m.root.visible), paint:hex(m.paint), premium:vis(m,'premium'), ledKit:vis(m,'ledKit'),
+      head: (m.heads&&m.heads.lights&&m.heads.lights[0])?+m.heads.lights[0].intensity.toFixed(1):0,
+      work: (m.heads&&m.heads.work)?+m.heads.work.intensity.toFixed(1):0, x:+m.root.position.x.toFixed(2), y:+m.root.position.y.toFixed(2), z:+m.root.position.z.toFixed(2)}:null;
+    return { version:'hf-3.3.0', active:!!PREVIEW.active, cat:PREVIEW.cat, variant:PREVIEW.variant, paintKey:PREVIEW.paintKey, led:!!PREVIEW.led, option:PREVIEW.option, action:PREVIEW.action,
+      night:!!PREVIEW.night, headOn:!!PREVIEW.headOn, env:ENV.mode, savedEnv:PREVIEW.savedEnv, yaw:+PREVIEW.yaw.toFixed(3), pitch:+PREVIEW.pitch.toFixed(3), auto:!!PREVIEW.auto, dragging:!!PREVIEW.dragging,
+      title:(($('spTitle')||{}).textContent||''), sub:(($('spSub')||{}).textContent||''), status:(($('spStatus')||{}).textContent||''),
+      primary:(($('spPrimary')||{}).textContent||''), primaryDisabled:!!(($('spPrimary')||{}).disabled),
+      compare:(($('spCmp')||{}).textContent||''), paintButtons:[...document.querySelectorAll('#spPaints .sp-paint')].map(b=>({k:b.dataset.spPaint, on:b.classList.contains('on'), locked:b.classList.contains('locked'), text:b.textContent.trim()})),
+      variantButtons:[...document.querySelectorAll('#spVariants .sp-vbtn')].map(b=>({v:b.dataset.spVariant, on:b.classList.contains('on'), text:b.textContent.trim()})),
+      overlayVisible:!!(($('shopPreview')) && !$('shopPreview').hidden), titleHidden:document.body.classList.contains('preview-open'),
+      top:rc($('spTop')), bottom:rc($('spBottom')), paints:rc($('spPaints')), variants:rc($('spVariants')), tools:rc($('spTools')),
+      cssAlpha:getComputedStyle(document.documentElement).getPropertyValue('--hud-alpha').trim(), bottomBg:getComputedStyle($('spBottom')).backgroundImage,
+      models:{ truck:mdl(truck.model), tractor:mdl(tractor.model), trailer:mdl(trailer.model), mixer:mdl(mixer.model), bus:mdl(bus.model) },
+      camera:{ pos:camera.position.toArray().map(v=>+v.toFixed(2)), fov:+camera.fov.toFixed(2) },
+      stage:PREVIEW_STAGE.group?{visible:!!PREVIEW_STAGE.group.visible, x:PREVIEW_STAGE.x, y:PREVIEW_STAGE.y, z:PREVIEW_STAGE.z}:null,
+      money:game.money, owned:Object.assign({},game.garageOwned), equip:Object.assign({},game.garageEquip), optOwned:Object.assign({},game.optOwned), optActive:Object.assign({},game.optActive), shopPaint:game.shopPaint,
+      storage:{ money:store.get('hf_money',null), owned:store.get('hf_garage_owned',null), equip:store.get('hf_garage_equip',null), optionOwned:store.get('hf_options_owned',null), optionActive:store.get('hf_options_active',null), paint:store.get('hf_paint_premium',null) } };
+  },
+  previewOpen(o){ openShopPreview(o||{}); return this.previewInfo(); },
+  previewClose(){ closeShopPreview(); return this.previewInfo(); },
   _dbg:{ get scene(){return scene;}, get camera(){return camera;}, get renderer(){return renderer;}, get rendererCfg(){return rendererCfg;} },
-  version:'hf-3.2.0',
+  version:'hf-3.3.0',
   /* ---- v3.1 검증용: 현장 1.5× 확장 · 도로망 · 과태료 ---- */
   siteInfo(){ const roads={};
     for(const k of ROAD_KEYS){ const r=world['road'+k]; if(!r) continue; roads[k]={len:+r.len.toFixed(2), width:ROAD_W[k], paveHalf:ROAD_PAVE[k], name:ROAD_NAMES[k], ctrl:W['road'+k], samples:roadPts[k].length}; }
     const pads=PADS_PAVED.map(p=>({name:p.name,x:p.x,z:p.z,w:p.w,d:p.d}));
-    return { version:'hf-3.2.0', scale:SITE_SCALE, roads, pads, unload:Object.assign({},W.unload), pour:Object.assign({},W.pour),
+    return { version:'hf-3.3.0', scale:SITE_SCALE, roads, pads, unload:Object.assign({},W.unload), pour:Object.assign({},W.pour),
       W:{ hopper:W.hopper, unload:W.unload, cargoBay:W.cargoBay, pour:W.pour, pad:W.pad, dockPark:W.dockPark, parking:W.parking, office:W.office, rampMark:W.rampMark,
           spawnTruck:W.spawnTruck, spawnRig:W.spawnRig, truckSpawnM5:W.truckSpawnM5, mixerSpawn:W.mixerSpawn, mixerIdle:W.mixerIdle, mound:W.mound, hill:W.hill,
           fenceX:W.fenceX, fenceZ:W.fenceZ, deckX0:W.deckX0, deckX1:W.deckX1, deckZ0:W.deckZ0, deckZ1:W.deckZ1, dockFaceX:W.dockFaceX },
