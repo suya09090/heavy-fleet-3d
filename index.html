@@ -655,7 +655,8 @@ body.exam-on #gaugeBox{display:none !important;}
 #cockpit .cp-lamp.on .cp-lamp-tx{fill:#1a1204;}
 #cockpit .cp-lamp.on[data-lamp="tbrake"] .cp-lamp-bg{fill:#ff4b2e;stroke:#ffb199;filter:drop-shadow(0 0 3px #ff4b2e);}
 #cockpit .cp-lamp.on[data-lamp="tbrake"] .cp-lamp-tx{fill:#fff;}
-#cockpit .cp-lamp.on[data-lamp="hazard"] .cp-lamp-bg{fill:#ffc21a;stroke:#ffe79a;filter:drop-shadow(0 0 3px #ffc21a);animation:cpLampBlink .5s steps(1) infinite;}
+#cockpit .cp-lamp.on[data-lamp="hazard"] .cp-lamp-bg{fill:#ffc21a;stroke:#ffe79a;filter:drop-shadow(0 0 3px #ffc21a);animation:cpHazBlink .5s steps(1) infinite;}
+@keyframes cpHazBlink{0%,49%{fill:#ffc21a;stroke:#ffe79a;}50%,100%{fill:#1f8f4d;stroke:#8df0b6;}}
 #cockpit .cp-lamp.on[data-lamp="beacon"] .cp-lamp-bg{fill:#3fa9ff;stroke:#a9dcff;filter:drop-shadow(0 0 3px #3fa9ff);animation:cpLampBlink .46s steps(1) infinite;}
 #cockpit .cp-lamp.on[data-lamp="beacon"] .cp-lamp-tx{fill:#04182b;}
 @keyframes cpLampBlink{0%,100%{opacity:1;}50%{opacity:.55;}}
@@ -1314,6 +1315,38 @@ body.exam-rear #hudLeft{gap:0;}
   .act.sw .lbl{font-size:9.4px;}
 }
 body.tut-mode #missionCard, body.tut-mode #statusChip{display:none !important;}
+/* ============ v4.7 미러 밝기 보정 — 어두운 호퍼·구조물 옆에서도 미러 화면이 검게 죽지 않게 ============ */
+#tpMirrors canvas,#cockpit .cp-mirror canvas,#cpRoomMir canvas{filter:brightness(1.14) contrast(1.04) saturate(1.05);}
+/* ============ v4.7 공식 가이드 — 핸들·페달 반투명 조작 가이드 (pointer-events:none) ============ */
+#wheelGuide{position:absolute;inset:0;pointer-events:none;z-index:5;}
+#wheelGuide[hidden]{display:none;}
+#wheelGuide svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;}
+#wheelGuide .wg-arc{fill:none;stroke:#38BDF8;stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round;opacity:0;filter:drop-shadow(0 0 4px rgba(56,189,248,.9));}
+#wheelGuide .wg-head{fill:#38BDF8;opacity:0;filter:drop-shadow(0 0 4px rgba(56,189,248,.9));}
+#wheelGuide .wg-ctr{fill:none;stroke:#4ADE80;stroke-width:6;stroke-linecap:round;opacity:0;filter:drop-shadow(0 0 4px rgba(74,222,128,.9));}
+#wheelGuide .wg-ctr-head{fill:#4ADE80;opacity:0;filter:drop-shadow(0 0 4px rgba(74,222,128,.9));}
+#wheelGuide.on-l .wg-l,#wheelGuide.on-l .wg-hl{opacity:.92;animation:wgPulse 1s ease-in-out infinite;}
+#wheelGuide.on-r .wg-r,#wheelGuide.on-r .wg-hr{opacity:.92;animation:wgPulse 1s ease-in-out infinite;}
+#wheelGuide.on-c .wg-ctr,#wheelGuide.on-c .wg-ctr-head{opacity:.92;animation:wgPulse 1.1s ease-in-out infinite;}
+#wheelGuide.full .wg-arc{stroke-width:8.5;}
+#wgBarSvg{display:none;}
+body.moto-ui #wgCircleSvg{display:none;}
+body.moto-ui #wgBarSvg{display:block;}
+@keyframes wgPulse{0%,100%{opacity:.32;}50%{opacity:.95;}}
+.wg-chip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:2px 8px;border-radius:999px;white-space:nowrap;pointer-events:none;
+  background:rgba(15,23,42,var(--hud-alpha));border:1px solid rgba(56,189,248,.8);color:#E0F2FE;font-size:10.5px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 0 10px rgba(56,189,248,.45);animation:wgPulse 1.15s ease-in-out infinite;}
+.wg-chip.rev{border-color:rgba(245,158,11,.9);color:#FEF3C7;box-shadow:0 0 10px rgba(245,158,11,.5);}
+.p-guide{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;pointer-events:none;padding:2px 7px;border-radius:999px;white-space:nowrap;
+  background:rgba(15,23,42,var(--hud-alpha));border:1px solid rgba(56,189,248,.85);color:#E0F2FE;font-size:10.5px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 0 10px rgba(56,189,248,.5);animation:wgPulse 1.05s ease-in-out infinite;}
+.p-guide.brake{border-color:rgba(248,113,113,.95);color:#FEE2E2;box-shadow:0 0 10px rgba(239,68,68,.55);}
+.p-guide[hidden]{display:none;}
+.p-edge{position:absolute;inset:-4px;border-radius:14px;border:2px solid rgba(56,189,248,.9);opacity:0;pointer-events:none;
+  box-shadow:0 0 12px rgba(56,189,248,.55), inset 0 0 10px rgba(56,189,248,.22);}
+.pedal.guide-on .p-edge,.motoCtl.guide-on .p-edge{opacity:1;animation:wgPulse 1.05s ease-in-out infinite;}
+.pedal.guide-brake .p-edge,.motoCtl.guide-brake .p-edge{border-color:rgba(248,113,113,.95);box-shadow:0 0 12px rgba(239,68,68,.6), inset 0 0 10px rgba(239,68,68,.22);}
+
 </style> 
 </head>
 <body>
@@ -1406,6 +1439,8 @@ body.tut-mode #missionCard, body.tut-mode #statusChip{display:none !important;}
         <div class="t-list" id="sandboxListTow"></div>
       </div>
       <div class="t-panel" id="panel-bus" data-panel="bus" role="tabpanel" aria-labelledby="tab-bus" hidden>
+        <div class="t-sub-h">🚌 버스 정식 노선 배차 — 정류장 정차 · 승하차</div>
+        <div class="t-list" id="missionListBus"></div>
         <div class="t-sub-h">🚌 버스 7종 — 마을버스(7m) ~ 18m 굴절버스 자유 운행</div>
         <div class="t-list" id="sandboxListBus"></div>
         <div class="t-list"><button type="button" id="busShopGo" class="mc sandbox" aria-label="차고·상점 버스 7종 라인업으로 이동"><div class="mc-num">🏪</div><div class="mc-body"><div class="mc-title">버스 7종 구매 · 장착 (차고·상점)</div><div class="mc-desc">마을버스 · 중형 · 대형 저상 · 광역 리무진 · 2층 더블데커 · 18m 굴절버스 — 3D 쇼룸 미리보기 · 무과금 시승</div></div><div class="mc-side"><span class="mc-reward">7종</span><span class="mc-tag">3D 쇼룸 ▶</span></div></button></div>
@@ -1578,6 +1613,23 @@ body.tut-mode #missionCard, body.tut-mode #statusChip{display:none !important;}
         <circle cx="110" cy="24" r="2.4" fill="#ffd21a" opacity=".8"/>
       </g>
     </svg>
+    <!-- v4.7 — 핸들(및 2종 소형 T자 핸들바) 위 반투명 회전 가이드 화살표 + 짧은 칩 -->
+    <div id="wheelGuide" aria-hidden="true" hidden>
+      <svg id="wgCircleSvg" viewBox="0 0 120 120">
+        <path class="wg-arc wg-l" d="M 21.5 33 A 47 47 0 0 0 21.5 87"/>
+        <polygon class="wg-head wg-hl" points="27.5,95.5 15.8,91.0 27.2,83.0"/>
+        <path class="wg-arc wg-r" d="M 98.5 33 A 47 47 0 0 1 98.5 87"/>
+        <polygon class="wg-head wg-hr" points="91.6,96.8 104.2,91.0 92.8,83.0"/>
+        <path class="wg-ctr" d="M 36.5 19.3 A 47 47 0 0 1 83.5 19.3"/>
+        <polygon class="wg-ctr-head" points="60,10.5 54.5,21 65.5,21"/>
+      </svg>
+      <svg id="wgBarSvg" viewBox="0 0 220 120">
+        <polygon class="wg-ctr-head" points="110,26 99,46 121,46"/>
+        <polygon class="wg-head wg-hl" points="8,62 40,36 40,52 58,52 58,72 40,72 40,88"/>
+        <polygon class="wg-head wg-hr" points="212,62 180,36 180,52 162,52 162,72 180,72 180,88"/>
+      </svg>
+      <span class="wg-chip" id="wgChip"></span>
+    </div>
   </div>
   <div id="drivePad">
     <button type="button" id="hornBtn" class="miniSq" aria-label="경적">📢</button>
@@ -1621,6 +1673,8 @@ body.tut-mode #missionCard, body.tut-mode #statusChip{display:none !important;}
           <rect x="44" y="87" width="32" height="4" rx="2" fill="#ef4444" opacity=".9"/>
         </svg>
         <span class="p-lbl">브레이크</span>
+        <span class="p-edge" aria-hidden="true"></span>
+        <span class="p-guide brake" id="brakeGuide" hidden></span>
       </button>
       <button type="button" id="accelPedal" class="pedal" aria-label="엑셀 가속 페달">
         <svg viewBox="0 0 84 132" aria-hidden="true">
@@ -1648,6 +1702,8 @@ body.tut-mode #missionCard, body.tut-mode #statusChip{display:none !important;}
           <rect x="73" y="30" width="2.6" height="76" rx="1.3" fill="#f59e0b" opacity=".85"/>
         </svg>
         <span class="p-lbl">엑셀</span>
+        <span class="p-edge" aria-hidden="true"></span>
+        <span class="p-guide" id="accelGuide" hidden></span>
       </button>
       <!-- v4.6 — 2종 소형(오토바이): 상단 브레이크 레버 + 슬라이더/트위스트 스로틀 그립 -->
       <button type="button" id="motoBrake" class="motoCtl" aria-label="앞브레이크 레버 (누르고 있으면 제동)">
@@ -1662,6 +1718,8 @@ body.tut-mode #missionCard, body.tut-mode #statusChip{display:none !important;}
           <rect x="24" y="20.5" width="84" height="3" rx="1.5" fill="rgba(255,255,255,.35)"/>
         </svg>
         <span class="p-lbl">브레이크</span>
+        <span class="p-edge" aria-hidden="true"></span>
+        <span class="p-guide brake" id="motoBrakeGuide" hidden></span>
       </button>
       <button type="button" id="motoThrottle" class="motoCtl" aria-label="스로틀 그립 (누르고 있으면 위로 밀려 가속)">
         <svg viewBox="0 0 84 132" aria-hidden="true">
@@ -1678,6 +1736,8 @@ body.tut-mode #missionCard, body.tut-mode #statusChip{display:none !important;}
           <path d="M42 18 V24" stroke="#38e0ff" stroke-width="2.6" stroke-linecap="round"/>
         </svg>
         <span class="p-lbl">스로틀</span>
+        <span class="p-edge" aria-hidden="true"></span>
+        <span class="p-guide" id="motoThrottleGuide" hidden></span>
       </button>
       </div>
     </div>
@@ -1712,8 +1772,8 @@ body.tut-mode #missionCard, body.tut-mode #statusChip{display:none !important;}
   <!-- v4.0 — 상단 중앙 룸미러 (뒤가 보이는 차종 한정: 1종 대형버스 · 소형견인차 · 견인차(렉카)) -->
   <div class="cp-room" id="cpRoomMir" hidden aria-hidden="true"><canvas class="cp-m-cv" aria-hidden="true"></canvas><span class="cp-m-lb">룸미러</span></div>
   <div id="cockpitDash">
-    <svg class="cp-wide" viewBox="0 0 520 316" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><radialGradient id="cpDialG" cx="50%" cy="34%" r="74%"><stop offset="0" stop-color="#242b35"/><stop offset=".62" stop-color="#10141a"/><stop offset="1" stop-color="#05070a"/></radialGradient><linearGradient id="cpNeedleG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffbe55"/><stop offset=".5" stop-color="#ff7d1c"/><stop offset="1" stop-color="#ff2d12"/></linearGradient><radialGradient id="cpHubG" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#a5b2c0"/><stop offset=".55" stop-color="#3d4753"/><stop offset="1" stop-color="#141920"/></radialGradient><linearGradient id="cpLcdG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10201a"/><stop offset="1" stop-color="#050c08"/></linearGradient><pattern id="cpLcdScan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff" opacity=".022"/></pattern><radialGradient id="cpRimG" cx="50%" cy="22%" r="86%"><stop offset="0" stop-color="#4c5561"/><stop offset=".45" stop-color="#20252c"/><stop offset="1" stop-color="#090c10"/></radialGradient><linearGradient id="cpSpokeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd8e2"/><stop offset=".42" stop-color="#7c8895"/><stop offset=".72" stop-color="#4a545f"/><stop offset="1" stop-color="#232a32"/></linearGradient><radialGradient id="cpKnobG" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#7d8a98"/><stop offset=".55" stop-color="#2c343d"/><stop offset="1" stop-color="#0c1015"/></radialGradient><linearGradient id="cpBootG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e3339"/><stop offset="1" stop-color="#0e1013"/></linearGradient><radialGradient id="cpNightAmberG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb040" stop-opacity=".55"/><stop offset=".45" stop-color="#ff9628" stop-opacity=".16"/><stop offset="1" stop-color="#ff9628" stop-opacity="0"/></radialGradient><radialGradient id="cpNightCyanG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#50d2ff" stop-opacity=".42"/><stop offset=".6" stop-color="#2896ff" stop-opacity=".08"/><stop offset="1" stop-color="#2896ff" stop-opacity="0"/></radialGradient><radialGradient id="cpNightVigG" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#02050c" stop-opacity=".10"/><stop offset=".55" stop-color="#02050c" stop-opacity=".42"/><stop offset="1" stop-color="#000000" stop-opacity=".85"/></radialGradient><linearGradient id="cpNightStripG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffaa3c" stop-opacity="0"/><stop offset=".5" stop-color="#ffaa3c" stop-opacity=".42"/><stop offset="1" stop-color="#ffaa3c" stop-opacity="0"/></linearGradient><linearGradient id="cpBandFadeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07090c" stop-opacity="0"/><stop offset="1" stop-color="#07090c" stop-opacity=".92"/></linearGradient><clipPath id="cpWideClip"><rect x="0" y="0" width="520" height="182.62" rx="14"/></clipPath></defs><g clip-path="url(#cpWideClip)"><image class="cp-photo" href="assets/cockpit-dash.webp" x="0" y="-42.56" width="520" height="292.5" preserveAspectRatio="none"/><rect x="0" y="156.62" width="520" height="26" fill="url(#cpBandFadeG)"/></g><g class="cp-wheel-rot" data-cx="260" data-cy="268.5" data-sc="4.5" transform="translate(260 268.5) rotate(0) scale(4.5)"><path d="M-15,-8 L-46,-12.5 L-46,2 L-15,8 Z" fill="url(#cpSpokeG)" stroke="#0a0d11" stroke-width="1.2"/><path d="M15,-8 L46,-12.5 L46,2 L15,8 Z" fill="url(#cpSpokeG)" stroke="#0a0d11" stroke-width="1.2"/><path d="M-12,11 L-35,36 L-27,43 L-4,18 Z" fill="url(#cpSpokeG)" stroke="#0a0d11" stroke-width="1.2"/><path d="M12,11 L35,36 L27,43 L4,18 Z" fill="url(#cpSpokeG)" stroke="#0a0d11" stroke-width="1.2"/><circle r="50.5" fill="none" stroke="#07090c" stroke-width="11"/><circle r="50.5" fill="none" stroke="url(#cpRimG)" stroke-width="8.6"/><circle r="55.3" fill="none" stroke="rgba(255,255,255,.20)" stroke-width=".9"/><circle r="45.8" fill="none" stroke="rgba(0,0,0,.6)" stroke-width="1.1"/><circle r="50.5" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1.2"/><rect x="-4.6" y="-56.2" width="9.2" height="7.6" rx="2.2" fill="#e0a231"/><rect x="-43" y="-12" width="20" height="14" rx="4.4" fill="#161b21" stroke="#5c6874" stroke-width=".9"/><circle cx="-38.2" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="-32.8" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="-27.4" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="-38.2" cy="-9.6" r=".9" fill="#ffb020"/><rect x="23" y="-12" width="20" height="14" rx="4.4" fill="#161b21" stroke="#5c6874" stroke-width=".9"/><circle cx="27.8" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="33.2" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="38.6" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="38.6" cy="-9.6" r=".9" fill="#5dff8a"/><circle r="16.5" fill="url(#cpHubG)" stroke="#07090c" stroke-width="1.8"/><circle r="12.4" fill="none" stroke="rgba(255,176,32,.7)" stroke-width="1.1"/><text y="2.7" text-anchor="middle" font-size="7.4" font-weight="900" fill="#ffb020" font-family="Barlow Condensed,Pretendard,sans-serif" letter-spacing="0.2">HYUN</text></g><rect x=".8" y=".8" width="518.4" height="181.02" rx="13.4" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.2"/><g class="cp-stalk cp-sl"><rect x="206" y="166" width="26" height="7" rx="3.5" fill="#1b2026" stroke="#47525f" stroke-width="1"/><circle cx="230" cy="169.5" r="5" fill="#232a32" stroke="#5a6673" stroke-width="1"/><text x="214" y="171.6" font-size="5.6" font-weight="900" fill="#ffb020">◀▶</text></g><g class="cp-stalk cp-sr"><rect x="282" y="166" width="28" height="7" rx="3.5" fill="#1b2026" stroke="#47525f" stroke-width="1"/><g class="cp-ret-stalk" data-cx="290" data-cy="169.5" transform="rotate(0 290 169.5)"><circle cx="290" cy="169.5" r="6" fill="#262d36" stroke="#67727f" stroke-width="1"/><rect x="288.8" y="162.6" width="2.4" height="7" rx="1.2" fill="#ffb020"/></g><text x="296" y="181" text-anchor="middle" font-size="4.2" font-weight="800" fill="#7a8794">RET</text></g><circle class="cp-dial-face" cx="135.03" cy="108.72" r="49.52" fill="url(#cpDialG)" stroke="#05070a" stroke-width="1.49"/><circle cx="135.03" cy="108.72" r="48.12" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="0.99"/><line class="cp-dial-tick" x1="92.76" y1="131.31" x2="95.39" y2="129.91" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="88.03" y1="118.07" x2="90.94" y2="117.49" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="87.34" y1="104.02" x2="90.29" y2="104.31" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="97.98" y1="78.32" x2="100.28" y2="80.2" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="108.4" y1="68.87" x2="110.06" y2="71.34" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="121.12" y1="62.86" x2="121.98" y2="65.7" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="148.94" y1="62.86" x2="148.08" y2="65.7" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="161.65" y1="68.87" x2="160" y2="71.34" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="172.08" y1="78.32" x2="169.78" y2="80.2" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="182.72" y1="104.02" x2="179.77" y2="104.31" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="182.03" y1="118.07" x2="179.12" y2="117.49" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="177.29" y1="131.31" x2="174.67" y2="129.91" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="101.14" y1="142.61" x2="105.34" y2="138.41" stroke="#e6edf4" stroke-width="1.98" stroke-linecap="round"/><text class="cp-dial-lbl" x="110.87" y="135.84" text-anchor="middle" font-size="8.2" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">0</text><line class="cp-dial-tick" x1="90.75" y1="90.38" x2="96.24" y2="92.65" stroke="#e6edf4" stroke-width="1.98" stroke-linecap="round"/><text class="cp-dial-lbl" x="103.46" y="98.6" text-anchor="middle" font-size="8.2" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">20</text><line class="cp-dial-tick" x1="135.03" y1="60.8" x2="135.03" y2="66.74" stroke="#e6edf4" stroke-width="1.98" stroke-linecap="round"/><text class="cp-dial-lbl" x="135.03" y="77.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">40</text><line class="cp-dial-tick" x1="179.31" y1="90.38" x2="173.82" y2="92.65" stroke="#e6edf4" stroke-width="1.98" stroke-linecap="round"/><text class="cp-dial-lbl" x="166.6" y="98.6" text-anchor="middle" font-size="8.2" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">60</text><line class="cp-dial-tick" x1="168.92" y1="142.61" x2="164.71" y2="138.41" stroke="#e6edf4" stroke-width="1.98" stroke-linecap="round"/><text class="cp-dial-lbl" x="159.19" y="135.84" text-anchor="middle" font-size="8.2" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">80</text><text class="cp-dial-lbl" x="135.03" y="133.48" text-anchor="middle" font-size="6.44" font-weight="800" fill="#8fa0b2" letter-spacing=".04em">km/h</text><g class="cp-needle-spd" data-cx="135.03" data-cy="108.72" transform="rotate(-135 135.03 108.72)"><polygon points="135.03,106.74 132.85,77.03 135.03,67.12 137.21,77.03 135.03,112.19" fill="url(#cpNeedleG)" stroke="#5a1c05" stroke-width="0.59"/><circle cx="135.03" cy="108.72" r="4.7" fill="url(#cpHubG)" stroke="#9aa7b4" stroke-width="1.09"/><circle cx="135.03" cy="108.72" r="1.78" fill="#1a1e24"/></g><circle class="cp-dial-face" cx="384.58" cy="109.11" r="48.75" fill="url(#cpDialG)" stroke="#05070a" stroke-width="1.46"/><circle cx="384.58" cy="109.11" r="47.35" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="0.97"/><line class="cp-dial-tick" x1="341.02" y1="127.15" x2="343.72" y2="126.03" stroke="#93a1b0" stroke-width="0.97" stroke-linecap="round"/><line class="cp-dial-tick" x1="337.43" y1="109.11" x2="340.36" y2="109.11" stroke="#93a1b0" stroke-width="0.97" stroke-linecap="round"/><line class="cp-dial-tick" x1="341.02" y1="91.06" x2="343.72" y2="92.18" stroke="#93a1b0" stroke-width="0.97" stroke-linecap="round"/><line class="cp-dial-tick" x1="366.54" y1="65.55" x2="367.66" y2="68.25" stroke="#93a1b0" stroke-width="0.97" stroke-linecap="round"/><line class="cp-dial-tick" x1="384.58" y1="61.96" x2="384.58" y2="64.88" stroke="#93a1b0" stroke-width="0.97" stroke-linecap="round"/><line class="cp-dial-tick" x1="402.63" y1="65.55" x2="401.51" y2="68.25" stroke="#93a1b0" stroke-width="0.97" stroke-linecap="round"/><line class="cp-dial-tick" x1="428.14" y1="91.06" x2="425.44" y2="92.18" stroke="#93a1b0" stroke-width="0.97" stroke-linecap="round"/><line class="cp-dial-tick" x1="431.73" y1="109.11" x2="428.81" y2="109.11" stroke="#93a1b0" stroke-width="0.97" stroke-linecap="round"/><line class="cp-dial-tick" x1="428.14" y1="127.15" x2="425.44" y2="126.03" stroke="#93a1b0" stroke-width="0.97" stroke-linecap="round"/><path d="M430.75,105.47 A46.31,46.31 0 0 1 417.33,141.86" fill="none" stroke="#e0452a" stroke-width="2.68" stroke-linecap="round" opacity=".92"/><line class="cp-dial-tick" x1="351.24" y1="142.45" x2="355.38" y2="138.31" stroke="#e6edf4" stroke-width="1.95" stroke-linecap="round"/><text class="cp-dial-lbl" x="360.8" y="135.77" text-anchor="middle" font-size="8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">0</text><line class="cp-dial-tick" x1="351.24" y1="75.77" x2="355.38" y2="79.9" stroke="#e6edf4" stroke-width="1.95" stroke-linecap="round"/><text class="cp-dial-lbl" x="360.8" y="88.2" text-anchor="middle" font-size="8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">1</text><line class="cp-dial-tick" x1="417.92" y1="75.77" x2="413.79" y2="79.9" stroke="#e6edf4" stroke-width="1.95" stroke-linecap="round"/><text class="cp-dial-lbl" x="408.37" y="88.2" text-anchor="middle" font-size="8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">2</text><line class="cp-dial-tick" x1="417.92" y1="142.45" x2="413.79" y2="138.31" stroke="#e6edf4" stroke-width="1.95" stroke-linecap="round"/><text class="cp-dial-lbl" x="408.37" y="135.77" text-anchor="middle" font-size="8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">3</text><text class="cp-dial-lbl" x="384.58" y="125.68" text-anchor="middle" font-size="6.09" font-weight="800" fill="#8fa0b2">RPM</text><text class="cp-dial-lbl" x="384.58" y="135.43" text-anchor="middle" font-size="4.88" font-weight="800" fill="#7a8794">×1000</text><g class="cp-needle-rpm" data-cx="384.58" data-cy="109.11" transform="rotate(-135 384.58 109.11)"><polygon points="384.58,107.16 382.44,77.91 384.58,68.16 386.73,77.91 384.58,112.52" fill="url(#cpNeedleG)" stroke="#5a1c05" stroke-width="0.58"/><circle cx="384.58" cy="109.11" r="4.63" fill="url(#cpHubG)" stroke="#9aa7b4" stroke-width="1.07"/><circle cx="384.58" cy="109.11" r="1.75" fill="#1a1e24"/></g><rect class="cp-lcd" x="200" y="61" width="116" height="66" rx="4" fill="url(#cpLcdG)" stroke="#4d5a67" stroke-width="1.7"/><rect x="202.2" y="63.2" width="111.6" height="61.6" rx="2.6" fill="url(#cpLcdScan)" stroke="rgba(0,0,0,.7)" stroke-width="1"/><text x="204.5" y="70.6" font-size="5.2" font-weight="800" fill="#6f927e" letter-spacing=".06em">기어</text><text class="cp-veh-txt" x="258" y="70.6" text-anchor="middle" font-size="4.8" font-weight="800" fill="#6f927e" letter-spacing=".02em">대형버스</text><text class="cp-gear-txt" x="204.5" y="87.4" font-size="22" font-weight="900" fill="#ffb020" font-family="Barlow Condensed,Pretendard,sans-serif">D</text><text class="cp-speed-txt" x="312" y="78.4" text-anchor="end" font-size="16.5" font-weight="800" fill="#7dffb0" font-family="Barlow Condensed,Pretendard,sans-serif">0</text><text x="312" y="84.6" text-anchor="end" font-size="5" font-weight="800" fill="#6f927e">km/h</text><line x1="203.5" y1="91.2" x2="313" y2="91.2" stroke="#1f3a2d" stroke-width="1"/><text class="cp-load-txt" x="204.5" y="99" font-size="6.4" font-weight="800" fill="#cfe8d8">적재 0%</text><text class="cp-ret-txt" x="312" y="99" text-anchor="end" font-size="6.4" font-weight="800" fill="#cfe8d8">리타더 0</text><g class="cp-lamp" data-lamp="pto"><rect x="203" y="102.5" width="26" height="15" rx="3" class="cp-lamp-bg"/><text x="216" y="112.16" text-anchor="middle" font-size="6" font-weight="900" class="cp-lamp-tx" font-family="Pretendard,Arial,sans-serif">PTO</text></g><g class="cp-lamp" data-lamp="tbrake"><rect x="231" y="102.5" width="26" height="15" rx="3" class="cp-lamp-bg"/><text x="244" y="111.8" text-anchor="middle" font-size="5" font-weight="900" class="cp-lamp-tx" font-family="Pretendard,Arial,sans-serif">T-BRK</text></g><g class="cp-lamp" data-lamp="hazard"><rect x="259" y="102.5" width="26" height="15" rx="3" class="cp-lamp-bg"/><text x="272" y="112.27" text-anchor="middle" font-size="6.3" font-weight="900" class="cp-lamp-tx" font-family="Pretendard,Arial,sans-serif">비상</text></g><g class="cp-lamp" data-lamp="beacon"><rect x="287" y="102.5" width="26" height="15" rx="3" class="cp-lamp-bg"/><text x="300" y="112.02" text-anchor="middle" font-size="5.6" font-weight="900" class="cp-lamp-tx" font-family="Pretendard,Arial,sans-serif">경광</text></g><g class="cp-gear-lever" data-gear="D"><path d="M458,140 L494,140 L504,182 L448,182 Z" fill="url(#cpBootG)" stroke="#3b444f" stroke-width="1.5"/><path d="M460.5,142.5 L491.5,142.5 L499.5,179 L452.5,179 Z" fill="none" stroke="#d8b070" stroke-width="1" stroke-dasharray="3 2.8" opacity=".5"/><rect x="470" y="25" width="12" height="116" rx="6" fill="#05070a" stroke="#3f4a56" stroke-width="1.5"/><text x="499" y="37.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffb020" font-family="Barlow Condensed,Arial,sans-serif">D</text><text x="499" y="63.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#9aa7b5" font-family="Barlow Condensed,Arial,sans-serif">N</text><text x="499" y="89.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#9aa7b5" font-family="Barlow Condensed,Arial,sans-serif">R</text><g class="cp-gear-knob" data-step="26" transform="translate(0,0)"><circle cx="476" cy="34" r="10" fill="url(#cpKnobG)" stroke="#0a0d11" stroke-width="1.4"/><ellipse cx="472.8" cy="30.8" rx="3.3" ry="2.4" fill="rgba(255,255,255,.35)"/><circle cx="476" cy="34" r="3.8" fill="#ffb020" opacity=".85"/></g></g><g class="cp-night-glow" aria-hidden="true"><rect x="0" y="0" width="520" height="182.62" fill="url(#cpNightVigG)"/><ellipse cx="135.03" cy="108.72" rx="84" ry="72" fill="url(#cpNightAmberG)"/><ellipse cx="384.58" cy="109.11" rx="84" ry="72" fill="url(#cpNightAmberG)"/><ellipse cx="258" cy="96" rx="76" ry="52" fill="url(#cpNightCyanG)" opacity=".9"/><rect x="0" y="2" width="520" height="16" fill="url(#cpNightStripG)"/></g></svg>
-    <svg class="cp-mini" viewBox="0 0 378 126" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><radialGradient id="cpmDialG" cx="50%" cy="34%" r="74%"><stop offset="0" stop-color="#242b35"/><stop offset=".62" stop-color="#10141a"/><stop offset="1" stop-color="#05070a"/></radialGradient><linearGradient id="cpmNeedleG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffbe55"/><stop offset=".5" stop-color="#ff7d1c"/><stop offset="1" stop-color="#ff2d12"/></linearGradient><radialGradient id="cpmHubG" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#a5b2c0"/><stop offset=".55" stop-color="#3d4753"/><stop offset="1" stop-color="#141920"/></radialGradient><linearGradient id="cpmLcdG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10201a"/><stop offset="1" stop-color="#050c08"/></linearGradient><pattern id="cpmLcdScan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff" opacity=".022"/></pattern><radialGradient id="cpmRimG" cx="50%" cy="22%" r="86%"><stop offset="0" stop-color="#4c5561"/><stop offset=".45" stop-color="#20252c"/><stop offset="1" stop-color="#090c10"/></radialGradient><linearGradient id="cpmSpokeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd8e2"/><stop offset=".42" stop-color="#7c8895"/><stop offset=".72" stop-color="#4a545f"/><stop offset="1" stop-color="#232a32"/></linearGradient><radialGradient id="cpmKnobG" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#7d8a98"/><stop offset=".55" stop-color="#2c343d"/><stop offset="1" stop-color="#0c1015"/></radialGradient><linearGradient id="cpmBootG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e3339"/><stop offset="1" stop-color="#0e1013"/></linearGradient><radialGradient id="cpmNightAmberG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb040" stop-opacity=".55"/><stop offset=".45" stop-color="#ff9628" stop-opacity=".16"/><stop offset="1" stop-color="#ff9628" stop-opacity="0"/></radialGradient><radialGradient id="cpmNightCyanG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#50d2ff" stop-opacity=".42"/><stop offset=".6" stop-color="#2896ff" stop-opacity=".08"/><stop offset="1" stop-color="#2896ff" stop-opacity="0"/></radialGradient><radialGradient id="cpmNightVigG" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#02050c" stop-opacity=".10"/><stop offset=".55" stop-color="#02050c" stop-opacity=".42"/><stop offset="1" stop-color="#000000" stop-opacity=".85"/></radialGradient><linearGradient id="cpmNightStripG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffaa3c" stop-opacity="0"/><stop offset=".5" stop-color="#ffaa3c" stop-opacity=".42"/><stop offset="1" stop-color="#ffaa3c" stop-opacity="0"/></linearGradient><clipPath id="cpMiniClip"><rect x="0" y="0" width="378" height="126" rx="10"/></clipPath></defs><g clip-path="url(#cpMiniClip)"><image class="cp-photo" href="assets/cockpit-dash.webp" x="0" y="-33.19" width="378" height="212.63" preserveAspectRatio="none"/></g><g class="cp-wheel-rot" data-cx="189" data-cy="118" data-sc="3.05" transform="translate(189 118) rotate(0) scale(3.05)"><path d="M-15,-8 L-46,-12.5 L-46,2 L-15,8 Z" fill="url(#cpmSpokeG)" stroke="#0a0d11" stroke-width="1.2"/><path d="M15,-8 L46,-12.5 L46,2 L15,8 Z" fill="url(#cpmSpokeG)" stroke="#0a0d11" stroke-width="1.2"/><path d="M-12,11 L-35,36 L-27,43 L-4,18 Z" fill="url(#cpmSpokeG)" stroke="#0a0d11" stroke-width="1.2"/><path d="M12,11 L35,36 L27,43 L4,18 Z" fill="url(#cpmSpokeG)" stroke="#0a0d11" stroke-width="1.2"/><circle r="50.5" fill="none" stroke="#07090c" stroke-width="11"/><circle r="50.5" fill="none" stroke="url(#cpmRimG)" stroke-width="8.6"/><circle r="55.3" fill="none" stroke="rgba(255,255,255,.20)" stroke-width=".9"/><circle r="45.8" fill="none" stroke="rgba(0,0,0,.6)" stroke-width="1.1"/><circle r="50.5" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1.2"/><rect x="-4.6" y="-56.2" width="9.2" height="7.6" rx="2.2" fill="#e0a231"/><rect x="-43" y="-12" width="20" height="14" rx="4.4" fill="#161b21" stroke="#5c6874" stroke-width=".9"/><circle cx="-38.2" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="-32.8" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="-27.4" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="-38.2" cy="-9.6" r=".9" fill="#ffb020"/><rect x="23" y="-12" width="20" height="14" rx="4.4" fill="#161b21" stroke="#5c6874" stroke-width=".9"/><circle cx="27.8" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="33.2" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="38.6" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="38.6" cy="-9.6" r=".9" fill="#5dff8a"/><circle r="16.5" fill="url(#cpmHubG)" stroke="#07090c" stroke-width="1.8"/><circle r="12.4" fill="none" stroke="rgba(255,176,32,.7)" stroke-width="1.1"/><text y="2.7" text-anchor="middle" font-size="7.4" font-weight="900" fill="#ffb020" font-family="Barlow Condensed,Pretendard,sans-serif" letter-spacing="0.2">HYUN</text></g><rect x=".6" y=".6" width="376.8" height="124.8" rx="9.4" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/><circle class="cp-dial-face" cx="88.3" cy="76.8" r="35.3" fill="url(#cpmDialG)" stroke="#05070a" stroke-width="1.06"/><circle cx="88.3" cy="76.8" r="33.9" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="0.71"/><line class="cp-dial-tick" x1="58.58" y1="92.69" x2="60.7" y2="91.55" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="55.25" y1="83.37" x2="57.6" y2="82.91" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="54.76" y1="73.5" x2="57.15" y2="73.73" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="62.25" y1="55.42" x2="64.1" y2="56.94" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="69.58" y1="48.78" x2="70.91" y2="50.78" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="78.52" y1="44.55" x2="79.21" y2="46.85" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="98.08" y1="44.55" x2="97.39" y2="46.85" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="107.02" y1="48.78" x2="105.69" y2="50.78" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="114.35" y1="55.42" x2="112.5" y2="56.94" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="121.84" y1="73.5" x2="119.45" y2="73.73" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="121.35" y1="83.37" x2="119" y2="82.91" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="118.02" y1="92.69" x2="115.9" y2="91.55" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="64.47" y1="100.63" x2="67.47" y2="97.63" stroke="#e6edf4" stroke-width="1.41" stroke-linecap="round"/><text class="cp-dial-lbl" x="71.08" y="96.11" text-anchor="middle" font-size="5.8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">0</text><line class="cp-dial-tick" x1="57.17" y1="63.9" x2="61.08" y2="65.52" stroke="#e6edf4" stroke-width="1.41" stroke-linecap="round"/><text class="cp-dial-lbl" x="65.8" y="69.57" text-anchor="middle" font-size="5.8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">20</text><line class="cp-dial-tick" x1="88.3" y1="43.1" x2="88.3" y2="47.34" stroke="#e6edf4" stroke-width="1.41" stroke-linecap="round"/><text class="cp-dial-lbl" x="88.3" y="54.53" text-anchor="middle" font-size="5.8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">40</text><line class="cp-dial-tick" x1="119.43" y1="63.9" x2="115.52" y2="65.52" stroke="#e6edf4" stroke-width="1.41" stroke-linecap="round"/><text class="cp-dial-lbl" x="110.8" y="69.57" text-anchor="middle" font-size="5.8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">60</text><line class="cp-dial-tick" x1="112.13" y1="100.63" x2="109.13" y2="97.63" stroke="#e6edf4" stroke-width="1.41" stroke-linecap="round"/><text class="cp-dial-lbl" x="105.52" y="96.11" text-anchor="middle" font-size="5.8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">80</text><text class="cp-dial-lbl" x="88.3" y="94.45" text-anchor="middle" font-size="4.59" font-weight="800" fill="#8fa0b2" letter-spacing=".04em">km/h</text><g class="cp-needle-spd" data-cx="88.3" data-cy="76.8" transform="rotate(-135 88.3 76.8)"><polygon points="88.3,75.39 86.75,54.21 88.3,47.15 89.85,54.21 88.3,79.27" fill="url(#cpmNeedleG)" stroke="#5a1c05" stroke-width="0.42"/><circle cx="88.3" cy="76.8" r="3.35" fill="url(#cpmHubG)" stroke="#9aa7b4" stroke-width="0.78"/><circle cx="88.3" cy="76.8" r="1.27" fill="#1a1e24"/></g><circle class="cp-dial-face" cx="291.1" cy="77.1" r="35" fill="url(#cpmDialG)" stroke="#05070a" stroke-width="1.05"/><circle cx="291.1" cy="77.1" r="33.6" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="0.7"/><line class="cp-dial-tick" x1="260.24" y1="89.88" x2="262.46" y2="88.96" stroke="#93a1b0" stroke-width="0.7" stroke-linecap="round"/><line class="cp-dial-tick" x1="257.7" y1="77.1" x2="260.1" y2="77.1" stroke="#93a1b0" stroke-width="0.7" stroke-linecap="round"/><line class="cp-dial-tick" x1="260.24" y1="64.32" x2="262.46" y2="65.24" stroke="#93a1b0" stroke-width="0.7" stroke-linecap="round"/><line class="cp-dial-tick" x1="278.32" y1="46.24" x2="279.24" y2="48.46" stroke="#93a1b0" stroke-width="0.7" stroke-linecap="round"/><line class="cp-dial-tick" x1="291.1" y1="43.7" x2="291.1" y2="46.1" stroke="#93a1b0" stroke-width="0.7" stroke-linecap="round"/><line class="cp-dial-tick" x1="303.88" y1="46.24" x2="302.96" y2="48.46" stroke="#93a1b0" stroke-width="0.7" stroke-linecap="round"/><line class="cp-dial-tick" x1="321.96" y1="64.32" x2="319.74" y2="65.24" stroke="#93a1b0" stroke-width="0.7" stroke-linecap="round"/><line class="cp-dial-tick" x1="324.5" y1="77.1" x2="322.1" y2="77.1" stroke="#93a1b0" stroke-width="0.7" stroke-linecap="round"/><line class="cp-dial-tick" x1="321.96" y1="89.88" x2="319.74" y2="88.96" stroke="#93a1b0" stroke-width="0.7" stroke-linecap="round"/><path d="M323.8,74.53 A32.8,32.8 0 0 1 314.29,100.29" fill="none" stroke="#e0452a" stroke-width="1.93" stroke-linecap="round" opacity=".92"/><line class="cp-dial-tick" x1="267.48" y1="100.72" x2="270.45" y2="97.75" stroke="#e6edf4" stroke-width="1.4" stroke-linecap="round"/><text class="cp-dial-lbl" x="274.02" y="96.26" text-anchor="middle" font-size="5.8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">0</text><line class="cp-dial-tick" x1="267.48" y1="53.48" x2="270.45" y2="56.45" stroke="#e6edf4" stroke-width="1.4" stroke-linecap="round"/><text class="cp-dial-lbl" x="274.02" y="62.11" text-anchor="middle" font-size="5.8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">1</text><line class="cp-dial-tick" x1="314.72" y1="53.48" x2="311.75" y2="56.45" stroke="#e6edf4" stroke-width="1.4" stroke-linecap="round"/><text class="cp-dial-lbl" x="308.18" y="62.11" text-anchor="middle" font-size="5.8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">2</text><line class="cp-dial-tick" x1="314.72" y1="100.72" x2="311.75" y2="97.75" stroke="#e6edf4" stroke-width="1.4" stroke-linecap="round"/><text class="cp-dial-lbl" x="308.18" y="96.26" text-anchor="middle" font-size="5.8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">3</text><text class="cp-dial-lbl" x="291.1" y="89" text-anchor="middle" font-size="4.38" font-weight="800" fill="#8fa0b2">RPM</text><text class="cp-dial-lbl" x="291.1" y="96" text-anchor="middle" font-size="3.5" font-weight="800" fill="#7a8794">×1000</text><g class="cp-needle-rpm" data-cx="291.1" data-cy="77.1" transform="rotate(-135 291.1 77.1)"><polygon points="291.1,75.7 289.56,54.7 291.1,47.7 292.64,54.7 291.1,79.55" fill="url(#cpmNeedleG)" stroke="#5a1c05" stroke-width="0.42"/><circle cx="291.1" cy="77.1" r="3.33" fill="url(#cpmHubG)" stroke="#9aa7b4" stroke-width="0.77"/><circle cx="291.1" cy="77.1" r="1.26" fill="#1a1e24"/></g><rect class="cp-lcd" x="146.5" y="41.5" width="84" height="46.5" rx="2.8" fill="url(#cpmLcdG)" stroke="#4d5a67" stroke-width="1.2"/><rect x="148.2" y="43.2" width="80.6" height="43.1" rx="1.8" fill="url(#cpmLcdScan)" stroke="rgba(0,0,0,.7)" stroke-width=".8"/><text class="cp-gear-txt" x="151" y="58.2" font-size="16" font-weight="900" fill="#ffb020" font-family="Barlow Condensed,Pretendard,sans-serif">D</text><text class="cp-speed-txt" x="227.5" y="54.8" text-anchor="end" font-size="13" font-weight="800" fill="#7dffb0" font-family="Barlow Condensed,Pretendard,sans-serif">0</text><text x="227.5" y="59.6" text-anchor="end" font-size="3.8" font-weight="800" fill="#6f927e">km/h</text><line x1="149.8" y1="62.6" x2="228.2" y2="62.6" stroke="#1f3a2d" stroke-width=".8"/><text class="cp-load-txt" x="150.5" y="69.4" font-size="5.1" font-weight="800" fill="#cfe8d8">적재 0%</text><text class="cp-ret-txt" x="227.5" y="69.4" text-anchor="end" font-size="5.1" font-weight="800" fill="#cfe8d8">리타더 0</text><g class="cp-lamp" data-lamp="pto"><rect x="149.5" y="72.5" width="18.7" height="13.5" rx="2.2" class="cp-lamp-bg"/><text x="158.85" y="81.05" text-anchor="middle" font-size="5" font-weight="900" class="cp-lamp-tx" font-family="Pretendard,Arial,sans-serif">PTO</text></g><g class="cp-lamp" data-lamp="tbrake"><rect x="169.6" y="72.5" width="18.7" height="13.5" rx="2.2" class="cp-lamp-bg"/><text x="178.95" y="80.76" text-anchor="middle" font-size="4.2" font-weight="900" class="cp-lamp-tx" font-family="Pretendard,Arial,sans-serif">T-BRK</text></g><g class="cp-lamp" data-lamp="hazard"><rect x="189.7" y="72.5" width="18.7" height="13.5" rx="2.2" class="cp-lamp-bg"/><text x="199.05" y="81.12" text-anchor="middle" font-size="5.2" font-weight="900" class="cp-lamp-tx" font-family="Pretendard,Arial,sans-serif">비상</text></g><g class="cp-lamp" data-lamp="beacon"><rect x="209.8" y="72.5" width="18.7" height="13.5" rx="2.2" class="cp-lamp-bg"/><text x="219.15" y="80.91" text-anchor="middle" font-size="4.6" font-weight="900" class="cp-lamp-tx" font-family="Pretendard,Arial,sans-serif">경광</text></g><g class="cp-gear-lever" data-gear="D"><path d="M342,90 L362,90 L367,118 L337,118 Z" fill="url(#cpmBootG)" stroke="#3b444f" stroke-width="1"/><path d="M344.5,91.5 L359.5,91.5 L363,116 L341,116 Z" fill="none" stroke="#d8b070" stroke-width=".8" stroke-dasharray="2.4 2.2" opacity=".5"/><rect x="348" y="30" width="8" height="64" rx="4" fill="#05070a" stroke="#3f4a56" stroke-width="1.2"/><text x="366.5" y="40.4" text-anchor="middle" font-size="7" font-weight="900" fill="#ffb020" font-family="Barlow Condensed,Arial,sans-serif">D</text><text x="366.5" y="58.4" text-anchor="middle" font-size="7" font-weight="900" fill="#9aa7b5" font-family="Barlow Condensed,Arial,sans-serif">N</text><text x="366.5" y="76.4" text-anchor="middle" font-size="7" font-weight="900" fill="#9aa7b5" font-family="Barlow Condensed,Arial,sans-serif">R</text><g class="cp-gear-knob" data-step="18" transform="translate(0,0)"><circle cx="352" cy="38" r="6.6" fill="url(#cpmKnobG)" stroke="#0a0d11" stroke-width="1.1"/><ellipse cx="350" cy="35.8" rx="2.1" ry="1.5" fill="rgba(255,255,255,.35)"/><circle cx="352" cy="38" r="2.4" fill="#ffb020" opacity=".85"/></g></g><g class="cp-night-glow" aria-hidden="true"><rect x="0" y="0" width="378" height="126" fill="url(#cpmNightVigG)"/><ellipse cx="88.3" cy="76.8" rx="56" ry="46" fill="url(#cpmNightAmberG)"/><ellipse cx="291.1" cy="77.1" rx="56" ry="46" fill="url(#cpmNightAmberG)"/><ellipse cx="189" cy="62" rx="46" ry="28" fill="url(#cpmNightCyanG)" opacity=".9"/><rect x="0" y="0" width="378" height="12" fill="url(#cpmNightStripG)"/></g></svg>
+    <svg class="cp-wide" viewBox="0 0 520 316" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><radialGradient id="cpDialG" cx="50%" cy="34%" r="74%"><stop offset="0" stop-color="#242b35"/><stop offset=".62" stop-color="#10141a"/><stop offset="1" stop-color="#05070a"/></radialGradient><linearGradient id="cpNeedleG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffbe55"/><stop offset=".5" stop-color="#ff7d1c"/><stop offset="1" stop-color="#ff2d12"/></linearGradient><radialGradient id="cpHubG" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#a5b2c0"/><stop offset=".55" stop-color="#3d4753"/><stop offset="1" stop-color="#141920"/></radialGradient><linearGradient id="cpLcdG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10201a"/><stop offset="1" stop-color="#050c08"/></linearGradient><pattern id="cpLcdScan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff" opacity=".022"/></pattern><radialGradient id="cpRimG" cx="50%" cy="22%" r="86%"><stop offset="0" stop-color="#4c5561"/><stop offset=".45" stop-color="#20252c"/><stop offset="1" stop-color="#090c10"/></radialGradient><linearGradient id="cpSpokeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd8e2"/><stop offset=".42" stop-color="#7c8895"/><stop offset=".72" stop-color="#4a545f"/><stop offset="1" stop-color="#232a32"/></linearGradient><radialGradient id="cpKnobG" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#7d8a98"/><stop offset=".55" stop-color="#2c343d"/><stop offset="1" stop-color="#0c1015"/></radialGradient><linearGradient id="cpBootG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e3339"/><stop offset="1" stop-color="#0e1013"/></linearGradient><radialGradient id="cpNightAmberG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb040" stop-opacity=".55"/><stop offset=".45" stop-color="#ff9628" stop-opacity=".16"/><stop offset="1" stop-color="#ff9628" stop-opacity="0"/></radialGradient><radialGradient id="cpNightCyanG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#50d2ff" stop-opacity=".42"/><stop offset=".6" stop-color="#2896ff" stop-opacity=".08"/><stop offset="1" stop-color="#2896ff" stop-opacity="0"/></radialGradient><radialGradient id="cpNightVigG" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#02050c" stop-opacity=".10"/><stop offset=".55" stop-color="#02050c" stop-opacity=".42"/><stop offset="1" stop-color="#000000" stop-opacity=".85"/></radialGradient><linearGradient id="cpNightStripG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffaa3c" stop-opacity="0"/><stop offset=".5" stop-color="#ffaa3c" stop-opacity=".42"/><stop offset="1" stop-color="#ffaa3c" stop-opacity="0"/></linearGradient><linearGradient id="cpBandFadeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07090c" stop-opacity="0"/><stop offset="1" stop-color="#07090c" stop-opacity=".92"/></linearGradient><clipPath id="cpWideClip"><rect x="0" y="0" width="520" height="182.62" rx="14"/></clipPath></defs><g clip-path="url(#cpWideClip)"><image class="cp-photo" href="assets/cockpit-dash.webp" x="0" y="-42.56" width="520" height="292.5" preserveAspectRatio="none"/><rect x="0" y="156.62" width="520" height="26" fill="url(#cpBandFadeG)"/></g><g class="cp-wheel-rot" data-cx="260" data-cy="268.5" data-sc="4.5" transform="translate(260 268.5) rotate(0) scale(4.5)"><path d="M-15,-8 L-46,-12.5 L-46,2 L-15,8 Z" fill="url(#cpSpokeG)" stroke="#0a0d11" stroke-width="1.2"/><path d="M15,-8 L46,-12.5 L46,2 L15,8 Z" fill="url(#cpSpokeG)" stroke="#0a0d11" stroke-width="1.2"/><path d="M-12,11 L-35,36 L-27,43 L-4,18 Z" fill="url(#cpSpokeG)" stroke="#0a0d11" stroke-width="1.2"/><path d="M12,11 L35,36 L27,43 L4,18 Z" fill="url(#cpSpokeG)" stroke="#0a0d11" stroke-width="1.2"/><circle r="50.5" fill="none" stroke="#07090c" stroke-width="11"/><circle r="50.5" fill="none" stroke="url(#cpRimG)" stroke-width="8.6"/><circle r="55.3" fill="none" stroke="rgba(255,255,255,.20)" stroke-width=".9"/><circle r="45.8" fill="none" stroke="rgba(0,0,0,.6)" stroke-width="1.1"/><circle r="50.5" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1.2"/><rect x="-4.6" y="-56.2" width="9.2" height="7.6" rx="2.2" fill="#e0a231"/><rect x="-43" y="-12" width="20" height="14" rx="4.4" fill="#161b21" stroke="#5c6874" stroke-width=".9"/><circle cx="-38.2" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="-32.8" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="-27.4" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="-38.2" cy="-9.6" r=".9" fill="#ffb020"/><rect x="23" y="-12" width="20" height="14" rx="4.4" fill="#161b21" stroke="#5c6874" stroke-width=".9"/><circle cx="27.8" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="33.2" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="38.6" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="38.6" cy="-9.6" r=".9" fill="#5dff8a"/><circle r="16.5" fill="url(#cpHubG)" stroke="#07090c" stroke-width="1.8"/><circle r="12.4" fill="none" stroke="rgba(255,176,32,.7)" stroke-width="1.1"/><text y="2.7" text-anchor="middle" font-size="7.4" font-weight="900" fill="#ffb020" font-family="Barlow Condensed,Pretendard,sans-serif" letter-spacing="0.2">HYUN</text></g><rect x=".8" y=".8" width="518.4" height="181.02" rx="13.4" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.2"/><g class="cp-stalk cp-sl"><rect x="206" y="166" width="26" height="7" rx="3.5" fill="#1b2026" stroke="#47525f" stroke-width="1"/><circle cx="230" cy="169.5" r="5" fill="#232a32" stroke="#5a6673" stroke-width="1"/><text x="214" y="171.6" font-size="5.6" font-weight="900" fill="#ffb020">◀▶</text></g><g class="cp-stalk cp-sr"><rect x="282" y="166" width="28" height="7" rx="3.5" fill="#1b2026" stroke="#47525f" stroke-width="1"/><g class="cp-ret-stalk" data-cx="290" data-cy="169.5" transform="rotate(0 290 169.5)"><circle cx="290" cy="169.5" r="6" fill="#262d36" stroke="#67727f" stroke-width="1"/><rect x="288.8" y="162.6" width="2.4" height="7" rx="1.2" fill="#ffb020"/></g><text x="296" y="181" text-anchor="middle" font-size="4.2" font-weight="800" fill="#7a8794">RET</text></g><circle class="cp-dial-face" cx="135.03" cy="108.72" r="49.52" fill="url(#cpDialG)" stroke="#05070a" stroke-width="1.49"/><circle cx="135.03" cy="108.72" r="48.12" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="0.99"/><line class="cp-dial-tick" x1="92.76" y1="131.31" x2="95.39" y2="129.91" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="88.03" y1="118.07" x2="90.94" y2="117.49" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="87.34" y1="104.02" x2="90.29" y2="104.31" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="97.98" y1="78.32" x2="100.28" y2="80.2" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="108.4" y1="68.87" x2="110.06" y2="71.34" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="121.12" y1="62.86" x2="121.98" y2="65.7" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="148.94" y1="62.86" x2="148.08" y2="65.7" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="161.65" y1="68.87" x2="160" y2="71.34" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="172.08" y1="78.32" x2="169.78" y2="80.2" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="182.72" y1="104.02" x2="179.77" y2="104.31" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="182.03" y1="118.07" x2="179.12" y2="117.49" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="177.29" y1="131.31" x2="174.67" y2="129.91" stroke="#93a1b0" stroke-width="0.99" stroke-linecap="round"/><line class="cp-dial-tick" x1="101.14" y1="142.61" x2="105.34" y2="138.41" stroke="#e6edf4" stroke-width="1.98" stroke-linecap="round"/><text class="cp-dial-lbl" x="110.87" y="135.84" text-anchor="middle" font-size="8.2" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">0</text><line class="cp-dial-tick" x1="90.75" y1="90.38" x2="96.24" y2="92.65" stroke="#e6edf4" stroke-width="1.98" stroke-linecap="round"/><text class="cp-dial-lbl" x="103.46" y="98.6" text-anchor="middle" font-size="8.2" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">20</text><line class="cp-dial-tick" x1="135.03" y1="60.8" x2="135.03" y2="66.74" stroke="#e6edf4" stroke-width="1.98" stroke-linecap="round"/><text class="cp-dial-lbl" x="135.03" y="77.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">40</text><line class="cp-dial-tick" x1="179.31" y1="90.38" x2="173.82" y2="92.65" stroke="#e6edf4" stroke-width="1.98" stroke-linecap="round"/><text class="cp-dial-lbl" x="166.6" y="98.6" text-anchor="middle" font-size="8.2" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">60</text><line class="cp-dial-tick" x1="168.92" y1="142.61" x2="164.71" y2="138.41" stroke="#e6edf4" stroke-width="1.98" stroke-linecap="round"/><text class="cp-dial-lbl" x="159.19" y="135.84" text-anchor="middle" font-size="8.2" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">80</text><text class="cp-dial-lbl" x="135.03" y="133.48" text-anchor="middle" font-size="6.44" font-weight="800" fill="#8fa0b2" letter-spacing=".04em">km/h</text><g class="cp-needle-spd" data-cx="135.03" data-cy="108.72" transform="rotate(-135 135.03 108.72)"><polygon points="135.03,106.74 132.85,77.03 135.03,67.12 137.21,77.03 135.03,112.19" fill="url(#cpNeedleG)" stroke="#5a1c05" stroke-width="0.59"/><circle cx="135.03" cy="108.72" r="4.7" fill="url(#cpHubG)" stroke="#9aa7b4" stroke-width="1.09"/><circle cx="135.03" cy="108.72" r="1.78" fill="#1a1e24"/></g><circle class="cp-dial-face" cx="384.58" cy="109.11" r="48.75" fill="url(#cpDialG)" stroke="#05070a" stroke-width="1.46"/><circle cx="384.58" cy="109.11" r="47.35" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="0.97"/><line class="cp-dial-tick" x1="341.02" y1="127.15" x2="343.72" y2="126.03" stroke="#93a1b0" stroke-width="0.97" stroke-linecap="round"/><line class="cp-dial-tick" x1="337.43" y1="109.11" x2="340.36" y2="109.11" stroke="#93a1b0" stroke-width="0.97" stroke-linecap="round"/><line class="cp-dial-tick" x1="341.02" y1="91.06" x2="343.72" y2="92.18" stroke="#93a1b0" stroke-width="0.97" stroke-linecap="round"/><line class="cp-dial-tick" x1="366.54" y1="65.55" x2="367.66" y2="68.25" stroke="#93a1b0" stroke-width="0.97" stroke-linecap="round"/><line class="cp-dial-tick" x1="384.58" y1="61.96" x2="384.58" y2="64.88" stroke="#93a1b0" stroke-width="0.97" stroke-linecap="round"/><line class="cp-dial-tick" x1="402.63" y1="65.55" x2="401.51" y2="68.25" stroke="#93a1b0" stroke-width="0.97" stroke-linecap="round"/><line class="cp-dial-tick" x1="428.14" y1="91.06" x2="425.44" y2="92.18" stroke="#93a1b0" stroke-width="0.97" stroke-linecap="round"/><line class="cp-dial-tick" x1="431.73" y1="109.11" x2="428.81" y2="109.11" stroke="#93a1b0" stroke-width="0.97" stroke-linecap="round"/><line class="cp-dial-tick" x1="428.14" y1="127.15" x2="425.44" y2="126.03" stroke="#93a1b0" stroke-width="0.97" stroke-linecap="round"/><path d="M430.75,105.47 A46.31,46.31 0 0 1 417.33,141.86" fill="none" stroke="#e0452a" stroke-width="2.68" stroke-linecap="round" opacity=".92"/><line class="cp-dial-tick" x1="351.24" y1="142.45" x2="355.38" y2="138.31" stroke="#e6edf4" stroke-width="1.95" stroke-linecap="round"/><text class="cp-dial-lbl" x="360.8" y="135.77" text-anchor="middle" font-size="8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">0</text><line class="cp-dial-tick" x1="351.24" y1="75.77" x2="355.38" y2="79.9" stroke="#e6edf4" stroke-width="1.95" stroke-linecap="round"/><text class="cp-dial-lbl" x="360.8" y="88.2" text-anchor="middle" font-size="8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">1</text><line class="cp-dial-tick" x1="417.92" y1="75.77" x2="413.79" y2="79.9" stroke="#e6edf4" stroke-width="1.95" stroke-linecap="round"/><text class="cp-dial-lbl" x="408.37" y="88.2" text-anchor="middle" font-size="8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">2</text><line class="cp-dial-tick" x1="417.92" y1="142.45" x2="413.79" y2="138.31" stroke="#e6edf4" stroke-width="1.95" stroke-linecap="round"/><text class="cp-dial-lbl" x="408.37" y="135.77" text-anchor="middle" font-size="8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">3</text><text class="cp-dial-lbl" x="384.58" y="125.68" text-anchor="middle" font-size="6.09" font-weight="800" fill="#8fa0b2">RPM</text><text class="cp-dial-lbl" x="384.58" y="135.43" text-anchor="middle" font-size="4.88" font-weight="800" fill="#7a8794">×1000</text><g class="cp-needle-rpm" data-cx="384.58" data-cy="109.11" transform="rotate(-135 384.58 109.11)"><polygon points="384.58,107.16 382.44,77.91 384.58,68.16 386.73,77.91 384.58,112.52" fill="url(#cpNeedleG)" stroke="#5a1c05" stroke-width="0.58"/><circle cx="384.58" cy="109.11" r="4.63" fill="url(#cpHubG)" stroke="#9aa7b4" stroke-width="1.07"/><circle cx="384.58" cy="109.11" r="1.75" fill="#1a1e24"/></g><rect class="cp-lcd" x="200" y="61" width="116" height="66" rx="4" fill="url(#cpLcdG)" stroke="#4d5a67" stroke-width="1.7"/><rect x="202.2" y="63.2" width="111.6" height="61.6" rx="2.6" fill="url(#cpLcdScan)" stroke="rgba(0,0,0,.7)" stroke-width="1"/><text x="204.5" y="70.6" font-size="5.2" font-weight="800" fill="#6f927e" letter-spacing=".06em">기어</text><text class="cp-veh-txt" x="258" y="70.6" text-anchor="middle" font-size="4.8" font-weight="800" fill="#6f927e" letter-spacing=".02em">대형버스</text><text class="cp-gear-txt" x="204.5" y="87.4" font-size="22" font-weight="900" fill="#ffb020" font-family="Barlow Condensed,Pretendard,sans-serif">D</text><text class="cp-speed-txt" x="312" y="78.4" text-anchor="end" font-size="16.5" font-weight="800" fill="#7dffb0" font-family="Barlow Condensed,Pretendard,sans-serif">0</text><text x="312" y="84.6" text-anchor="end" font-size="5" font-weight="800" fill="#6f927e">km/h</text><line x1="203.5" y1="91.2" x2="313" y2="91.2" stroke="#1f3a2d" stroke-width="1"/><text class="cp-load-txt" x="204.5" y="99" font-size="6.4" font-weight="800" fill="#cfe8d8">적재 0%</text><text class="cp-ret-txt" x="312" y="99" text-anchor="end" font-size="6.4" font-weight="800" fill="#cfe8d8">리타더 0</text><g class="cp-lamp" data-lamp="pto"><rect x="203" y="102.5" width="26" height="15" rx="3" class="cp-lamp-bg"/><text x="216" y="112.16" text-anchor="middle" font-size="6" font-weight="900" class="cp-lamp-tx" font-family="Pretendard,Arial,sans-serif">PTO</text></g><g class="cp-lamp" data-lamp="tbrake"><rect x="231" y="102.5" width="26" height="15" rx="3" class="cp-lamp-bg"/><text x="244" y="111.8" text-anchor="middle" font-size="5" font-weight="900" class="cp-lamp-tx" font-family="Pretendard,Arial,sans-serif">T-BRK</text></g><g class="cp-lamp" data-lamp="hazard"><rect x="259" y="102.5" width="26" height="15" rx="3" class="cp-lamp-bg"/><text x="272" y="112.27" text-anchor="middle" font-size="6.3" font-weight="900" class="cp-lamp-tx" font-family="Pretendard,Arial,sans-serif">◄►비상</text></g><g class="cp-lamp" data-lamp="beacon"><rect x="287" y="102.5" width="26" height="15" rx="3" class="cp-lamp-bg"/><text x="300" y="112.02" text-anchor="middle" font-size="5.6" font-weight="900" class="cp-lamp-tx" font-family="Pretendard,Arial,sans-serif">경광</text></g><g class="cp-gear-lever" data-gear="D"><path d="M458,140 L494,140 L504,182 L448,182 Z" fill="url(#cpBootG)" stroke="#3b444f" stroke-width="1.5"/><path d="M460.5,142.5 L491.5,142.5 L499.5,179 L452.5,179 Z" fill="none" stroke="#d8b070" stroke-width="1" stroke-dasharray="3 2.8" opacity=".5"/><rect x="470" y="25" width="12" height="116" rx="6" fill="#05070a" stroke="#3f4a56" stroke-width="1.5"/><text x="499" y="37.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffb020" font-family="Barlow Condensed,Arial,sans-serif">D</text><text x="499" y="63.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#9aa7b5" font-family="Barlow Condensed,Arial,sans-serif">N</text><text x="499" y="89.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#9aa7b5" font-family="Barlow Condensed,Arial,sans-serif">R</text><g class="cp-gear-knob" data-step="26" transform="translate(0,0)"><circle cx="476" cy="34" r="10" fill="url(#cpKnobG)" stroke="#0a0d11" stroke-width="1.4"/><ellipse cx="472.8" cy="30.8" rx="3.3" ry="2.4" fill="rgba(255,255,255,.35)"/><circle cx="476" cy="34" r="3.8" fill="#ffb020" opacity=".85"/></g></g><g class="cp-night-glow" aria-hidden="true"><rect x="0" y="0" width="520" height="182.62" fill="url(#cpNightVigG)"/><ellipse cx="135.03" cy="108.72" rx="84" ry="72" fill="url(#cpNightAmberG)"/><ellipse cx="384.58" cy="109.11" rx="84" ry="72" fill="url(#cpNightAmberG)"/><ellipse cx="258" cy="96" rx="76" ry="52" fill="url(#cpNightCyanG)" opacity=".9"/><rect x="0" y="2" width="520" height="16" fill="url(#cpNightStripG)"/></g></svg>
+    <svg class="cp-mini" viewBox="0 0 378 126" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><radialGradient id="cpmDialG" cx="50%" cy="34%" r="74%"><stop offset="0" stop-color="#242b35"/><stop offset=".62" stop-color="#10141a"/><stop offset="1" stop-color="#05070a"/></radialGradient><linearGradient id="cpmNeedleG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffbe55"/><stop offset=".5" stop-color="#ff7d1c"/><stop offset="1" stop-color="#ff2d12"/></linearGradient><radialGradient id="cpmHubG" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#a5b2c0"/><stop offset=".55" stop-color="#3d4753"/><stop offset="1" stop-color="#141920"/></radialGradient><linearGradient id="cpmLcdG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10201a"/><stop offset="1" stop-color="#050c08"/></linearGradient><pattern id="cpmLcdScan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff" opacity=".022"/></pattern><radialGradient id="cpmRimG" cx="50%" cy="22%" r="86%"><stop offset="0" stop-color="#4c5561"/><stop offset=".45" stop-color="#20252c"/><stop offset="1" stop-color="#090c10"/></radialGradient><linearGradient id="cpmSpokeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd8e2"/><stop offset=".42" stop-color="#7c8895"/><stop offset=".72" stop-color="#4a545f"/><stop offset="1" stop-color="#232a32"/></linearGradient><radialGradient id="cpmKnobG" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#7d8a98"/><stop offset=".55" stop-color="#2c343d"/><stop offset="1" stop-color="#0c1015"/></radialGradient><linearGradient id="cpmBootG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e3339"/><stop offset="1" stop-color="#0e1013"/></linearGradient><radialGradient id="cpmNightAmberG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb040" stop-opacity=".55"/><stop offset=".45" stop-color="#ff9628" stop-opacity=".16"/><stop offset="1" stop-color="#ff9628" stop-opacity="0"/></radialGradient><radialGradient id="cpmNightCyanG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#50d2ff" stop-opacity=".42"/><stop offset=".6" stop-color="#2896ff" stop-opacity=".08"/><stop offset="1" stop-color="#2896ff" stop-opacity="0"/></radialGradient><radialGradient id="cpmNightVigG" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#02050c" stop-opacity=".10"/><stop offset=".55" stop-color="#02050c" stop-opacity=".42"/><stop offset="1" stop-color="#000000" stop-opacity=".85"/></radialGradient><linearGradient id="cpmNightStripG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffaa3c" stop-opacity="0"/><stop offset=".5" stop-color="#ffaa3c" stop-opacity=".42"/><stop offset="1" stop-color="#ffaa3c" stop-opacity="0"/></linearGradient><clipPath id="cpMiniClip"><rect x="0" y="0" width="378" height="126" rx="10"/></clipPath></defs><g clip-path="url(#cpMiniClip)"><image class="cp-photo" href="assets/cockpit-dash.webp" x="0" y="-33.19" width="378" height="212.63" preserveAspectRatio="none"/></g><g class="cp-wheel-rot" data-cx="189" data-cy="118" data-sc="3.05" transform="translate(189 118) rotate(0) scale(3.05)"><path d="M-15,-8 L-46,-12.5 L-46,2 L-15,8 Z" fill="url(#cpmSpokeG)" stroke="#0a0d11" stroke-width="1.2"/><path d="M15,-8 L46,-12.5 L46,2 L15,8 Z" fill="url(#cpmSpokeG)" stroke="#0a0d11" stroke-width="1.2"/><path d="M-12,11 L-35,36 L-27,43 L-4,18 Z" fill="url(#cpmSpokeG)" stroke="#0a0d11" stroke-width="1.2"/><path d="M12,11 L35,36 L27,43 L4,18 Z" fill="url(#cpmSpokeG)" stroke="#0a0d11" stroke-width="1.2"/><circle r="50.5" fill="none" stroke="#07090c" stroke-width="11"/><circle r="50.5" fill="none" stroke="url(#cpmRimG)" stroke-width="8.6"/><circle r="55.3" fill="none" stroke="rgba(255,255,255,.20)" stroke-width=".9"/><circle r="45.8" fill="none" stroke="rgba(0,0,0,.6)" stroke-width="1.1"/><circle r="50.5" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1.2"/><rect x="-4.6" y="-56.2" width="9.2" height="7.6" rx="2.2" fill="#e0a231"/><rect x="-43" y="-12" width="20" height="14" rx="4.4" fill="#161b21" stroke="#5c6874" stroke-width=".9"/><circle cx="-38.2" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="-32.8" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="-27.4" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="-38.2" cy="-9.6" r=".9" fill="#ffb020"/><rect x="23" y="-12" width="20" height="14" rx="4.4" fill="#161b21" stroke="#5c6874" stroke-width=".9"/><circle cx="27.8" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="33.2" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="38.6" cy="-5" r="2" fill="#2c343d" stroke="#6e7a87" stroke-width=".7"/><circle cx="38.6" cy="-9.6" r=".9" fill="#5dff8a"/><circle r="16.5" fill="url(#cpmHubG)" stroke="#07090c" stroke-width="1.8"/><circle r="12.4" fill="none" stroke="rgba(255,176,32,.7)" stroke-width="1.1"/><text y="2.7" text-anchor="middle" font-size="7.4" font-weight="900" fill="#ffb020" font-family="Barlow Condensed,Pretendard,sans-serif" letter-spacing="0.2">HYUN</text></g><rect x=".6" y=".6" width="376.8" height="124.8" rx="9.4" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/><circle class="cp-dial-face" cx="88.3" cy="76.8" r="35.3" fill="url(#cpmDialG)" stroke="#05070a" stroke-width="1.06"/><circle cx="88.3" cy="76.8" r="33.9" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="0.71"/><line class="cp-dial-tick" x1="58.58" y1="92.69" x2="60.7" y2="91.55" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="55.25" y1="83.37" x2="57.6" y2="82.91" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="54.76" y1="73.5" x2="57.15" y2="73.73" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="62.25" y1="55.42" x2="64.1" y2="56.94" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="69.58" y1="48.78" x2="70.91" y2="50.78" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="78.52" y1="44.55" x2="79.21" y2="46.85" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="98.08" y1="44.55" x2="97.39" y2="46.85" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="107.02" y1="48.78" x2="105.69" y2="50.78" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="114.35" y1="55.42" x2="112.5" y2="56.94" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="121.84" y1="73.5" x2="119.45" y2="73.73" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="121.35" y1="83.37" x2="119" y2="82.91" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="118.02" y1="92.69" x2="115.9" y2="91.55" stroke="#93a1b0" stroke-width="0.71" stroke-linecap="round"/><line class="cp-dial-tick" x1="64.47" y1="100.63" x2="67.47" y2="97.63" stroke="#e6edf4" stroke-width="1.41" stroke-linecap="round"/><text class="cp-dial-lbl" x="71.08" y="96.11" text-anchor="middle" font-size="5.8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">0</text><line class="cp-dial-tick" x1="57.17" y1="63.9" x2="61.08" y2="65.52" stroke="#e6edf4" stroke-width="1.41" stroke-linecap="round"/><text class="cp-dial-lbl" x="65.8" y="69.57" text-anchor="middle" font-size="5.8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">20</text><line class="cp-dial-tick" x1="88.3" y1="43.1" x2="88.3" y2="47.34" stroke="#e6edf4" stroke-width="1.41" stroke-linecap="round"/><text class="cp-dial-lbl" x="88.3" y="54.53" text-anchor="middle" font-size="5.8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">40</text><line class="cp-dial-tick" x1="119.43" y1="63.9" x2="115.52" y2="65.52" stroke="#e6edf4" stroke-width="1.41" stroke-linecap="round"/><text class="cp-dial-lbl" x="110.8" y="69.57" text-anchor="middle" font-size="5.8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">60</text><line class="cp-dial-tick" x1="112.13" y1="100.63" x2="109.13" y2="97.63" stroke="#e6edf4" stroke-width="1.41" stroke-linecap="round"/><text class="cp-dial-lbl" x="105.52" y="96.11" text-anchor="middle" font-size="5.8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">80</text><text class="cp-dial-lbl" x="88.3" y="94.45" text-anchor="middle" font-size="4.59" font-weight="800" fill="#8fa0b2" letter-spacing=".04em">km/h</text><g class="cp-needle-spd" data-cx="88.3" data-cy="76.8" transform="rotate(-135 88.3 76.8)"><polygon points="88.3,75.39 86.75,54.21 88.3,47.15 89.85,54.21 88.3,79.27" fill="url(#cpmNeedleG)" stroke="#5a1c05" stroke-width="0.42"/><circle cx="88.3" cy="76.8" r="3.35" fill="url(#cpmHubG)" stroke="#9aa7b4" stroke-width="0.78"/><circle cx="88.3" cy="76.8" r="1.27" fill="#1a1e24"/></g><circle class="cp-dial-face" cx="291.1" cy="77.1" r="35" fill="url(#cpmDialG)" stroke="#05070a" stroke-width="1.05"/><circle cx="291.1" cy="77.1" r="33.6" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="0.7"/><line class="cp-dial-tick" x1="260.24" y1="89.88" x2="262.46" y2="88.96" stroke="#93a1b0" stroke-width="0.7" stroke-linecap="round"/><line class="cp-dial-tick" x1="257.7" y1="77.1" x2="260.1" y2="77.1" stroke="#93a1b0" stroke-width="0.7" stroke-linecap="round"/><line class="cp-dial-tick" x1="260.24" y1="64.32" x2="262.46" y2="65.24" stroke="#93a1b0" stroke-width="0.7" stroke-linecap="round"/><line class="cp-dial-tick" x1="278.32" y1="46.24" x2="279.24" y2="48.46" stroke="#93a1b0" stroke-width="0.7" stroke-linecap="round"/><line class="cp-dial-tick" x1="291.1" y1="43.7" x2="291.1" y2="46.1" stroke="#93a1b0" stroke-width="0.7" stroke-linecap="round"/><line class="cp-dial-tick" x1="303.88" y1="46.24" x2="302.96" y2="48.46" stroke="#93a1b0" stroke-width="0.7" stroke-linecap="round"/><line class="cp-dial-tick" x1="321.96" y1="64.32" x2="319.74" y2="65.24" stroke="#93a1b0" stroke-width="0.7" stroke-linecap="round"/><line class="cp-dial-tick" x1="324.5" y1="77.1" x2="322.1" y2="77.1" stroke="#93a1b0" stroke-width="0.7" stroke-linecap="round"/><line class="cp-dial-tick" x1="321.96" y1="89.88" x2="319.74" y2="88.96" stroke="#93a1b0" stroke-width="0.7" stroke-linecap="round"/><path d="M323.8,74.53 A32.8,32.8 0 0 1 314.29,100.29" fill="none" stroke="#e0452a" stroke-width="1.93" stroke-linecap="round" opacity=".92"/><line class="cp-dial-tick" x1="267.48" y1="100.72" x2="270.45" y2="97.75" stroke="#e6edf4" stroke-width="1.4" stroke-linecap="round"/><text class="cp-dial-lbl" x="274.02" y="96.26" text-anchor="middle" font-size="5.8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">0</text><line class="cp-dial-tick" x1="267.48" y1="53.48" x2="270.45" y2="56.45" stroke="#e6edf4" stroke-width="1.4" stroke-linecap="round"/><text class="cp-dial-lbl" x="274.02" y="62.11" text-anchor="middle" font-size="5.8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">1</text><line class="cp-dial-tick" x1="314.72" y1="53.48" x2="311.75" y2="56.45" stroke="#e6edf4" stroke-width="1.4" stroke-linecap="round"/><text class="cp-dial-lbl" x="308.18" y="62.11" text-anchor="middle" font-size="5.8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">2</text><line class="cp-dial-tick" x1="314.72" y1="100.72" x2="311.75" y2="97.75" stroke="#e6edf4" stroke-width="1.4" stroke-linecap="round"/><text class="cp-dial-lbl" x="308.18" y="96.26" text-anchor="middle" font-size="5.8" font-weight="800" fill="#e6edf4" font-family="Barlow Condensed,Arial,sans-serif">3</text><text class="cp-dial-lbl" x="291.1" y="89" text-anchor="middle" font-size="4.38" font-weight="800" fill="#8fa0b2">RPM</text><text class="cp-dial-lbl" x="291.1" y="96" text-anchor="middle" font-size="3.5" font-weight="800" fill="#7a8794">×1000</text><g class="cp-needle-rpm" data-cx="291.1" data-cy="77.1" transform="rotate(-135 291.1 77.1)"><polygon points="291.1,75.7 289.56,54.7 291.1,47.7 292.64,54.7 291.1,79.55" fill="url(#cpmNeedleG)" stroke="#5a1c05" stroke-width="0.42"/><circle cx="291.1" cy="77.1" r="3.33" fill="url(#cpmHubG)" stroke="#9aa7b4" stroke-width="0.77"/><circle cx="291.1" cy="77.1" r="1.26" fill="#1a1e24"/></g><rect class="cp-lcd" x="146.5" y="41.5" width="84" height="46.5" rx="2.8" fill="url(#cpmLcdG)" stroke="#4d5a67" stroke-width="1.2"/><rect x="148.2" y="43.2" width="80.6" height="43.1" rx="1.8" fill="url(#cpmLcdScan)" stroke="rgba(0,0,0,.7)" stroke-width=".8"/><text class="cp-gear-txt" x="151" y="58.2" font-size="16" font-weight="900" fill="#ffb020" font-family="Barlow Condensed,Pretendard,sans-serif">D</text><text class="cp-speed-txt" x="227.5" y="54.8" text-anchor="end" font-size="13" font-weight="800" fill="#7dffb0" font-family="Barlow Condensed,Pretendard,sans-serif">0</text><text x="227.5" y="59.6" text-anchor="end" font-size="3.8" font-weight="800" fill="#6f927e">km/h</text><line x1="149.8" y1="62.6" x2="228.2" y2="62.6" stroke="#1f3a2d" stroke-width=".8"/><text class="cp-load-txt" x="150.5" y="69.4" font-size="5.1" font-weight="800" fill="#cfe8d8">적재 0%</text><text class="cp-ret-txt" x="227.5" y="69.4" text-anchor="end" font-size="5.1" font-weight="800" fill="#cfe8d8">리타더 0</text><g class="cp-lamp" data-lamp="pto"><rect x="149.5" y="72.5" width="18.7" height="13.5" rx="2.2" class="cp-lamp-bg"/><text x="158.85" y="81.05" text-anchor="middle" font-size="5" font-weight="900" class="cp-lamp-tx" font-family="Pretendard,Arial,sans-serif">PTO</text></g><g class="cp-lamp" data-lamp="tbrake"><rect x="169.6" y="72.5" width="18.7" height="13.5" rx="2.2" class="cp-lamp-bg"/><text x="178.95" y="80.76" text-anchor="middle" font-size="4.2" font-weight="900" class="cp-lamp-tx" font-family="Pretendard,Arial,sans-serif">T-BRK</text></g><g class="cp-lamp" data-lamp="hazard"><rect x="189.7" y="72.5" width="18.7" height="13.5" rx="2.2" class="cp-lamp-bg"/><text x="199.05" y="81.12" text-anchor="middle" font-size="5.2" font-weight="900" class="cp-lamp-tx" font-family="Pretendard,Arial,sans-serif">◄►비상</text></g><g class="cp-lamp" data-lamp="beacon"><rect x="209.8" y="72.5" width="18.7" height="13.5" rx="2.2" class="cp-lamp-bg"/><text x="219.15" y="80.91" text-anchor="middle" font-size="4.6" font-weight="900" class="cp-lamp-tx" font-family="Pretendard,Arial,sans-serif">경광</text></g><g class="cp-gear-lever" data-gear="D"><path d="M342,90 L362,90 L367,118 L337,118 Z" fill="url(#cpmBootG)" stroke="#3b444f" stroke-width="1"/><path d="M344.5,91.5 L359.5,91.5 L363,116 L341,116 Z" fill="none" stroke="#d8b070" stroke-width=".8" stroke-dasharray="2.4 2.2" opacity=".5"/><rect x="348" y="30" width="8" height="64" rx="4" fill="#05070a" stroke="#3f4a56" stroke-width="1.2"/><text x="366.5" y="40.4" text-anchor="middle" font-size="7" font-weight="900" fill="#ffb020" font-family="Barlow Condensed,Arial,sans-serif">D</text><text x="366.5" y="58.4" text-anchor="middle" font-size="7" font-weight="900" fill="#9aa7b5" font-family="Barlow Condensed,Arial,sans-serif">N</text><text x="366.5" y="76.4" text-anchor="middle" font-size="7" font-weight="900" fill="#9aa7b5" font-family="Barlow Condensed,Arial,sans-serif">R</text><g class="cp-gear-knob" data-step="18" transform="translate(0,0)"><circle cx="352" cy="38" r="6.6" fill="url(#cpmKnobG)" stroke="#0a0d11" stroke-width="1.1"/><ellipse cx="350" cy="35.8" rx="2.1" ry="1.5" fill="rgba(255,255,255,.35)"/><circle cx="352" cy="38" r="2.4" fill="#ffb020" opacity=".85"/></g></g><g class="cp-night-glow" aria-hidden="true"><rect x="0" y="0" width="378" height="126" fill="url(#cpmNightVigG)"/><ellipse cx="88.3" cy="76.8" rx="56" ry="46" fill="url(#cpmNightAmberG)"/><ellipse cx="291.1" cy="77.1" rx="56" ry="46" fill="url(#cpmNightAmberG)"/><ellipse cx="189" cy="62" rx="46" ry="28" fill="url(#cpmNightCyanG)" opacity=".9"/><rect x="0" y="0" width="378" height="12" fill="url(#cpmNightStripG)"/></g></svg>
   </div>
 </div>
 
@@ -1808,6 +1868,7 @@ body.tut-mode #missionCard, body.tut-mode #statusChip{display:none !important;}
     </div>
     <div class="set-row"><span>📹 후방 카메라 자동 (R)</span><button type="button" id="setRearCam" class="toggle">켜짐</button></div>
     <div class="set-row"><span>🪞 실시간 미러 (사이드·룸)</span><button type="button" id="setMirrors" class="toggle">켜짐</button></div>
+    <div class="set-row"><span>🪪 공식 가이드 화살표</span><button type="button" id="setGuide" class="toggle">켜짐</button></div>
     <div class="set-block">
       <h3>🪟 알림창 투명도<span class="alpha-val" id="setAlphaVal">50%</span></h3>
       <div class="alpha-row"><span>20%</span><input type="range" id="setHudAlpha" min="20" max="90" step="5" value="50" aria-label="알림창 투명도"><span>90%</span></div>
@@ -2023,6 +2084,7 @@ const game={
   optOwned:{}, optActive:{}, shopPaint:'',
   hazardOn:false,                                 // v3.4 비상등(일반 주행·연습)
   mirrors:true,                                   // v4.0 실시간 미러(사이드·룸) ON/OFF
+  guide:true,                                     // v4.7 면허시험 공식 가이드 화살표(바닥 포인트 + 핸들/페달 가이드) ON/OFF
   rank:{dist:0, time:0, bestExam:0, registered:false, sessionDist:0, sessionTime:0, lastPos:null, saveT:0},   // v4.5 순위·기록 자동 등록 (누적 주행m · 플레이초 · 최고 면허점수)
 };
 /* v2.0 환경 상태 (맑음 낮 / 야간 / 비) */
@@ -6000,6 +6062,7 @@ const sound={
   clunk(){ this.burst(0.22, 220, 0.3, 'lowpass'); this.blip(72, 0.25, 'sine', 0.26); },
   horn(){ this.blip(370, 0.55, 'sawtooth', 0.085); this.blip(440, 0.55, 'sawtooth', 0.085); },
   click(){ this.blip(880, 0.06, 'square', 0.06); },
+  hazardTick(open){ this.stats.hazardTicks=(this.stats.hazardTicks||0)+1; if(open){ this.blip(1250,0.032,'square',0.05); this.burst(0.028,3200,0.035,'highpass'); } else { this.blip(930,0.032,'square',0.045); this.burst(0.028,2200,0.03,'highpass'); } },
   crash(power){
     if(!this.ctx || !this.master) return;
     try{
@@ -7166,7 +7229,7 @@ function doHook(){
     return;
   }
   const M=game.mission;
-  if(M && M.id==='t2' && !tw.beacon){ toast('🌙🌧 야간 우천 출동 — 먼저 [경광등]을 켜세요 🚨'); return; }
+  if(M && ((M.def && M.def.beaconReq) || M.id==='t2') && !tw.beacon){ toast('🌙🌧 야간·폭우 출동 — 먼저 [경광등]을 켜세요 🚨'); return; }
   tw.hooked=true; tw.boom=false;          // 체결과 동시에 붐이 올라가 앞바퀴를 들어 올림
   stalled.state='hooked';
   // v4.4 — 체결 순간 T바 핀에 피견인차 앞차축을 정렬(관절각 = tw.h − stalled.h, 핀 오차 0)
@@ -7348,23 +7411,61 @@ function dockReady(){
 ============================================================ */
 const MISSIONS=[
   {id:'m1', n:1, title:'토사 상차·운반', desc:'토사 호퍼에서 덤프트럭에 흙을 싣고 성토장에서 하차', reward:30, xp:50, eq:'dump'},
-  {id:'m2', n:2, title:'대형 토사 연속 납품', desc:'자갈·토사를 2회 왕복 운반 · 180초 내 완료 시 시간 보너스 +20만', reward:45, xp:80, eq:'dump', timeLimit:180, bonus:20},
+  {id:'m2', n:2, title:'대형 토사 연속 납품', desc:'자갈·토사를 2회 왕복 운반 · 180초 내 완료 시 시간 보너스 +20만', reward:45, xp:80, eq:'dump', rounds:2, timeLimit:180, bonus:20},
   {id:'m3', n:3, title:'컨테이너 트레일러 이송', desc:'화물 상차 구역에서 40피트 컨테이너를 적재·고정해 납품 구역으로 이송', reward:50, xp:100, eq:'trailer'},
   {id:'m4', n:4, title:'정밀 후진 주차', desc:'컨테이너를 싣고 S자 진입로를 지나 하역 도크에 굴절 트레일러를 후진 정렬 주차', reward:70, xp:130, eq:'trailer'},
   {id:'m5', n:5, title:'덤프 트레일러 이송', desc:'덤프트럭을 로우베드 트레일러에 직접 올려 결박 → 이송 → 고정 해제 후 하차', reward:120, xp:220, eq:'trailer'},
   {id:'m6', n:6, title:'레미콘 콘크리트 타설', desc:'믹서트럭으로 호퍼에서 레미콘을 충전하고 타설 구역에 정차하면 드럼이 자동으로 역회전·슈트 배출되어 쏟아내기', reward:80, xp:150, eq:'mixer', env:'day'},
   {id:'m7', n:7, title:'야간 컨테이너 긴급 이송', desc:'야간 현장 — 헤드라이트를 켜고 40피트 컨테이너를 적재·결박해 납품 구역으로 이송', reward:95, xp:170, eq:'trailer', env:'night'},
-  {id:'m8', n:8, title:'우천 토사 긴급 반출', desc:'비 오는 현장 — 덤프트럭으로 토사를 2회 왕복 운반', reward:110, xp:190, eq:'dump', env:'rain'},
+  {id:'m8', n:8, title:'우천 토사 긴급 반출', desc:'비 오는 현장 — 덤프트럭으로 토사를 2회 왕복 운반', reward:110, xp:190, eq:'dump', env:'rain', rounds:2},
   {id:'m9', n:9, title:'야간 레미콘 연속 타설', desc:'야간 현장 — 호퍼에서 충전 후 타설 구역에 정차하면 자동 역회전·타설 · 2회 연속 타설 · 240초 내 완료 시 시간 보너스 +30만', reward:125, xp:220, eq:'mixer', env:'night', timeLimit:240, bonus:30},
   {id:'m10', n:10, title:'폭우 종합 마스터 배차', desc:'폭우 속 — 덤프트럭을 로우베드 트레일러에 상차·결박·이송 후 하차 (고액 보상)', reward:200, xp:350, eq:'trailer', env:'rain'},
+  /* v4.7 — 덤프트럭 신규 배차 5개 (탭 표시 번호 4~8 · 기존 내부 id m1·m2·m8 과 완료 기록은 그대로) */
+  {id:'m11', n:11, title:'골재 급경사 운반', desc:'골재를 호퍼에서 싣고 경사 구간을 리타더·브레이크로 천천히 내려가 성토장에 하차 · 150초 내 완료 시 시간 보너스 +15만', reward:95, xp:180, eq:'dump', rounds:1, timeLimit:150, bonus:15},
+  {id:'m12', n:12, title:'야간 자갈 연속 덤핑', desc:'🌙 야간 현장 — 자갈을 2회 왕복 운반 · 240초 내 완료 시 시간 보너스 +25만', reward:115, xp:210, eq:'dump', env:'night', rounds:2, timeLimit:240, bonus:25},
+  {id:'m13', n:13, title:'우천 진흙 현장 납품', desc:'🌧 비 오는 진흙 현장 — 빗길 감속·조심 주행으로 토사를 2회 왕복 납품 · 260초 내 완료 시 시간 보너스 +30만', reward:130, xp:230, eq:'dump', env:'rain', rounds:2, timeLimit:260, bonus:30},
+  {id:'m14', n:14, title:'초대형 채석장 토사 수송', desc:'장거리 고보상 — 채석장 토사를 3회 연속 왕복 수송 · 330초 내 완료 시 시간 보너스 +40만', reward:165, xp:280, eq:'dump', rounds:3, timeLimit:330, bonus:40},
+  {id:'m15', n:15, title:'폭우 마스터 덤프 3연속', desc:'🌙🌧 야간 폭우 최고난도 — 토사를 3회 연속 왕복 운반 · 360초 내 완료 시 시간 보너스 +50만', reward:220, xp:350, eq:'dump', env:'storm', rounds:3, timeLimit:360, bonus:50},
 ];
 const SANDBOX_DEF={id:'sandbox', n:0, title:'자유 운용', desc:'덤프 · 트레일러 · 믹서트럭, 야간·우천까지 자유롭게 운용', reward:0, xp:0, eq:'dump'};
 /* v3.5 — 견인차(렉카) 긴급 출동 미션 2종 (도로 위 고장 승용차 → 정비소 패드 하차) */
 const TOW_MISSIONS=[
   {id:'t1', n:1, tag:'견인 1', title:'도로 고장 승용차 견인', hud:'고장 승용차 견인', desc:'도로 위 비상등 점멸 고장 승용차로 출동 → 후진 접근 → 언더리프트 하강 → 차량 체결(앞바퀴 들림) → 정비소 패드로 견인·하차', reward:55, xp:120, eq:'tow'},
-  {id:'t2', n:2, tag:'견인 2', title:'야간 우천 긴급 구난', hud:'야간 우천 구난', desc:'🌙🌧 밤·비 환경 — 경광등 ON 후 고장 승용차를 체결해 정비소 패드로 견인·하차', reward:95, xp:200, eq:'tow', env:'storm'},
+  {id:'t2', n:2, tag:'견인 2', title:'야간 우천 긴급 구난', hud:'야간 우천 구난', desc:'🌙🌧 밤·비 환경 — 경광등 ON 후 고장 승용차를 체결해 정비소 패드로 견인·하차', reward:95, xp:200, eq:'tow', env:'storm', beaconReq:true},
+  /* v4.7 — 견인차 신규 출동 5개 (탭 표시 번호 3~7) */
+  {id:'t3', n:3, tag:'견인 3', title:'교차로 정차 차량 긴급 구난', hud:'교차로 긴급 구난', desc:'교차로 도로 위 정차 차량으로 출동 → 후진 접근 → 언더리프트 하강 → 차량 체결 → 정비소 패드로 견인·하차', reward:110, xp:210, eq:'tow', stallKey:'stall3'},
+  {id:'t4', n:4, tag:'견인 4', title:'야간 고장 차량 안전 견인', hud:'야간 안전 견인', desc:'🌙 야간 — 경광등 ON 후 고장 차량을 체결해 비상등 켜고 정비소 패드로 안전 견인·하차', reward:135, xp:250, eq:'tow', env:'night', beaconReq:true, stallKey:'stall4'},
+  {id:'t5', n:5, tag:'견인 5', title:'우천 갓길 추돌차 구난', hud:'우천 추돌차 구난', desc:'🌧 빗길 — 저속으로 안전하게 접근해 추돌 차량을 체결 → 정비소 패드로 견인·하차', reward:155, xp:280, eq:'tow', env:'rain', stallKey:'stall5'},
+  {id:'t6', n:6, tag:'견인 6', title:'대형 상용차 중량 견인', hud:'중량 견인', desc:'장거리 견인 — 커브에서 굴절(꼬리) 주의, 정비소 패드까지 안전 이송·하차', reward:185, xp:320, eq:'tow', stallKey:'stall6'},
+  {id:'t7', n:7, tag:'견인 7', title:'폭우 야간 마스터 구난', hud:'폭우 야간 구난', desc:'🌙🌧 야간 폭우 최고난도 — 경광등 ON 후 고장 차량을 체결 → 정비소 패드로 견인·하차', reward:240, xp:400, eq:'tow', env:'storm', beaconReq:true, stallKey:'stall7'},
 ];
-function findMission(id){ return MISSIONS.find(m=>m.id===id) || TOW_MISSIONS.find(m=>m.id===id) || null; }
+/* v4.7 — 신규 견인차 미션 고장 차량 위치(도로 위 · 내비 그래프 허브로도 등록) */
+const TOW_STALLS={
+  stall3:{x:21,z:15,h:0.4636},
+  stall4:{x:15,z:0,h:-1.2036},
+  stall5:{x:45,z:-3,h:0.5071},
+  stall6:{x:30,z:27,h:-0.7086},
+  stall7:{x:58,z:30,h:-0.05},
+};
+/* v4.7 — 버스 노선 정류장(도로 중심선 위 · 3D 정류장 링 반경 4.8m) — 내비 그래프 허브 */
+const BUS_STOPS={
+  bsA0:{x:6,z:-21,name:'현장 남문'},
+  bsA1:{x:21,z:18,name:'현장 입구'},
+  bsC1:{x:31.5,z:44.5,name:'레미콘 타설장'},
+  bsG1:{x:48,z:31,name:'정비소 입구'},
+  bsG2:{x:68,z:32,name:'정비소 앞'},
+  bsB0:{x:6,z:19.5,name:'화물 상차장'},
+  bsB1:{x:60,z:-9,name:'납품 패드 입구'},
+};
+/* v4.7 — 버스 정식 노선 배차 5개 (🚌 버스 탭 · 1번부터 순차 해금 · 정류장 원 안 정차 2km/h 이하 2초 승하차) */
+const BUS_MISSIONS=[
+  {id:'b1', n:1, tag:'노선 1', title:'마을버스 순환 노선', desc:'마을버스(7m)로 순환 노선 — 정류장 2곳에 정차(2km/h 이하·2초 승하차)한 뒤 출발지 회차지로 복귀', reward:60, xp:120, eq:'bus', busVariant:'bus_village', env:'day', stops:['bsA1','bsG1'], finish:'bsA0'},
+  {id:'b2', n:2, tag:'노선 2', title:'시내버스 급행 정차', desc:'중형 시내버스(9m) 급행 노선 — 정류장 3곳에 정확히 정차해 안전 승하차', reward:85, xp:160, eq:'bus', busVariant:'bus_city', env:'day', stops:['bsA0','bsA1','bsG2']},
+  {id:'b3', n:3, tag:'노선 3', title:'야간 광역 리무진 운행', desc:'🌙 야간 — 광역 리무진(12m)으로 장거리 3정류장 정차 운행', reward:115, xp:200, eq:'bus', busVariant:'bus_express', env:'night', stops:['bsB0','bsB1','bsA1']},
+  {id:'b4', n:4, tag:'노선 4', title:'우천 2층 광역버스 특급', desc:'🌧 우천 — 2층 광역버스(13m)로 3정류장 정밀 정차 (빗길 감속·안전 승하차)', reward:145, xp:240, eq:'bus', busVariant:'bus_dd', env:'rain', stops:['bsC1','bsA1','bsG2']},
+  {id:'b5', n:5, tag:'노선 5', title:'18m 굴절버스 BRT 마스터', desc:'🌙🌧 야간 폭우 — 18m 굴절버스로 4정류장 BRT 운행 · 커브 굴절 주의', reward:210, xp:340, eq:'bus', busVariant:'bus_art', env:'storm', stops:['bsA0','bsB0','bsB1','bsG2']},
+];
+function findMission(id){ return MISSIONS.find(m=>m.id===id) || TOW_MISSIONS.find(m=>m.id===id) || BUS_MISSIONS.find(m=>m.id===id) || null; }
 function nextMissionAfter(def){
   if(!def) return null;
   const key=missionTabKey(def); const order=MISSION_ORDER[key]||[]; const i=order.indexOf(def.id);
@@ -7440,9 +7541,9 @@ function setupMission(id){
     resetTruck(W.truckSpawnM5.x, W.truckSpawnM5.z, W.truckSpawnM5.h);
   }
   // v3.5 — 견인차 배차: 견인차 출동 위치 · 고장 승용차 현장(도로 위) · 표지 마커 이동
-  if(id==='t1' || id==='t2'){
-    const sp = (id==='t1') ? W.stall1 : W.stall2;
-    const tsp = (id==='t1') ? W.towSpawn : W.towSpawn2;   // v3.6 — 도로 정중앙 출동 대기선(고장 차량 방향)
+  if(id==='t1' || id==='t2' || (M.def && M.def.eq==='tow')){
+    const sp = (id==='t1') ? W.stall1 : ((id==='t2') ? W.stall2 : (TOW_STALLS[M.def.stallKey] || W.stall1));
+    const tsp = (id==='t2') ? W.towSpawn2 : W.towSpawn;   // v3.6 — 도로 정중앙 출동 대기선(고장 차량 방향)
     resetTow(tsp.x, tsp.z, tsp.h);
     resetStalled(sp.x, sp.z, sp.h, true);
     moveStallMarker(sp.x, sp.z);
@@ -7453,14 +7554,16 @@ function setupMission(id){
 /* v3.8 — 탭별 독립 순차 해금: 각 차종 탭의 첫 미션은 다른 탭 클리어와 무관하게 항상 열림,
    같은 탭 안에서 앞 미션을 깨면 다음 미션이 순차적으로 열림 (기존 hf_clear_* 기록 100% 그대로 사용) */
 const MISSION_ORDER={
-  dump:['m1','m2','m8'],                         // 덤프트럭: 1 → 2 → 8
-  trailer:['m3','m4','m5','m6','m7','m9','m10'], // 트레일러·믹서: 3 → 4 → 5 → 6 → 7 → 9 → 10
-  tow:['t1','t2']                                // 견인차: t1 → t2
+  dump:['m1','m2','m8','m11','m12','m13','m14','m15'], // 덤프트럭: 1~8 (v4.7 신규 m11~m15 = 표시 4~8)
+  trailer:['m3','m4','m5','m6','m7','m9','m10'],       // 트레일러·믹서: 1~7
+  tow:['t1','t2','t3','t4','t5','t6','t7'],            // 견인차: 1~7 (v4.7 신규 t3~t7 = 표시 3~7)
+  bus:['b1','b2','b3','b4','b5']                       // v4.7 버스 정식 노선: 1~5
 };
 function missionTabKey(def){
   if(!def) return null;
   if(def.eq==='tow') return 'tow';
   if(def.eq==='dump') return 'dump';
+  if(def.eq==='bus') return 'bus';
   return 'trailer';   // trailer · mixer 는 같은 '트레일러·믹서' 탭
 }
 /* v4.6 — 화면 표시 배차 번호: 탭별 1부터 (내부 id m1·m2·m8·m3…·t1·t2 와 완료 기록 hf_clear_* 는 그대로 유지)
@@ -7468,7 +7571,7 @@ function missionTabKey(def){
 const MISSION_DISPLAY_NO={ m1:1, m2:2, m8:3, m3:1, m4:2, m5:3, m6:4, m7:5, m9:6, m10:7, t1:1, t2:2 };
 function missionNo(def){
   if(!def) return 0;
-  const key=(def.eq==='tow')?'tow':(def.eq==='dump'?'dump':'trailer');
+  const key=missionTabKey(def);
   const order=MISSION_ORDER[key]||[]; const i=order.indexOf(def.id);
   if(i>=0) return i+1;
   const n=MISSION_DISPLAY_NO[def.id]; return n!==undefined?n:def.n;
@@ -7559,12 +7662,33 @@ function startMission(id, opts){
     toast('🚌 '+bsp.name+' 자유 운행 — 핸들·D/R·페달로 도로를 달려 보세요!', 2600);
   } else {
     const def=findMission(id) || MISSIONS[0];
-    game.mission={id:def.id, def, phase:0, round:1, startT:performance.now(), reversed:false, done:false, bonus:0};
+    game.mission={id:def.id, def, phase:0, round:1, startT:performance.now(), reversed:false, done:false, bonus:0, stopT:0};
     if(def.env) applyEnvironment(def.env, true);
-    setupMission(def.id);
-    setActive(def.eq, true);
-    cam.modeReset(def.eq);
-    toast((def.eq==='tow' ? '🚨 긴급 출동 '+missionNo(def)+' — ' : '배차 '+missionNo(def)+' 출발 — ')+ENV_ICON[ENV.mode]+' '+def.title);   // v4.6 — 탭별 표시 번호
+    if(def.eq==='bus'){
+      /* v4.7 — 버스 정식 노선 배차: 해당 버스(마을 7m ~ 18m 굴절)로 출발 · 정류장 링 활성화 */
+      const variant=def.busVariant || vehicleEquipped('bus');
+      game.mission.busVariant=variant;
+      resetRig(W.spawnRig.x, W.spawnRig.z, W.spawnRig.h);
+      resetTruck(W.spawnTruck.x, W.spawnTruck.z, W.spawnTruck.h);
+      resetMixer(W.mixerIdle.x, W.mixerIdle.z, W.mixerIdle.h);
+      resetTow(W.towIdle.x, W.towIdle.z, W.towIdle.h);
+      resetStalled(W.stall1.x, W.stall1.z, W.stall1.h, false);
+      clearCargo(true);
+      crane.active=false; if(crane.group){ scene.remove(crane.group); crane.group=null; }
+      game.cargoCycle=0;
+      showBusModelForDrive(variant);
+      game.active='bus';
+      examSetBusPose(W.busSpawn.x, W.busSpawn.z, W.busSpawn.h);
+      bus.y=groundH(bus.x,bus.z); bus.pitch=terrainPitchAt(bus.x,bus.z,bus.h,3.2);
+      busStopsReset(def);
+      cam.modeReset('bus');
+      toast('🚌 노선 '+missionNo(def)+' 출발 — '+ENV_ICON[ENV.mode]+' '+def.title, 2600);
+    } else {
+      setupMission(def.id);
+      setActive(def.eq, true);
+      cam.modeReset(def.eq);
+      toast((def.eq==='tow' ? '🚨 긴급 출동 '+missionNo(def)+' — ' : '배차 '+missionNo(def)+' 출발 — ')+ENV_ICON[ENV.mode]+' '+def.title);   // v4.6 — 탭별 표시 번호
+    }
   }
   setCamMode(0, true);
   updateHUD(true);
@@ -7593,18 +7717,19 @@ function missionEvent(M, ev, data){
       else { M.phase=0; toast('성토장 밖이었어요! 다시 호퍼에서 상차하세요'); }
     }
   }
-  else if(id==='m2' || id==='m8'){
+  else if(M.def && M.def.rounds){
+    /* v4.7 — 덤프 왕복 미션 범용 (m2·m8·m11~m15): phase 2r = r+1회차 상차 대기 · 2r+1 = 하차 대기 */
+    const total=M.def.rounds|0;
     if(ev==='truckLoaded'){
-      if(M.phase===0) M.phase=1;
-      else if(M.phase===2) M.phase=3;
+      if(M.phase%2===0) M.phase+=1;
     }
     else if(ev==='truckUnloaded'){
-      if(M.phase===1){
-        if(data.inZone){ M.phase=2; M.round=2; toast('1회차 완료! 다시 호퍼로 가서 2회차 상차하세요'); }
-        else { M.phase=0; toast('성토장 밖이었어요! 다시 상차하세요'); }
-      } else if(M.phase===3){
-        if(data.inZone) completeMission();
-        else { M.phase=2; toast('성토장 밖이었어요! 다시 상차하세요'); }
+      if(M.phase%2===1){
+        if(data.inZone){
+          const r=Math.floor(M.phase/2)+1;
+          if(r>=total) completeMission();
+          else { M.phase+=1; M.round=r+1; toast(r+'회차 완료! 다시 호퍼로 가서 '+(r+1)+'회차 상차하세요'); }
+        } else { M.phase-=1; toast('성토장 밖이었어요! 다시 상차하세요'); }
       }
     }
   }
@@ -7625,7 +7750,7 @@ function missionEvent(M, ev, data){
     else if(ev==='mixerPoured' && M.phase===1){ completeMission(); }
     else if(ev==='mixerPoured' && M.phase===0){ completeMission(); }
   }
-  else if(id==='t1' || id==='t2'){
+  else if(M.def && M.def.eq==='tow'){
     if(ev==='towHooked' && M.phase===0){ M.phase=1; toast('견인 중! 정비소 패드로 이동하세요 🚨', 2400); }
     else if(ev==='towReleased'){
       const inPad = dist(towTruck.x, towTruck.z, W.repair.x, W.repair.z) < W.repair.r;
@@ -7649,10 +7774,29 @@ function missionTick(dt){
   const M=game.mission;
   if(!M || M.id==='sandbox' || M.id==='sandboxTow' || M.id==='sandboxBus' || M.done) return;
   const id=M.id;
-  if(id==='t1' || id==='t2'){
+  if(M.def && M.def.eq==='tow'){
     const tw=towTruck;
     if(M.phase===1 && tw.hooked && dist(tw.x, tw.z, W.repair.x, W.repair.z) < W.repair.r && Math.abs(tw.v)<0.6){
       M.phase=2; toast('정비소 도착! [언더리프트 내리기] → [차량 체결 해제]로 하차 완료하세요', 2800);
+    }
+    return;
+  }
+  if(M.def && M.def.eq==='bus'){
+    /* v4.7 — 버스 노선: 정류장 원 안 정차(2km/h 이하 = |v|<0.56 m/s) 2초 유지 → 승하차 완료 */
+    const def=M.def; const seq=(def.stops||[]).concat(def.finish?[def.finish]:[]);
+    const key=seq[Math.min(M.phase, seq.length-1)]; const st=BUS_STOPS[key];
+    if(st){
+      const d=dist(bus.x,bus.z,st.x,st.z);
+      const stopped=(d < BUSSTOP.R && Math.abs(bus.v) < 0.56);
+      if(stopped) M.stopT=(M.stopT||0)+dt; else M.stopT=0;
+      if(M.stopT>=2.0){
+        M.stopT=0;
+        M.phase++;
+        if(M.phase>=seq.length){ sound.fanfare(); completeMission(); return; }
+        sound.okBeep();
+        toast('🚏 승하차 완료 — '+st.name+' · 다음 정류장으로 출발!', 2200);
+        updateHUD(true);
+      }
     }
     return;
   }
@@ -7702,10 +7846,11 @@ function completeMission(){
   { const tag=document.querySelector('#banner .bn-tag'); if(tag) tag.textContent='MISSION COMPLETE'; }
   $('bnTitle').textContent=def.title+' 완료!';
   const isTowDef = TOW_MISSIONS.indexOf(def)>=0;
-  $('bnSub').textContent=(isTowDef ? ('견인 미션 '+missionNo(def)+' / '+TOW_MISSIONS.length+' 완료') : ('배차 '+missionNo(def)+' / '+MISSIONS.length+' 완료'))+' · 소요 시간 '+fmtTime(elapsed)+(isBest?' · 최단 기록!':'');
+  const isBusDef = BUS_MISSIONS.indexOf(def)>=0;
+  $('bnSub').textContent=(isBusDef ? ('버스 노선 '+missionNo(def)+' / '+BUS_MISSIONS.length+' 완료') : (isTowDef ? ('견인 미션 '+missionNo(def)+' / '+TOW_MISSIONS.length+' 완료') : ('배차 '+missionNo(def)+' / '+MISSIONS.length+' 완료')))+' · 소요 시간 '+fmtTime(elapsed)+(isBest?' · 최단 기록!':'');
   if(isBest) lines+=`<div class="bn-line"><span>🏆 ${isTowDef?('견인 '+missionNo(def)):('배차 '+missionNo(def))} 최단 기록</span><b>${fmtTime(elapsed)}</b></div>`;
   $('bnLines').innerHTML=lines;
-  $('bnStars').textContent = ((def.id==='m2' || def.id==='m9') && !bonus) ? '★★☆' : '★★★';
+  $('bnStars').textContent = (def.bonus && !bonus) ? '★★☆' : '★★★';
   if(typeof renderRecords==='function' && !$('records').hidden) renderRecords();
   const btns=$('bnBtns'); btns.innerHTML='';
   const next=nextMissionAfter(def);
@@ -8160,6 +8305,39 @@ function missionInfo(){
       prog:0, markers:[]};
   }
   const pct=Math.round(clamp(truck.loadProg,0,1)*100);
+  if(M.def && M.def.eq==='bus'){
+    const def=M.def; const seq=(def.stops||[]).concat(def.finish?[def.finish]:[]);
+    const key=seq[Math.min(M.phase, seq.length-1)]; const st=BUS_STOPS[key]||{name:'정류장'};
+    const near=dist(bus.x,bus.z,st.x||0,st.z||0);
+    const isFin=(def.finish && M.phase>=def.stops.length);
+    const chg=M.stopT>0 ? (' · 정차 중… 승하차 '+Math.round(clamp(M.stopT/2,0,1)*100)+'%') : '';
+    return {tag:(M.def.tag||('노선 '+missionNo(def))), title:M.def.title,
+      steps:(M.phase+1)+'/'+seq.length+' '+(isFin?'회차지':'정류장')+' '+st.name+' — 링 안 정차(2km/h 이하·2초) · '+Math.round(near)+'m'+chg,
+      prog: clamp((M.phase + clamp((M.stopT||0)/2,0,1))/seq.length, 0, 1), markers:[]};
+  }
+  if(M.def && M.def.rounds){
+    const def=M.def; const total=def.rounds|0; const r=Math.floor(M.phase/2)+1;
+    const loaded=(M.phase%2===1);
+    const el=(performance.now()-M.startT)/1000;
+    let s;
+    if(!loaded) s='① '+r+'회차: 토사 호퍼 아래에 정차해 상차';
+    else s='② '+r+'회차: 성토장에서 [적재함 들기]로 하차'+(r>=total?'하면 완료!':'');
+    const sub= loaded ? (truck.bedAngle>0.4&&truck.cargo>0? (1-truck.cargo/3):0) : (truck.loading? truck.loadProg:0);
+    return {tag:(def.tag||('배차 '+missionNo(def))), title:def.title, steps:s+' ('+r+'/'+total+'회차) · ⏱ '+fmtTime(el), prog: clamp((M.phase+sub)/(total*2),0,1), markers: loaded?['unload']:['hopper']};
+  }
+  if(M.def && M.def.eq==='tow'){
+    const title=(M.def&&(M.def.hud||M.def.title))||'견인 긴급 출동', tag=(M.def&&M.def.tag)||'견인';
+    if(M.phase===0){
+      const near = Math.hypot(towTruck.x-stalled.x, towTruck.z-stalled.z) < 18;
+      const bc = (M.def.beaconReq && !towTruck.beacon) ? ' · 🚨 경광등 ON 필요' : '';
+      return {tag, title,
+        steps: near ? ('② 고장 차량 정면으로 후진 접근 → [언더리프트 내리기] → [차량 체결]'+bc)
+                    : ('① 고장 차량 현장으로 출동 — 도로 위 고장 승용차(비상등 점멸)로 이동'+bc),
+        prog: near?0.25:0.08, markers:['stall']};
+    }
+    if(M.phase===1) return {tag, title, steps:'③ 정비소 패드로 견인 이동 — 도착 후 [언더리프트 내리기] → [차량 체결 해제]', prog:0.55, markers:['repair']};
+    return {tag, title, steps:'④ 정비소 도착! [언더리프트 내리기] → [차량 체결 해제]로 하차 완료', prog:0.85, markers:['repair']};
+  }
   switch(M.id){
     case 'm1': {
       if(M.phase===0) return {tag:'배차 1', title:'토사 상차·운반',
@@ -8237,19 +8415,6 @@ function missionInfo(){
       if(M.phase===1) return {tag:'배차 10', title:'폭우 종합 마스터 배차', steps: truck.snap? '② 덤프 정렬·결박 중…' : '② 데크 중앙에 정차 후 [덤프 고정]으로 결박하세요', prog:0.25, markers:['ramp']};
       if(M.phase===2) return {tag:'배차 10', title:'폭우 종합 마스터 배차', steps:'③ 트레일러로 납품 구역까지 이송하세요', prog:0.5, markers:['delivery']};
       return {tag:'배차 10', title:'폭우 종합 마스터 배차', steps:'④ [덤프 고정 해제] → [램프 내리기] → 덤프트럭으로 후진 하차', prog:0.8, markers:['delivery']};
-    }
-    case 't1': case 't2': {
-      const title=(M.def&&(M.def.hud||M.def.title))||'견인 긴급 출동', tag=(M.def&&M.def.tag)||'견인';
-      if(M.phase===0){
-        const near = Math.hypot(towTruck.x-stalled.x, towTruck.z-stalled.z) < 18;
-        const bc = (M.id==='t2' && !towTruck.beacon) ? ' · 🚨 경광등 ON 필요' : '';
-        return {tag, title,
-          steps: near ? ('② 고장 차량 정면으로 후진 접근 → [언더리프트 내리기] → [차량 체결]'+bc)
-                      : ('① 고장 차량 현장으로 출동 — 도로 위 고장 승용차(비상등 점멸)로 이동'+bc),
-          prog: near?0.25:0.08, markers:['stall']};
-      }
-      if(M.phase===1) return {tag, title, steps:'③ 정비소 패드로 견인 이동 — 도착 후 [언더리프트 내리기] → [차량 체결 해제]', prog:0.55, markers:['repair']};
-      return {tag, title, steps:'④ 정비소 도착! [언더리프트 내리기] → [차량 체결 해제]로 하차 완료', prog:0.85, markers:['repair']};
     }
   }
   return {tag:'중장비', title:'핸들 마스터 3D', steps:'', prog:0, markers:[]};
@@ -8669,13 +8834,15 @@ function updateStatsUI(){
   $('setSound').textContent=game.sound?'켜짐':'꺼짐';
   $('setSound').classList.toggle('off', !game.sound);
   const sv=$('setVibrate'); if(sv){ sv.textContent=game.vibrate?'켜짐':'꺼짐'; sv.classList.toggle('off', !game.vibrate); }
-  const clearedN=Object.keys(game.cleared).filter(k=>/^m\d+$/.test(k) && game.cleared[k]).length;
+  const allDefs=MISSIONS.concat(TOW_MISSIONS, BUS_MISSIONS);
+  const clearedN=allDefs.filter(d=>game.cleared[d.id]).length;
   $('setStats').innerHTML=
     `<span class="stat-pill">₩ 누적 수입 ${game.money}만원</span>`+
     `<span class="stat-pill">Lv.${lv} · XP ${game.xp}</span>`+
-    `<span class="stat-pill">완료한 미션 ${clearedN}/10</span>`;
+    `<span class="stat-pill">완료한 미션 ${clearedN}/${allDefs.length}</span>`;
   const sr=$('setRearCam'); if(sr){ sr.textContent=game.rearCam?'켜짐':'꺼짐'; sr.classList.toggle('off', !game.rearCam); }
   const sm=$('setMirrors'); if(sm){ sm.textContent=game.mirrors?'켜짐':'꺼짐'; sm.classList.toggle('off', !game.mirrors); }
+  const sg=$('setGuide'); if(sg){ sg.textContent=game.guide?'켜짐':'꺼짐'; sg.classList.toggle('off', !game.guide); }
   const bm=$('btnMirrors'); if(bm){ bm.classList.toggle('on', !!game.mirrors); bm.setAttribute('aria-pressed', game.mirrors?'true':'false'); }
   document.body.classList.toggle('mirrors-off', !game.mirrors);
   if(typeof updateDriverChips==='function') updateDriverChips();
@@ -8803,7 +8970,7 @@ function renderRecords(){
     `<span class="stat-pill">🪪 최고 면허 ${R.bestExam?R.bestExam+'점':'—'}</span>`+
     `<span class="stat-pill">총 완주 ${game.records.runs||0}회 · 연속 ${game.records.streak||0}회</span>`;
   let bh='';
-  for(const def of MISSIONS.concat(TOW_MISSIONS)){
+  for(const def of MISSIONS.concat(TOW_MISSIONS, BUS_MISSIONS)){
     const t=game.records.best[def.id];
     const cleared=!!game.cleared[def.id];
     bh+=`<div class="rec-best-row ${cleared?'':'locked'}">`+
@@ -8911,7 +9078,7 @@ function missionCardHtml(def){
       </div>
       <div class="mc-side">
         <span class="mc-reward">+${def.reward}만${def.bonus?'+'+def.bonus:''}</span>
-        <span class="mc-tag">${cleared?'완료 ✓':(unlocked?((ENV_ICON[def.env||'day'])+' '+(def.eq==='dump'?'덤프트럭':(def.eq==='mixer'?'레미콘':(def.eq==='tow'?'견인차':'트레일러')))):'잠김 🔒')}</span>
+        <span class="mc-tag">${cleared?'완료 ✓':(unlocked?((ENV_ICON[def.env||'day'])+' '+(def.eq==='dump'?'덤프트럭':(def.eq==='mixer'?'레미콘':(def.eq==='tow'?'견인차':(def.eq==='bus'?'버스 노선':'트레일러'))))):'잠김 🔒')}</span>
       </div>
     </button>`;
 }
@@ -8964,6 +9131,9 @@ function renderMissions(){
   TOW_MISSIONS.forEach((def)=>{ tHtml+=missionCardHtml(def); });
   const towBox=$('missionListTow'); if(towBox) towBox.innerHTML=tHtml;
   const sbT=$('sandboxListTow'); if(sbT) sbT.innerHTML=sandboxCardHtml('sandboxTow');
+  // v4.7 — 🚌 버스 정식 노선 미션 1~5 (자유 운행 카드 위에 표시)
+  let bHtml=''; BUS_MISSIONS.forEach((def)=>{ bHtml+=missionCardHtml(def); });
+  const busBox=$('missionListBus'); if(busBox) busBox.innerHTML=bHtml;
   const sbB=$('sandboxListBus'); if(sbB) sbB.innerHTML=sandboxCardHtml('sandboxBus');   // v4.5 — 버스 자유 운행
 }
 /* ============================================================
@@ -9736,7 +9906,21 @@ function switchTab(tab, silent){
 
 /* ---------- v3.0 — 업데이트 내역 탭 ---------- */
 const UPDATES=[
-  {v:'v4.6', date:'2026-12-31', now:true, title:'🪪 면허시험 7종 QA 총수정(굴절 Z 5.1m · 방향전환 T 출구 개방 · 대형견인 차고 4.0m · 출발 정렬) · 🏍️ 2종 소형 오토바이 라이더·T자 핸들바(후진 없음) · 토사 상차 호퍼 자동 투명 · 배차 번호 1부터',
+  {v:'v4.7', date:'2026-12-31', now:true, title:'🪪 면허 공식 포인트 3D 화살표 + 반투명 핸들·페달 가이드 · 🏍️ 2종 소형 전용 규격 코스 분리(별표 23) · 🚌 버스 노선 배차 5개(+ 덤프 5·견인 5 = 미션 15개 추가) · 🚨 비상등 램프 점멸 · 좌/우 cm 거리 수정',
+   items:[
+    '면허시험 7종 공식 가이드: 현재 단계의 공식 포인트(꺾고/세우고/직진할 정확한 지점)에 반투명 3D 쉐브론 화살표 3개가 맥동하며 흐르고 지나가면 다음 포인트로 이동(전진 시안 · 후진/정차 앰버 · 정지 지점 로즈) — 항상 바닥 평면 위에만 표시(차량 중앙 박스 0)',
+    '핸들 위 반투명 조작 가이드(원형 핸들 + 2종 소형 T자 핸들바): 지금 돌려야 하는 방향의 회전 화살표(왼쪽/오른쪽/12시 직진 · 끝까지)와 짧은 칩(← 좌측 끝까지 / → 우측 끝까지 / ↑ 12시 직진 / ← 부드럽게 등) · 엑셀·스로틀·브레이크 가장자리 반투명 펄스 + 짧은 글씨(살짝/정지/3초 유지/풀기/2초 유지 등) · 모두 pointer-events:none + –hud-alpha 투명도 연동',
+    '설정에 "🪪 공식 가이드 화살표" ON/OFF 토글 추가(기본 ON · hf_guide 저장 · 끄면 바닥 화살표·핸들/페달 가이드 모두 숨김 — 기존 조작 하이라이트 링은 유지)',
+    '2종 소형(오토바이) 전용 공식 규격 코스 분리(도로교통법 시행규칙 별표 23 · 2026-02-24 개정 · 1종 대형/구난/소형견인 공용 코스는 그대로): 굴절 Z(폭 1.2m · 모퉁이 사이 10.0m · 출입구 쪽 3.0m · 모퉁이 반경 1.0m) · 곡선 S(폭 1.0m · 반경 6.0m · 외측 원주 3/8 = 135°) · 좁은길 평균대(폭 0.4m · 높이 0.05m · 길이 15.0m · 경사부 0.4m 콘크리트 구조물) · 연속진로전환 슬라럼(폭 3.0m · 교통콘 5개 간격 4.5m · 높이 0.55m · 길이 27.0m) — 3D 노란선·흰 확인선·시안 30cm 기준선·연장 기준선·EX_CONTACTS 판정선·nav 유도 경로 1:1 일치',
+    '2종 소형 굴절 Z 폭: 공식 1.0m를 250cc 오토바이 최소회전반경(약 2.35m · 앞바퀴 외측 오프셋 포함)으로 모의주행 실측한 결과 좌우 여유 창이 2mm 수준으로 사실상 통과 불가 → 최소한으로 1.2m로 확대(모의주행 100점 통과 · 최소 여유 0.188m). 모퉁이 사이 10.0m·출입구 쪽 3.0m·모퉁이 반경 1.0m·폭 외 나머지 규격은 공식 그대로',
+    '신규 배차 미션 15개(기존 내부 id·완료 기록 hf_clear_* 그대로, 탭 표시 번호만 이어짐 · 전체 27개): 덤프트럭 4~8 골재 급경사 운반(+95만) · 야간 자갈 연속 덤핑(+115만) · 우천 진흙 현장 납품(+130만) · 초대형 채석장 토사 수송(+165만) · 폭우 마스터 덤프 3연속(+220만) / 견인차 3~7 교차로 정차 차량 긴급 구난(+110만) · 야간 고장 차량 안전 견인(+135만) · 우천 갓길 추돌차 구난(+155만) · 대형 상용차 중량 견인(+185만) · 폭우 야간 마스터 구난(+240만) / 🚌 버스 정식 노선 5개(1번부터 순차 해금) 마을버스 순환 노선(+60만) · 시내버스 급행 정차(+85만) · 야간 광역 리무진 운행(+115만) · 우천 2층 광역버스 특급(+145만) · 18m 굴절버스 BRT 마스터(+210만)',
+    '버스 노선 미션: 🚌 버스 탭에 노선 카드 1~5 + 자유 운행 카드 · 도로 위 정류장 3D 링(반경 4.8m · 활성 시안 맥동 · 완료 초록) · 링 안에 2km/h 이하로 2초 정차하면 승하차 완료 토스트 후 다음 정류장으로(도로 추종 유도 화살표 · Dijkstra 경로 재사용) · 각 노선 전용 버스(마을 7m·시내 9m·광역 12m·2층 13m·18m 굴절) · 완료 시 hf_clear_b1~b5·hf_best_* 저장',
+    '비상등 ON 시 전 차종(승용차·1톤·오토바이·버스 7종·덤프 11종·트레일러 7종·믹서 2종·견인차 6종) 앞·뒤 양쪽 주황(#ff9f0a) 램프가 0.5초 간격으로 점멸 + 오렌지 글로우 · 트레일러·피견인차 후미 램프도 같은 리듬으로 동기화 · 운전석 계기판 "◄►비상" 아이콘 주황/초록 점멸 · WebAudio 똑딱-똑딱 릴레이음',
+    '2종 보통·1종 보통 좌/우 cm 거리 수정: 각 방향(좌/우)은 차량 바깥 타이어에서 그 바깥쪽에 실제로 있는 코스 노란 실선까지만 측정(반대쪽 선이 더 가까울 때 좌/우가 뒤바뀌거나 선 끝점에 걸려 360cm·1259cm 같은 엉뚱한 값이 나오던 문제) + 도로·경사로 진입로 기준선 연장 → 출발 208cm / 경사로 158cm / 직각주차 우 30cm ✓ 로 실측 확인 · 2종 보통(승용차)·1종 보통(1톤)의 불필요한 리타더 0 버튼 숨김',
+    'v4.6 눈검수 마감: 728×656 폴드 펼침에서 우측 미러 ↔ eqBar(트레일러/믹서 버튼) 겹침 0(빈 구간 탐색 + 왼쪽 살짝 비켜 도킹 · 3개 뷰포트 겹침 0 실측) · 3인칭 미러 리그/차량 변경 첫 프레임에 좌우 미러를 모두 그려 초기 검은 캔버스 제거 + 미러 화면 밝기 +14% 보정(호퍼 옆 덤프 좌측 미러 정상 렌더 확인)',
+    '회귀 0: 기존 localStorage(hf_*)·저장소 URL·v4.6 기능 유지 · 버전 표시 hf-4.7.0',
+   ]},
+  {v:'v4.6', date:'2026-12-31', now:false, title:'🪪 면허시험 7종 QA 총수정(굴절 Z 5.1m · 방향전환 T 출구 개방 · 대형견인 차고 4.0m · 출발 정렬) · 🏍️ 2종 소형 오토바이 라이더·T자 핸들바(후진 없음) · 토사 상차 호퍼 자동 투명 · 배차 번호 1부터',
    items:[
     '면허시험 7종 QA 실측 결과 반영 — 굴절 Z(1종 대형·구난차·소형견인차·2종 소형) 폭 4.7m → 5.1m(모퉁이 15m·출입구 6m 유지): 3D 노란선·검지선 EX_CONTACTS·출발선·시안 30cm 기준선·연장 10m 기준선이 1:1 일치 · 1종 구난차 굴절 Z가 정상 회전으로 100점 합격(개선 전 80점·2감점) · 1종 대형 굴절 Z도 여유 통과(기준선 30cm 정렬 유지)',
     '굴절 Z 코칭·팁을 실제 0감점 요령으로 정정: "코너 3m 전부터 핸들을 부드럽게 감기 시작" (우측 선에 붙은 채 급히 꺾으면 대형버스 뒷바퀴가 바깥 선으로 스윙) · "반경 1.5m" 표기 삭제(직각 코너)',
@@ -9747,7 +9931,7 @@ const UPDATES=[
     '토사 상차 호퍼 시야 해결: 카메라가 호퍼 구조물 뒤/아래이거나 차량이 호퍼 아래·근처(8.2m 이내)에 있으면 호퍼 파란 철골·깔때기·게이트만 자동 반투명(opacity 0.14, 벗어나면 복원 · 드론뷰 제외) → 덤프트럭과 흙 떨어지는 장면이 훤히 보임',
     '우측 비상등 ↔ 덤프 버튼 겹침 제거: 넓고 낮은 화면(폴드 펼침 728×656 등)에서 우측 보조 패드를 가로 1줄로 압축 → 18px 간격(최소 6px 이상)',
     '배차 탭별 표시 번호 1부터 통일(내부 id·완료 기록 hf_clear_* 그대로): 덤프트럭 1·2·3 / 트레일러·믹서 1~7 / 견인차 1·2 — 미션 카드·HUD 배차 태그·출발 토스트·완료 배너·기록표 숫자 통일',
-    '회귀 0: 기존 localStorage(hf_*)·저장소 URL·v4.5 기능(버스 7종·18m 굴절버스·5m/10s 순위 자동 등록·HYUN 로고·30cm 출발 연장선·덤프 11/트레일러 7/렉카 6·차고·상점 7개 서브탭·화면 밝기·미러·바퀴 접지면 판정) 유지 · 버전 표시 hf-4.6.0',
+    '회귀 0: 기존 localStorage(hf_*)·저장소 URL·v4.5 기능(버스 7종·18m 굴절버스·5m/10s 순위 자동 등록·HYUN 로고·30cm 출발 연장선·덤프 11/트레일러 7/렉카 6·차고·상점 7개 서브탭·화면 밝기·미러·바퀴 접지면 판정) 유지 · 버전 표시 hf-4.7.0',
    ]},
   {v:'v4.5', date:'2026-12-31', now:false, title:'🚌 버스 7종(마을 7m ~ 2층 13m ~ 18m 굴절버스) · 버스 자유 운행 시승 · 🏆 5m만 움직여도 순위·기록 자동 등록 · 타이어 판정 3D 실측 일치',
    items:[
@@ -11106,19 +11290,50 @@ function layoutMirrorDock(){
     const gx0=el.offsetLeft, gx1=gx0+w;
     const xo=(b)=>!!b && b.right>gx0+1 && b.left<gx1-1;
     let stackB=0; for(const id of it.top){ const b=blk[id]; if(xo(b)) stackB=Math.max(stackB, b.bottom); }
-    let limit=vh-4;
-    for(const id of ['actions','eqBar','drivePad','wheel','cockpitDash']){ const b=blk[id]; if(xo(b) && b.top>=it.def) limit=Math.min(limit, b.top-4); }
-    let top=Math.max(it.def, Math.ceil(stackB)+6), k=1;
-    if(top+h>limit){
-      const up=limit-h;
-      if(up>=Math.ceil(stackB)+6 && up<top) top=up;
-      else if(it.scale) k=Math.max(0.5, Math.min(1, (limit-top)/h));
+    const top0=Math.max(it.def, Math.ceil(stackB)+6);
+    /* v4.7 — 겹침 보정: 기본 위치(it.def)보다 위에서 시작해도 미러 가로 영역을 침범하는 아래쪽 조작부(eqBar·drivePad·actions·wheel)를
+       모두 장애물로 수집(기존: b.top>=it.def 인 것만 → 728×656 폴드 펼침에서 우측 미러가 eqBar와 겹쳤음) 후,
+       빈 구간을 순서대로 탐색해 들어가는 첫 구간에 도킹(필요하면 최소 축소) */
+    const obs=[];
+    for(const id of ['actions','eqBar','drivePad','wheel','cockpitDash']){ const b=blk[id]; if(b && xo(b) && b.bottom>top0-2) obs.push({top:b.top, bottom:b.bottom}); }
+    obs.sort((x,y)=>x.top-y.top);
+    const floorT=Math.ceil(stackB)+6;
+    const gaps=[]; let cur=floorT;
+    for(const o of obs){ if(o.top-4>cur) gaps.push([cur, o.top-4]); cur=Math.max(cur, o.bottom+4); }
+    if(vh-4>cur) gaps.push([cur, vh-4]);
+    let top=top0, k=1, shift=0, picked=null;
+    /* 후보 구간(위쪽 HUD 스택 아래 ~ 장애물 사이 빈 틈) 중 기본 위치(top0)에 가장 가깝게 들어가는 구간 선택 */
+    for(const gg of gaps){
+      const a=gg[0], b=gg[1], av=b-a;
+      if(av>=h){ const tc=Math.min(Math.max(top0, a), b-h); const cost=Math.abs(tc-top0); if(!picked || cost<picked.cost) picked={top:tc, k:1, cost}; }
+      else if(av>=h*0.8){ const cost=Math.abs(a-top0)+(h-av); if(!picked || cost<picked.cost) picked={top:a, k:av/h, cost}; }
     }
-    if(it.slot.t!==top || it.slot.k!==k){
-      it.slot.t=top; it.slot.k=k;
+    if(picked){ top=picked.top; k=picked.k; }
+    else {
+      /* 3순위: 같은 높이(top0)에서 왼쪽으로 살짝 비켜서 겹침 회피 (예: 728×656 폴드 펼침 — 우측 미러 ↔ eqBar) */
+      const bl=[];
+      for(const id of ['topBtns','gaugeBox','examBoard','techPad','missionCard','exTip','rearCam','actions','eqBar','drivePad','wheel','cockpitDash']){ const bb2=blk[id]; if(bb2) bl.push(bb2); }
+      const hit=(l,r,t,b2)=>bl.some(bb2=>bb2.right>l-3 && bb2.left<r+3 && bb2.bottom>t-3 && bb2.top<b2+3);
+      const minLeft=Math.round(vw*0.34);
+      const maxShift=Math.min(Math.round(vw*0.28), gx0-minLeft);
+      let sd=-1;
+      for(let dlt=0; dlt<=maxShift; dlt+=8){ if(!hit(gx0-dlt, gx1-dlt, top0, top0+h)){ sd=dlt; break; } }
+      if(sd>0){ top=top0; k=1; shift=sd; }
+      else {
+        let best=null;
+        for(const gg of gaps){ const av=gg[1]-gg[0]; if(av>=h*0.6){ const cost=Math.abs(gg[0]-top0); if(!best || cost<best.cost) best={top:gg[0], k:Math.min(1, av/h), cost}; } }
+        if(best){ top=best.top; k=best.k; }
+        else { const lim=obs.length?Math.min(vh-4, obs[0].top-4):(vh-4); top=top0; k=Math.max(0.5, Math.min(1, (lim-top0)/h)); }
+      }
+    }
+    top=Math.round(top); if(k>0.995) k=1;
+    const old=it.slot;
+    if(old.t!==top || old.k!==k || (old.x||0)!==shift){
+      it.slot.t=top; it.slot.k=k; it.slot.x=shift;
       el.style.top=top+'px';
-      el.style.transform=k<0.999?('scale('+k.toFixed(3)+')'):'';
-      el.style.transformOrigin=k<0.999?(it.rightOrigin?'top right':'top left'):'';
+      const tr=(shift?('translateX(-'+shift+'px) '):'')+(k<0.999?('scale('+k.toFixed(3)+')'):'');
+      el.style.transform=tr;
+      el.style.transformOrigin=(shift||k<0.999)?(it.rightOrigin?'top right':'top left'):'';
     }
   }
 }
@@ -11142,21 +11357,26 @@ function renderSideMirrors(){
   MIR.every=every;                                   // 저사양(30fps 미만)에서는 렌더 간격 확대
   const vw=window.innerWidth, vh=window.innerHeight;
   if(sideOn && (MIR.tick % every)===0){
-    const left=(((MIR.tick/every)|0)&1)===0;
     const mr=mirRoot(); if(mr && mr.root){
-      MIR.rig=mr.name;
+      /* v4.7 — 미러 리그/차량/단계가 바뀐 첫 프레임에는 좌우를 모두 그려 초기 검은 캔버스(미 blit) 프레임 제거 */
+      const actKey=(game.active||'')+'|'+(EXAM.mode||'')+'|'+(EXAM.stageIdx||0)+'|'+(game.mission?game.mission.id:'')+'|'+mr.name;
+      const rigChanged=(MIR.rig!==mr.name) || (MIR.actKey!==actKey);
+      MIR.rig=mr.name; MIR.actKey=actKey;
       const ids=cockpitOn ? [['L','cpMirL',false],['LW','cpMirLW',true],['R','cpMirR',false],['RW','cpMirRW',true]]
                           : [['L','tpMirL',false],['LW','tpMirLW',true],['R','tpMirR',false],['RW','tpMirRW',true]];
-      const list=left?[ids[0],ids[1]]:[ids[2],ids[3]];
-      for(const [key,id,wide] of list){
-        const box=$(id); if(!box) continue;
-        const r=box.getBoundingClientRect();
-        if(r.width<2 || r.height<2) continue;
-        mirPlace(mirCams[key], mr.root, left?-1:1, mr.rig, wide, r.width, r.height);
-        mirBlit(box, mirCams[key], vw, vh, r);
-        MIR.frames++;
-        MIR.side=left?'L':'R';
-        MIR.last={key, wide, t:Math.round(performance.now()), rect:{l:Math.round(r.left), t:Math.round(r.top), w:Math.round(r.width), h:Math.round(r.height)}};
+      const sides = rigChanged ? [true,false] : [(((MIR.tick/every)|0)&1)===0];
+      for(const left of sides){
+        const list=left?[ids[0],ids[1]]:[ids[2],ids[3]];
+        for(const [key,id,wide] of list){
+          const box=$(id); if(!box) continue;
+          const r=box.getBoundingClientRect();
+          if(r.width<2 || r.height<2) continue;
+          mirPlace(mirCams[key], mr.root, left?-1:1, mr.rig, wide, r.width, r.height);
+          mirBlit(box, mirCams[key], vw, vh, r);
+          MIR.frames++;
+          MIR.side=left?'L':'R';
+          MIR.last={key, wide, t:Math.round(performance.now()), rect:{l:Math.round(r.left), t:Math.round(r.top), w:Math.round(r.width), h:Math.round(r.height)}};
+        }
       }
     }
   }
@@ -11266,13 +11486,14 @@ const EXAM_DEFS={
 };
 
 /* ---------- 공식 규격 코스 정의 (1 unit = 1m) ---------- */
-function sProgress(pt){
-  const cx=COU.s.cx, cz=COU.s.cz;
+function sProgressAt(pt, c){
+  const cx=c.cx, cz=c.cz;
   let a=Math.atan2(pt.z-cz, pt.x-cx);
   if(a < Math.PI-0.05 && pt.x < cx){ a = Math.PI; }
   if(a < Math.PI) a += TAU;
   return (a - Math.PI) / (Math.PI*0.75);
 }
+function sProgress(pt){ return sProgressAt(pt, COU.s); }
 function holdTimer(cond, secs, dt){
   if(cond) EXAM.phaseT += dt; else EXAM.phaseT = 0;
   return EXAM.phaseT >= secs;
@@ -11387,23 +11608,48 @@ COU.c2accel={ key:'c2accel', short:'가속구간', title:'가속구간 · 종료
     {msg:'가속구간 — 엑셀로 30km/h 이상까지 가속하세요!', beep:false, doneMsg:'가속 확인! 이제 종료선에서 정지하세요', check:(V)=> V.v >= 8.4},
     {msg:'종료선 — 뒷바퀴까지 완전히 통과 후 정지!', beep:true, doneMsg:'뒷바퀴 통과 확인! 장내기능 통과 ✓', check:(V)=> V.rearAxle.x >= 44 && Math.abs(V.v)<0.4},
   ]};
-COU.mz=Object.assign({}, COU.z, {key:'mz', short:'굴절 Z', title:'굴절코스 (Z) — 오토바이', geom:'z'});
-COU.ms=Object.assign({}, COU.s, {key:'ms', short:'곡선 S', title:'곡선코스 (S) — 오토바이', geom:'s'});
-COU.mtray={ key:'mtray', short:'좁은 길', title:'좁은 길 (폭 30cm 평균대)', timeSmall:120, penSmall:10, geom:'moto',
-  spec:'폭 0.30m · 길이 12m 평균대 직진 (가장자리 선 접촉 -10점)',
+/* ============================================================
+   v4.7 — 2종 소형(오토바이) 전용 공식 규격 코스 (도로교통법 시행규칙 별표 23 · 2026-02-24 개정)
+   · 1종 대형 / 1종 구난차 / 소형견인차가 쓰는 공용 코스(z·s)와 완전히 분리 — 3D 노란선·출발선·30cm 기준선·EX_CONTACTS·nav 1:1 일치
+   · 굴절 Z : 폭 1.2m(공식 1.0m → 250cc 오토바이 최소회전반경 2.3m로는 도저히 통과 불가하여 최소 확대) · 모퉁이 사이 10.0m · 출입구 쪽 3.0m · 모퉁이 반경 1.0m
+   · 곡선 S : 폭 1.0m · 반경 6.0m(진입·출구 동일) · 외측 원주 3/8(135°)
+   · 좁은길 : 폭 0.4m · 높이 0.05m · 길이 15.0m · 경사부 0.4m (콘크리트 구조물)
+   · 슬라럼 : 폭 3.0m · 교통콘 5개(간격 4.5m · 높이 0.55m) · 길이 27.0m
+============================================================ */
+const MOTO_Z={ xmc:33, z1:266, z3:256, w:1.2, rf:1.0, x0:30, x1:41, xLine:40.5 };
+COU.mz={ key:'mz', short:'굴절 Z', title:'굴절코스 (Z) — 2종 소형 전용', timeSmall:180, penSmall:10,
+  spec:'폭 1.2m · 모퉁이 사이 10.0m · 출입구 쪽 3.0m · 모퉁이 반경 1.0m',
   phases:[
-    {msg:'평균대 진입 — 폭 30cm 좁은 길 중앙으로 직진!', beep:false, doneMsg:'평균대 위! 핸들 미세 조정으로 직진 유지', check:(V)=> V.front.x >= 22},
-    {msg:'평균대 통과 — 뒷바퀴까지 완전히 벗어날 때까지 직진!', beep:true, doneMsg:'좁은 길 통과 ✓', check:(V)=> V.rearAxle.x >= 34.6},
+    {msg:'출발 — 우측 노란선 30cm 유지하며 직진 진입', beep:false, doneMsg:'제1굴절 진입!', check:(V)=> V.front.x >= 32.0},
+    {msg:'제1굴절 — 코너 전부터 핸들바를 왼쪽으로 부드럽게 감기 시작해 끝까지!', beep:false, doneMsg:'좋아요 — 직선 10m!', check:(V)=> V.mid.z <= 265.2},
+    {msg:'직선 10m — 차체 정렬 유지', beep:false, doneMsg:'제2굴절 진입!', check:(V)=> V.mid.z <= 259.0},
+    {msg:'제2굴절 — 코너 전부터 핸들바를 오른쪽으로 부드럽게 감기 시작해 탈출!', beep:false, doneMsg:'출구 확인선 — 뒷바퀴까지 통과 후 정지!', check:(V)=> V.mid.x >= 33.7},
+    {msg:'출구 확인선 — 뒷바퀴까지 완전히 통과 후 정지!', beep:true, doneMsg:'뒷바퀴 통과 확인! 굴절코스 통과 ✓', check:(V)=> V.rearAxle.x >= 40.5 && Math.abs(V.v)<0.4},
   ]};
-COU.mslalom={ key:'mslalom', short:'슬라럼', title:'연속진로전환 (슬라럼)', timeSmall:120, penSmall:10, geom:'moto',
-  spec:'콘 5개를 좌·우 번갈아 피해 통과',
+COU.ms={ key:'ms', short:'곡선 S', title:'곡선코스 (S) — 2종 소형 전용', timeSmall:180, penSmall:10,
+  cx:33, cz:290, R:6.0, hw:0.5, a0:Math.PI, a1:Math.PI*1.75,
+  spec:'폭 1.0m · 반경 6.0m · 외측 원주 3/8 (135°)',
   phases:[
-    {msg:'슬라럼 1번 콘 — 왼쪽으로 피해 통과!', beep:false, doneMsg:'1번 콘 통과!', check:(V)=> V.front.x >= 16.8 && V.mid.z <= 272-0.45},
-    {msg:'2번 콘 — 오른쪽으로 피해 통과!', beep:false, doneMsg:'2번 콘 통과!', check:(V)=> V.front.x >= 20.8 && V.mid.z >= 272+0.45},
-    {msg:'3번 콘 — 왼쪽으로 피해 통과!', beep:false, doneMsg:'3번 콘 통과!', check:(V)=> V.front.x >= 24.8 && V.mid.z <= 272-0.45},
-    {msg:'4번 콘 — 오른쪽으로 피해 통과!', beep:false, doneMsg:'4번 콘 통과!', check:(V)=> V.front.x >= 28.8 && V.mid.z >= 272+0.45},
-    {msg:'5번 콘 — 왼쪽으로 피해 통과!', beep:false, doneMsg:'5번 콘 통과!', check:(V)=> V.front.x >= 32.8 && V.mid.z <= 272-0.45},
-    {msg:'마지막 콘 통과 — 뒷바퀴까지 빠져나오면 종료!', beep:true, doneMsg:'슬라럼 통과! 2종 소형 면허 통과 ✓', check:(V)=> V.rearAxle.x >= 34.8},
+    {msg:'진입 — 곡선 시작선 통과', beep:false, check:(V)=> V.front.z <= 289.6},
+    {msg:'3/8 원주 — 안쪽 노란선 30cm 유지', beep:false, check:(V)=> sProgressAt(V.mid, COU.ms) >= 0.34},
+    {msg:'후반 곡선 — 바깥쪽으로 부풀지 않게!', beep:false, doneMsg:'출구 확인선 — 뒷바퀴까지 통과 후 정지!', check:(V)=> sProgressAt(V.mid, COU.ms) >= 0.68},
+    {msg:'출구 확인선 — 뒷바퀴까지 완전히 통과 후 정지!', beep:true, doneMsg:'뒷바퀴 통과 확인! 곡선코스 통과 ✓', check:(V)=> sProgressAt(V.rearAxle, COU.ms) >= 1.0 && Math.abs(V.v)<0.4},
+  ]};
+COU.mtray={ key:'mtray', short:'좁은 길', title:'좁은 길 (폭 40cm 평균대)', timeSmall:120, penSmall:10,
+  spec:'폭 0.4m · 높이 0.05m · 길이 15.0m · 경사부 0.4m (콘크리트 평균대)',
+  phases:[
+    {msg:'평균대 진입 — 폭 40cm 좁은 길 중앙으로 직진!', beep:false, doneMsg:'평균대 위! 핸들바 미세 조정으로 직진 유지', check:(V)=> V.front.x >= 22},
+    {msg:'평균대 통과 — 뒷바퀴까지 완전히 벗어날 때까지 직진!', beep:true, doneMsg:'좁은 길 통과 ✓', check:(V)=> V.rearAxle.x >= 35.7},
+  ]};
+COU.mslalom={ key:'mslalom', short:'슬라럼', title:'연속진로전환 (슬라럼)', timeSmall:120, penSmall:10,
+  spec:'폭 3.0m · 교통콘 5개 (간격 4.5m · 높이 0.55m) · 길이 27.0m',
+  phases:[
+    {msg:'슬라럼 1번 콘 — 왼쪽으로 피해 통과!', beep:false, doneMsg:'1번 콘 통과!', check:(V)=> V.front.x >= 19.3 && V.mid.z <= 272-0.6},
+    {msg:'2번 콘 — 오른쪽으로 피해 통과!', beep:false, doneMsg:'2번 콘 통과!', check:(V)=> V.front.x >= 23.8 && V.mid.z >= 272+0.6},
+    {msg:'3번 콘 — 왼쪽으로 피해 통과!', beep:false, doneMsg:'3번 콘 통과!', check:(V)=> V.front.x >= 28.3 && V.mid.z <= 272-0.6},
+    {msg:'4번 콘 — 오른쪽으로 피해 통과!', beep:false, doneMsg:'4번 콘 통과!', check:(V)=> V.front.x >= 32.8 && V.mid.z >= 272+0.6},
+    {msg:'5번 콘 — 왼쪽으로 피해 통과!', beep:false, doneMsg:'5번 콘 통과!', check:(V)=> V.front.x >= 37.3 && V.mid.z <= 272-0.6},
+    {msg:'마지막 콘 통과 — 뒷바퀴까지 빠져나오면 종료!', beep:true, doneMsg:'슬라럼 통과! 2종 소형 면허 통과 ✓', check:(V)=> V.rearAxle.x >= 40.3},
   ]};
 /* 피견인차 연결 자세: 트랙터(렉카) 뒤 히치점과 피견인차 앞차축(킹핀)이 1.2m·0.35rad 이내 정렬 */
 function rescueHookAligned(V){
@@ -11521,7 +11767,7 @@ EXAM_TIPS.ms=[
   {n:'④', t:'출구 확인선 — 뒷바퀴까지 통과 후 정지!', k:['브레이크 레버 꾹'], hl:['brake']},
 ];
 EXAM_TIPS.mtray=[
-  {n:'①', t:'평균대 진입 — 폭 30cm 중앙으로 직진', k:['D 주행','핸들바 미세 조정'], hl:['gearD','wheel']},
+  {n:'①', t:'평균대 진입 — 폭 40cm 중앙으로 직진', k:['D 주행','핸들바 미세 조정'], hl:['gearD','wheel']},
   {n:'②', t:'평균대 통과 — 뒷바퀴까지 직진!', k:['스로틀 살짝','핸들바 유지'], hl:['accel','wheel']},
 ];
 EXAM_TIPS.mslalom=[
@@ -11532,6 +11778,140 @@ EXAM_TIPS.runlink=[
   {n:'②', t:'[차량 체결 해제] 스위치로 연결 풀기', k:['차량 체결 해제'], hl:['couple']},
   {n:'③', t:'D 기어 전진 — 피견인차에서 2.5m 이탈 후 정지!', k:['D 전진','브레이크'], hl:['gearD','accel','brake']},
 ];
+/* ============================================================
+   v4.7 — 면허시험 공식 가이드: 단계별 핸들·엑셀·브레이크 조작 (바닥 3D 공식 포인트 화살표와 함께 표시)
+     w: 'C'(12시) | 'L'|'R'(부드럽게) | 'L!'|'R!'(끝까지) | null(회전 화살표 없이 칩만)
+     wc: 핸들 위 짧은 칩 · a: 엑셀/스로틀 칩 · b: 브레이크 칩 · stop: 바닥 포인트 = 정지 지점(로즈색)
+   ============================================================ */
+const EXAM_GUIDE={
+  z:[
+    {w:'C',  wc:'↑ 12시 직진',      a:'살짝'},
+    {w:'L!', wc:'← 좌측 끝까지',    a:'살짝'},
+    {w:'C',  wc:'↑ 12시 직진',      a:'살짝'},
+    {w:'R!', wc:'→ 우측 끝까지',    a:'살짝'},
+    {w:'C',  wc:'↑ 12시 직진',      b:'정지', stop:true},
+  ],
+  s:[
+    {w:'C',  wc:'↑ 12시 직진',      a:'살짝'},
+    {w:'R',  wc:'→ 부드럽게',       a:'살짝'},
+    {w:'R',  wc:'→ 부드럽게 유지',  a:'살짝'},
+    {w:'C',  wc:'↑ 12시 직진',      b:'정지', stop:true},
+  ],
+  t:[
+    {w:'L',  wc:'← 부드럽게 진입',  a:'살짝'},
+    {w:'C',  wc:'↑ 12시 직진',      b:'정지', stop:true},
+    {w:'C',  wc:'R 후진 · ↑ 12시',  a:'살짝'},
+    {w:'R!', wc:'→ 우측 끝까지',    a:'살짝', b:'정지', stop:true},
+  ],
+  p:[
+    {w:'R!', wc:'R 후진 · → 우측 끝까지', a:'살짝'},
+    {w:'R',  wc:'R 후진 · → 부드럽게',   b:'정지', stop:true},
+  ],
+  ramp:[
+    {w:'C',  wc:'↑ 12시 직진',      a:'살짝'},
+    {w:'C',  wc:'↑ 12시 직진',      b:'3초 유지', stop:true},
+    {w:'C',  wc:'↑ 12시 직진',      b:'천천히 · 정지', stop:true},
+  ],
+  road:[
+    {w:'C',  wc:'↑ 12시 직진',      b:'1.5초 유지', stop:true},
+    {w:'C',  wc:'↑ 12시 직진',      b:'2초 유지', stop:true},
+    {w:'C',  wc:'↑ 12시 직진',      a:'살짝'},
+    {w:'C',  wc:'↑ 12시 직진',      b:'2초 유지', stop:true},
+    {w:'C',  wc:'↑ 12시 직진',      b:'2초 유지', stop:true},
+    {w:'C',  wc:'↑ 12시 직진',      b:'정지', stop:true},
+  ],
+  trailer:[
+    {w:'C',  wc:'↑ 12시 직진',      a:'살짝'},
+    {w:'C',  wc:'↑ 12시 직진',      a:'살짝', b:'정지', stop:true},
+    {w:'R!', wc:'→ 꼬리 방향 · R 후진', a:'살짝'},
+    {w:'C',  wc:'↑ 12시 직진',      a:'살짝', b:'정지', stop:true},
+    {w:null, wc:'R 후진 · 꼬리 방향', a:'살짝'},
+    {w:'C',  wc:'↑ 12시 직진',      a:'살짝'},
+  ],
+  rlink:[
+    {w:'C',  wc:'R 후진 · ↑ 12시',  a:'살짝'},
+    {w:'C',  wc:'↑ 12시 직진',      b:'정지', stop:true},
+  ],
+  runlink:[
+    {w:'C',  wc:'↑ 12시 직진',      b:'정지', stop:true},
+    {w:'C',  wc:'↑ 12시 직진',      b:'정지', stop:true},
+    {w:'C',  wc:'↑ 12시 직진',      a:'살짝', b:'정지', stop:true},
+  ],
+  c2start:[
+    {w:'C',  wc:'↑ 12시 직진',      b:'유지', stop:true},
+    {w:'C',  wc:'↑ 12시 직진',      a:'살짝'},
+  ],
+  c2road:[
+    {w:'C',  wc:'↑ 12시 직진',      b:'2초 유지', stop:true},
+    {w:'C',  wc:'↑ 12시 직진',      a:'살짝'},
+  ],
+  c2accel:[
+    {w:'C',  wc:'↑ 12시 직진',      a:'가속'},
+    {w:'C',  wc:'↑ 12시 직진',      b:'정지', stop:true},
+  ],
+  mtray:[
+    {w:'C',  wc:'↑ 12시 직진',      a:'살짝'},
+    {w:'C',  wc:'↑ 12시 직진',      a:'살짝'},
+  ],
+  mslalom:[
+    {w:'L',  wc:'← 왼쪽으로',       a:'살짝'},
+    {w:'R',  wc:'→ 오른쪽으로',     a:'살짝'},
+    {w:'L',  wc:'← 왼쪽으로',       a:'살짝'},
+    {w:'R',  wc:'→ 오른쪽으로',     a:'살짝'},
+    {w:'L',  wc:'← 왼쪽으로',       a:'살짝'},
+    {w:'C',  wc:'↑ 12시 직진',      a:'살짝'},
+  ],
+};
+EXAM_GUIDE.rz=EXAM_GUIDE.z; EXAM_GUIDE.rs=EXAM_GUIDE.s; EXAM_GUIDE.rt=EXAM_GUIDE.t;
+EXAM_GUIDE.mz=EXAM_GUIDE.z; EXAM_GUIDE.ms=EXAM_GUIDE.s; EXAM_GUIDE.c2park=EXAM_GUIDE.t;
+const EXG={ key:null, last:null };
+const EXG_WCHIP={ C:'↑ 12시 직진', L:'← 부드럽게', 'L!':'← 좌측 끝까지', R:'→ 부드럽게', 'R!':'→ 우측 끝까지' };
+function examGuideEntry(){
+  if(!EXAM.active || EXAM.done || EXAM.practice) return null;
+  if(game.screen!=='play' || !game.guide) return null;
+  const c=EXAM.course; if(!c) return null;
+  const list=EXAM_GUIDE[c.key]; if(!list || !list.length) return null;
+  return list[Math.min(EXAM.phase, list.length-1)] || null;
+}
+function examGuideKey(){
+  const g=examGuideEntry(); if(!g) return '';
+  const c=EXAM.course; const list=EXAM_GUIDE[c.key]||[];
+  return (EXAM.mode||'')+'|'+EXAM.stageIdx+'|'+c.key+'|'+Math.min(EXAM.phase, Math.max(0,list.length-1))+'|'+(game.guide?'1':'0')+'|'+(motoUIOn()?'m':'w');
+}
+function exgPedal(ped, chip, txt, isBrake){
+  if(!ped || !chip) return;
+  const on=!!txt;
+  if(chip.hidden===on) chip.hidden=!on;
+  if(chip.textContent!==(txt||'')) chip.textContent=txt||'';
+  chip.classList.toggle('brake', on && !!isBrake);
+  ped.classList.toggle('guide-on', on);
+  ped.classList.toggle('guide-brake', on && !!isBrake);
+}
+function examGuideApply(){
+  const g=examGuideEntry();
+  const wg=$('wheelGuide'), chip=$('wgChip');
+  EXG.last=g;
+  if(!g){
+    if(wg && !wg.hidden) wg.hidden=true;
+    exgPedal($('accelPedal'), $('accelGuide'), null, false);
+    exgPedal($('brakePedal'), $('brakeGuide'), null, true);
+    exgPedal($('motoThrottle'), $('motoThrottleGuide'), null, false);
+    exgPedal($('motoBrake'), $('motoBrakeGuide'), null, true);
+    return;
+  }
+  if(wg){
+    if(wg.hidden) wg.hidden=false;
+    wg.classList.toggle('on-c', g.w==='C');
+    wg.classList.toggle('on-l', g.w==='L'||g.w==='L!');
+    wg.classList.toggle('on-r', g.w==='R'||g.w==='R!');
+    wg.classList.toggle('full', g.w==='L!'||g.w==='R!');
+  }
+  if(chip){ const t=g.wc || EXG_WCHIP[g.w] || ''; if(chip.textContent!==t) chip.textContent=t; chip.classList.toggle('rev', !!g.rev); }
+  exgPedal($('accelPedal'), $('accelGuide'), g.a||null, false);
+  exgPedal($('brakePedal'), $('brakeGuide'), g.b||null, true);
+  exgPedal($('motoThrottle'), $('motoThrottleGuide'), g.a||null, false);
+  exgPedal($('motoBrake'), $('motoBrakeGuide'), g.b||null, true);
+}
 const TIP={ key:'', hlT:0, ptT:0, center:null };
 const CTL_TARGET={ wheel:'wheel', gearD:'gearD', gearN:'gearN', gearR:'gearR', brake:'brakePedal', accel:'accelPedal', hazard:'actHazard', couple:'actExamCouple', boom:'actBoom', retarder:'actRetarder' };
 function ctlTargetId(k){   // v4.6 — 2종 소형: 엑셀→스로틀 그립 · 브레이크→브레이크 레버 강조
@@ -11660,6 +12040,76 @@ function updateExamPointMark(dt){
 function examOverlayTick(dt){
   TIP.hlT+=dt; if(TIP.hlT>0.25){ TIP.hlT=0; syncCtlHL(); }
   TIP.ptT+=dt; if(TIP.ptT>0.5){ TIP.ptT=0; const el=$('exTip'); if(el && !el.hidden) layoutExamTip(); const t=$('toast'); if(t && t.classList.contains('show')) layoutToast(); }
+  const gk=examGuideKey();
+  if(gk!==EXG.key){ EXG.key=gk; examGuideApply(); }
+}
+/* ============================================================
+   v4.7 — 면허시험 바닥 3D 공식 포인트 화살표 (쉐브론 3개 + 맥동 · 지나가면 다음 포인트로 이동)
+   색: 전진 시안 #38BDF8 · 후진 앰버 #F59E0B · 정지 지점 로즈 #FF5B7A · 항상 도로/시험장 바닥 평면 위
+============================================================ */
+const EXA={ group:null, chev:[], t:0, last:null };
+function buildExamGuideArrow(){
+  if(EXA.group) return;
+  const g=new THREE.Group(); g.name='examGuideArrow'; g.visible=false; scene.add(g);
+  const mkMat=(hex)=>new THREE.MeshBasicMaterial({map:TEX.chevron, transparent:true, depthWrite:false, color:hex, opacity:0.55, side:THREE.DoubleSide, toneMapped:false, fog:false});
+  const geo=new THREE.PlaneGeometry(3.0,3.0);
+  for(let i=0;i<3;i++){
+    const mats={go:mkMat(0x38BDF8), rev:mkMat(0xF59E0B), stop:mkMat(0xFF5B7A)};
+    const m=new THREE.Mesh(geo, mats.go);
+    m.rotation.order='YXZ'; m.rotation.x=-Math.PI/2; m.renderOrder=3; m.visible=false; m.frustumCulled=false;
+    g.add(m); EXA.chev.push({m, mats});
+  }
+  EXA.group=g;
+}
+function examGuidePoint(){
+  const c=EXAM.course; if(!c || !c.nav) return null;
+  const tgt=c.nav(EXAM); if(!tgt) return null;
+  const V=examVeh();
+  let dx=0, dz=0, ok=false, fromPath=false;
+  const raw=examNavPath();
+  if(raw && raw.length>=2){
+    const poly=raw.map(p=>({x:p[0], z:p[1]}));
+    const pv=polylineProject(poly, V.mid.x, V.mid.z), pt=polylineProject(poly, tgt.x, tgt.z);
+    const sub=polySub(poly, pv.s, pt.s);
+    const acc=polyAcc(sub), tot=acc[acc.length-1];
+    if(sub.length>=2 && tot>0.4){
+      const a=polyPointAt(sub, acc, Math.max(0, tot-0.25));
+      const b=polyPointAt(sub, acc, tot);
+      dx=b.x-a.x; dz=b.z-a.z; ok=Math.hypot(dx,dz)>1e-3; fromPath=ok;
+    }
+  }
+  if(!ok){ dx=tgt.x-V.mid.x; dz=tgt.z-V.mid.z; ok=Math.hypot(dx,dz)>1e-3; }
+  const L=Math.hypot(dx,dz)||1;
+  return {x:tgt.x, z:tgt.z, tx:dx/L, tz:dz/L, rev:!!tgt.rev, amber:!!(tgt.rev||ctrl.gear==='R'), fromPath};
+}
+function updateExamGuideArrow(dt){
+  const g=EXA.group; if(!g) return;
+  const on=!!(EXAM.active && !EXAM.done && !EXAM.practice && game.screen==='play' && game.guide);
+  if(!on){ if(g.visible) g.visible=false; EXA.last=null; return; }
+  const pt=examGuidePoint(); const ent=examGuideEntry();
+  if(!pt){ if(g.visible) g.visible=false; EXA.last=null; return; }
+  EXA.t+=dt;
+  const key=(ent && ent.stop) ? 'stop' : (pt.amber ? 'rev' : 'go');
+  const h=Math.atan2(-pt.tz, pt.tx);
+  const flow=(EXA.t*1.5)%1.55;
+  g.visible=true;
+  let shown=0, first=null;
+  for(let i=0;i<EXA.chev.length;i++){
+    const cm=EXA.chev[i];
+    const d=(((i*1.55 - flow)%4.65)+4.65)%4.65 + 0.55;
+    const px=pt.x - pt.tx*d, pz=pt.z - pt.tz*d;
+    const y=examHeightAt(px,pz).y+0.15;
+    const mat=cm.mats[key];
+    if(cm.m.material!==mat) cm.m.material=mat;
+    cm.m.visible=true; shown++;
+    cm.m.position.set(px, y, pz);
+    cm.m.rotation.y=h-Math.PI/2; cm.m.rotation.x=-Math.PI/2;
+    const sc=0.92+0.10*Math.sin(EXA.t*5.2 - i*0.9);
+    cm.m.scale.set(sc,sc,sc);
+    mat.opacity=(0.30+0.42*(0.5+0.5*Math.sin(EXA.t*5.0 - i*1.05)))*(d<0.5?0.5+d:1);
+    if(!first) first={x:+px.toFixed(2), z:+pz.toFixed(2), y:+y.toFixed(2)};
+  }
+  EXA.last={x:+pt.x.toFixed(2), z:+pt.z.toFixed(2), tx:+pt.tx.toFixed(3), tz:+pt.tz.toFixed(3), key, stop:key==='stop', rev:key==='rev', count:shown, first, fromPath:!!pt.fromPath, opacity:+EXA.chev[0].mats[key].opacity.toFixed(3)};
 }
 
 /* ============================================================
@@ -12500,6 +12950,13 @@ const EXAM_LEADIN_CONTACTS={
   t:[[-14,238.0,24,238.0],[-14,246.0,24,246.0]],
   p:[[-82,279.5,-56,279.5],[-82,284.5,-47.5,284.5]],
   trailer:[[-76,257,-38,257],[-76,267,-38,267]],
+  /* v4.7 — 2종 소형 전용 코스 연장 기준선 */
+  mz:[[17,265.4,30,265.4],[17,266.6,30,266.6]],
+  ms:[[26.5,303.5,26.5,290],[27.5,303.5,27.5,290]],
+  mtray:[[9.0,259.8,20,259.8],[9.0,260.2,20,260.2]],
+  mslalom:[[1.5,270.5,14,270.5],[1.5,273.5,14,273.5]],
+  road:[[-84,313,-48,313],[-84,319,-48,319]],
+  ramp:[[-28,290.5,-12.5,290.5],[-28,295.5,-12.5,295.5]],
 };
 function exLeadinSeg(g, key, x1,z1,x2,z2){
   const m=exLineSeg(g, x1,z1,x2,z2, 0.13, EX_LEADIN_MAT, 0.068);
@@ -12782,31 +13239,106 @@ function buildCourseTrailer(g){
   exLeadinTicks(g,'trailer',-76,266.70,7,266.70,1.0,0.42);
   exSign('1종 대형견인 코스','차로 46×10m · 차고 9.7×4.0m · 입구 12m · 확인선 1.0m', -42.5, oz-6.4, 0.35, 5.0, 1.55, g);
 }
-/* v4.4 — 2종 소형(오토바이) 코스: 좁은 길(폭 30cm 평균대 · x 20..34 · z 260) + 연속진로전환 슬라럼(콘 5개 · x 16..32 · z 272) */
-function buildCourseMoto(g){
-  // 좁은 길 평균대: 폭 0.30m (z 259.85 .. 260.15) · 길이 12m (x 20..32) + 앞뒤 진입 여유선
-  const stripMat=new THREE.MeshBasicMaterial({color:0x38e0ff, transparent:true, opacity:0.34, depthWrite:false, toneMapped:false});
-  const deck=new THREE.Mesh(new THREE.PlaneGeometry(12.0, 0.30), stripMat); deck.rotation.x=-Math.PI/2; deck.position.set(26,0.06,260); g.add(deck);
-  exLineSeg(g,20,259.85,32,259.85,0.06,EX_MAT.yellow,0.07); exContact('moto',20,259.85,32,259.85);
-  exLineSeg(g,20,260.15,32,260.15,0.06,EX_MAT.yellow,0.07); exContact('moto',20,260.15,32,260.15);
-  exLineSeg(g,9.8,259.0,9.8,261.0,0.16,EX_MAT.white,0.07);       // 좁은 길 출발선 (x 9.8 · 앞범퍼 10m 전 출발)
-  exTag(g,'좁은 길 (폭 30cm · 12m)',26,0.95,261.6,4.0,1.0);
-  // 슬라럼 콘 5개 (x 16,20,24,28,32 · z 272)
-  for(let i=0;i<5;i++){
-    const cx=16+i*4, cz=272;
-    const cone=new THREE.Mesh(new THREE.ConeGeometry(0.24,0.62,14), M.orange); cone.position.set(cx,0.31,cz); cone.castShadow=true; g.add(cone);
-    const base=new THREE.Mesh(new THREE.BoxGeometry(0.46,0.05,0.46), M.dark); base.position.set(cx,0.03,cz); g.add(base);
+/* ============================================================
+   v4.7 — 2종 소형 전용 코스 3D 빌더 (공식 별표 23 규격 · 3D 노란선 ↔ EX_CONTACTS 1:1)
+============================================================ */
+function buildCourseMotoZ(g){
+  const c=COU.mz, xmc=MOTO_Z.xmc, z1=MOTO_Z.z1, z3=MOTO_Z.z3, hw=MOTO_Z.w/2, rf=MOTO_Z.rf, x0=MOTO_Z.x0, x1=MOTO_Z.x1, xl=MOTO_Z.xLine;
+  // 굴절 Z (2종 소형 전용) — 폭 1.2m · 모퉁이 사이 10.0m · 출입구 쪽 3.0m · 모퉁이 반경 1.0m
+  exLineSeg(g,x0,z1+hw,xmc+hw,z1+hw,0.10,EX_MAT.yellow); exContact('mz',x0,z1+hw,xmc+hw,z1+hw);
+  exLineSeg(g,xmc+hw,z1+hw,xmc+hw,z3+hw+rf,0.10,EX_MAT.yellow); exContact('mz',xmc+hw,z1+hw,xmc+hw,z3+hw+rf);
+  exArc(g,xmc+hw+rf,z3+hw+rf,rf,Math.PI,Math.PI*1.5,10,0.10,EX_MAT.yellow); exContactArc('mz',xmc+hw+rf,z3+hw+rf,rf,Math.PI,Math.PI*1.5,10);
+  exLineSeg(g,xmc+hw+rf,z3+hw,x1,z3+hw,0.10,EX_MAT.yellow); exContact('mz',xmc+hw+rf,z3+hw,x1,z3+hw);
+  exLineSeg(g,x1,z3-hw,xmc-hw,z3-hw,0.10,EX_MAT.yellow); exContact('mz',x1,z3-hw,xmc-hw,z3-hw);
+  exLineSeg(g,xmc-hw,z3-hw,xmc-hw,z1-hw-rf,0.10,EX_MAT.yellow); exContact('mz',xmc-hw,z3-hw,xmc-hw,z1-hw-rf);
+  exArc(g,xmc-hw-rf,z1-hw-rf,rf,0,Math.PI*0.5,10,0.10,EX_MAT.yellow); exContactArc('mz',xmc-hw-rf,z1-hw-rf,rf,0,Math.PI*0.5,10);
+  exLineSeg(g,xmc-hw-rf,z1-hw,x0,z1-hw,0.10,EX_MAT.yellow); exContact('mz',xmc-hw-rf,z1-hw,x0,z1-hw);
+  // 출입구 쪽 3.0m 표시 (양쪽 입구 끝 틱)
+  exLineSeg(g,x0-2,z1-1.5,x0-2,z1+1.5,0.10,EX_MAT.yellow);
+  exLineSeg(g,x1+2,z3-1.5,x1+2,z3+1.5,0.10,EX_MAT.yellow);
+  // 흰 확인선 (출구 · 뒷바퀴 통과선)
+  exLineSeg(g,xl,z3-hw,xl,z3+hw,0.18,EX_MAT.white);
+  exTag(g,'뒷바퀴 통과선', xl, 0.95, z3-hw-1.5, 4.0, 1.0);
+  // 바닥 진행 화살표
+  exArrow(g,x0+1.6,z1,0,0.8); exArrow(g,xmc-1.2,z1,0.2,0.8);
+  exArrow(g,xmc-hw+0.2,z1-hw-1.2,Math.PI/4,0.7); exArrow(g,xmc,z3+2.2,Math.PI/2,0.7);
+  exArrow(g,xmc+hw-0.2,z3+hw+1.1,Math.PI*0.75,0.7); exArrow(g,xmc+2.0,z3,0,0.8); exArrow(g,xmc+5.6,z3,0,0.8);
+  // 30cm 시안 가이드 (출발~출구)
+  exGuideSeg(g,17,z1+hw-0.30,xmc+hw-0.30,z1+hw-0.30);
+  exGuideSeg(g,xmc+hw-0.30,z1+hw-0.30,xmc+hw-0.30,z3+hw-0.30);
+  exGuideSeg(g,xmc+hw-0.30,z3+hw-0.30,41.3,z3+hw-0.30);
+  // 10m 출발 구간 연장 30cm 기준선 + 1m 눈금
+  exLeadinSeg(g,'mz',17,z1+hw-0.30,x0,z1+hw-0.30);
+  exLeadinTicks(g,'mz',17,z1+hw-0.30,x0,z1+hw-0.30,1.0,0.42);
+  exSign('2종 소형 굴절 Z','폭 1.2m · 모퉁이 10m · 출입구 3m · 모퉁이 반경 1m', xmc-7.0, z1+3.6, -0.22, 4.4, 1.2, g);
+}
+function buildCourseMotoS(g){
+  const c=COU.ms, R=c.R, cx=c.cx, cz=c.cz, a0=c.a0, a1=c.a1, hw=c.hw;
+  // 곡선 S (2종 소형 전용) — 폭 1.0m · 반경 6.0m · 외측 원주 3/8(135°)
+  exArc(g,cx,cz,R+hw,a0,a1,24,0.10,EX_MAT.yellow); exContactArc('ms',cx,cz,R+hw,a0,a1,24);
+  exArc(g,cx,cz,R-hw,a0,a1,24,0.10,EX_MAT.yellow); exContactArc('ms',cx,cz,R-hw,a0,a1,24);
+  // 시작선·출구 확인선 (방사선)
+  const pS1={x:cx+Math.cos(a0)*(R-hw), z:cz+Math.sin(a0)*(R-hw)}, pS2={x:cx+Math.cos(a0)*(R+hw), z:cz+Math.sin(a0)*(R+hw)};
+  exLineSeg(g,pS1.x,pS1.z,pS2.x,pS2.z,0.10,EX_MAT.yellow);
+  const pE1={x:cx+Math.cos(a1)*(R-hw), z:cz+Math.sin(a1)*(R-hw)}, pE2={x:cx+Math.cos(a1)*(R+hw), z:cz+Math.sin(a1)*(R+hw)};
+  exLineSeg(g,pE1.x,pE1.z,pE2.x,pE2.z,0.18,EX_MAT.white);
+  exTag(g,'뒷바퀴 통과선', pE2.x+1.6, 0.95, pE2.z-0.4, 4.0, 1.0);
+  // 진행 화살표 (호 위 접선 방향)
+  for(const f of [0.06,0.22,0.4,0.58,0.76,0.92]){
+    const a=a0+(a1-a0)*f; exArrow(g, cx+Math.cos(a)*R, cz+Math.sin(a)*R, Math.atan2(-Math.cos(a), -Math.sin(a)), 0.75);
   }
-  exArrow(g,7.5,272,0,0.8); exArrow(g,13.2,271.2,0.35,0.8); exArrow(g,18.2,272.8,-0.35,0.8); exArrow(g,22.2,271.2,0.35,0.8); exArrow(g,26.2,272.8,-0.35,0.8); exArrow(g,36,272,0,0.8);
-  exSign('2종 소형 코스','좁은 길(폭 30cm) → 연속진로전환(슬라럼 콘 5개)',22,277.5,-0.3,4.8,1.4,g);
-  exSign('연속진로전환 (슬라럼)','콘을 좌·우 번갈아 통과',22,267,-0.25,4.4,1.3,g);
+  // 30cm 시안 가이드 (안쪽·바깥쪽 노란선 0.30m 안쪽)
+  exGuideArc(g,cx,cz,R-hw+0.30,a0,a1,24); exGuideArc(g,cx,cz,R+hw-0.30,a0,a1,24);
+  // 진입 10m 직선 출발 구간: 우측(안쪽) 30cm 기준선 연장 + 1m 눈금
+  const gx=cx-(R-hw)-0.30;
+  exLeadinSeg(g,'ms',gx,cz+13.5,gx,cz);
+  exLeadinTicks(g,'ms',gx,cz+13.5,gx,cz,1.0,0.42);
+  exSign('2종 소형 곡선 S','폭 1.0m · 반경 6.0m · 외측 원주 3/8 (135°)', cx+4.2, cz+13.6, -0.3, 4.4, 1.2, g);
+}
+function buildCourseMotoTray(g){
+  // 좁은길(평균대) — 콘크리트 구조물: 폭 0.4m · 높이 0.05m · 길이 15.0m(x 20..35) · 경사부 0.4m · z 260
+  const zc=260, hw=0.20, x0=20, x1=35, ramp=0.4, H=0.05;
+  const deckMat=new THREE.MeshStandardMaterial({map:repTex(TEX.concrete, 6, 1), color:0xb9c2cc, roughness:.88});
+  const deck=new THREE.Mesh(new THREE.BoxGeometry(x1-x0, H, hw*2), deckMat);
+  deck.position.set((x0+x1)/2, H/2, zc); deck.receiveShadow=true; deck.castShadow=true; g.add(deck);
+  for(const sd of [-1,1]){
+    const rp=new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(ramp,H), 0.03, hw*2), deckMat);
+    rp.position.set(sd<0 ? x0-ramp/2 : x1+ramp/2, H/2, zc); rp.rotation.z = sd<0 ? -Math.atan2(H,ramp) : Math.atan2(H,ramp); rp.receiveShadow=true; g.add(rp);
+  }
+  // 노란 검지선 (평균대 가장자리 · 접촉 판정 1:1)
+  exLineSeg(g,x0,zc-hw,x1,zc-hw,0.06,EX_MAT.yellow,0.075); exContact('mtray',x0,zc-hw,x1,zc-hw);
+  exLineSeg(g,x0,zc+hw,x1,zc+hw,0.06,EX_MAT.yellow,0.075); exContact('mtray',x0,zc+hw,x1,zc+hw);
+  // 출발선 (흰색 · x 9.8) + 중심 시안 가이드
+  exLineSeg(g,9.8,zc-1.0,9.8,zc+1.0,0.16,EX_MAT.white,0.07);
+  exGuideSeg(g,9.0,zc,x0,zc);
+  exTag(g,'좁은 길 (폭 40cm · 길이 15m)',26.5,0.95,zc-1.7,4.2,1.0);
+  exArrow(g,12.5,zc,0,0.7); exArrow(g,17.0,zc,0,0.7);
+}
+function buildCourseMotoSlalom(g){
+  // 연속진로전환(슬라럼) — 폭 3.0m(x 14..41 · 길이 27.0m) · 교통콘 5개(간격 4.5m · 높이 0.55m) · z 272 · 양쪽 끝 황색 실선 10cm
+  const zc=272, hw=1.5, x0=14, x1=41;
+  exLineSeg(g,x0,zc-hw,x1,zc-hw,0.10,EX_MAT.yellow); exContact('mslalom',x0,zc-hw,x1,zc-hw);
+  exLineSeg(g,x0,zc+hw,x1,zc+hw,0.10,EX_MAT.yellow); exContact('mslalom',x0,zc+hw,x1,zc+hw);
+  const bandMat=new THREE.MeshStandardMaterial({color:0xf8fafc, roughness:.7});
+  for(let i=0;i<5;i++){
+    const cx=18.5+i*4.5;
+    const cone=new THREE.Mesh(new THREE.ConeGeometry(0.22,0.55,16), M.orange); cone.position.set(cx,0.275,zc); cone.castShadow=true; g.add(cone);
+    const band=new THREE.Mesh(new THREE.CylinderGeometry(0.155,0.17,0.09,16), bandMat); band.position.set(cx,0.33,zc); g.add(band);
+    const base=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.045,0.42), M.dark); base.position.set(cx,0.023,zc); g.add(base);
+  }
+  exArrow(g,15.6,zc-hw+0.75,0.35,0.65); exArrow(g,20.2,zc+hw-0.75,-0.35,0.65); exArrow(g,24.7,zc-hw+0.75,0.35,0.65);
+  exArrow(g,29.2,zc+hw-0.75,-0.35,0.65); exArrow(g,33.7,zc-hw+0.75,0.35,0.65); exArrow(g,39.2,zc,0,0.7);
+  exGuideSeg(g,1.5,zc+hw-0.30,x0,zc+hw-0.30);
+  exLeadinSeg(g,'mslalom',1.5,zc+hw-0.30,x0,zc+hw-0.30);
+  exLeadinTicks(g,'mslalom',1.5,zc+hw-0.30,x0,zc+hw-0.30,1.0,0.42);
+  exSign('연속진로전환 (슬라럼)','폭 3.0m · 콘 5개(간격 4.5m) · 길이 27.0m', 27.5, zc+2.9, -0.15, 4.4, 1.2, g);
 }
 function buildExamWorld(){
   const g=new THREE.Group(); g.name='examWorld'; scene.add(g); world.examGroup=g;
   /* v4.1 — 코스별 하위 그룹: 면허시험마다 그 시험에 쓰는 코스(검지선·표지판·출발선·램프)만 보이게 한다 */
   const cg={};
-  for(const k of ['z','s','t','p','ramp','road','trailer','moto']){ const gg=new THREE.Group(); gg.name='examCourse_'+k; g.add(gg); cg[k]=gg; }
-  world.examCourseGroups=cg; world.examCourseVisible=['z','s','t','p','ramp','road','trailer','moto'];
+  for(const k of ['z','s','t','p','ramp','road','trailer','mz','ms','mtray','mslalom']){ const gg=new THREE.Group(); gg.name='examCourse_'+k; g.add(gg); cg[k]=gg; }
+  world.examCourseGroups=cg; world.examCourseVisible=['z','s','t','p','ramp','road','trailer','mz','ms','mtray','mslalom'];
   // 150×128m 평탄 시험장 포장
   const padMat=new THREE.MeshStandardMaterial({map:repTex(TEX.concrete, 44, 32), color:0xc4ccd4, roughness:.95});
   padMat.userData.baseRough=0.95; padMat.userData.baseMetal=0; world.wetMats.push(padMat);
@@ -12825,7 +13357,8 @@ function buildExamWorld(){
     c.strokeStyle='rgba(15,23,42,.6)'; c.lineWidth=6; c.stroke();
   });
   EX_ARROW_MAT=null;
-  buildCourseZ(cg.z); buildCourseS(cg.s); buildCourseT(cg.t); buildCourseP(cg.p); buildCourseRamp(cg.ramp); buildCourseRoad(cg.road); buildCourseTrailer(cg.trailer); buildCourseMoto(cg.moto);
+  buildCourseZ(cg.z); buildCourseS(cg.s); buildCourseT(cg.t); buildCourseP(cg.p); buildCourseRamp(cg.ramp); buildCourseRoad(cg.road); buildCourseTrailer(cg.trailer);
+  buildCourseMotoZ(cg.mz); buildCourseMotoS(cg.ms); buildCourseMotoTray(cg.mtray); buildCourseMotoSlalom(cg.mslalom);
   /* v3.7 — 구난차 면허 Z/S/T 견인 통과: 같은 검지선 좌표를 rz/rs/rt 키로 공유 */
   EX_CONTACTS.rz=EX_CONTACTS.z; EX_CONTACTS.rs=EX_CONTACTS.s; EX_CONTACTS.rt=EX_CONTACTS.t;
   // v3.2 — 코스 밖 '출발' 흰 선: 차선 폭 전체를 가로지르는 매끈한 '단일 연속 직선'
@@ -12841,6 +13374,10 @@ function buildExamWorld(){
     {key:'ramp',    cx:-14.0, cz:293,   h:0,         w:5.0 },   // 경사로 차로 5.0m
     {key:'road',    cx:-49.5, cz:316,   h:0,         w:6.0 },   // 도로 주행 차로 6.0m
     {key:'trailer', cx:-42.6, cz:262,   h:0,         w:10.0 },  // 대형견인 차로 10.0m · 트레일러 뒤범퍼(-41.5) 뒤 1.1m
+    /* v4.7 — 2종 소형 전용 코스 출발선 */
+    {key:'mz',      cx:29.0,  cz:266,   h:0,         w:1.2 },   // 2종 소형 굴절 Z 출발선 (차선 폭 1.2m)
+    {key:'ms',      cx:27.0,  cz:291.5, h:Math.PI/2, w:1.0 },   // 2종 소형 곡선 S 진입 1.0m
+    {key:'mslalom', cx:13.0,  cz:272,   h:0,         w:3.0 },   // 2종 소형 슬라럼 입구 3.0m
   ];
   const startLineMat=new THREE.MeshBasicMaterial({color:0xf8fafc, toneMapped:false, polygonOffset:true, polygonOffsetFactor:-4, polygonOffsetUnits:-4});
   for(const sl of START_LINES){
@@ -12877,6 +13414,13 @@ function buildExamWorld(){
    v2.1 — 면허시험 차량 포즈·물리
 ============================================================ */
 function examHeightAt(x,z){
+  /* v4.7 — 2종 소형 좁은길(평균대) 콘크리트 구조물: 폭 0.4 · 높이 0.05 · 길이 15.0(x 20..35) · 경사부 0.4 (z 259.8..260.2) */
+  if(x>=19.6 && x<=35.4 && Math.abs(z-260)<=0.2){
+    const sl=Math.atan2(0.05,0.4);
+    if(x<20) return {y:0.05*(x-19.6)/0.4, pitch:sl};
+    if(x<=35) return {y:0.05, pitch:0};
+    return {y:Math.max(0, 0.05*(35.4-x)/0.4), pitch:-sl};
+  }
   /* v4.1 — 1종 대형면허 시험이면 단계와 무관하게 경사로 위에서 항상 램프 높이(y)·피치를 따라간다(램프 관통 0) */
   const c=COU.ramp, ox=c.ox, oz=c.oz;
   if(Math.abs(z-oz)>3.0) return {y:0, pitch:0};
@@ -13137,7 +13681,7 @@ function updateTechPad(){
   const rb=$('actRetarder'), hv=$('actHandValve');
   const playing=game.screen==='play';
   if(rb){
-    rb.hidden=!playing || motoUIOn();   // v4.6 — 오토바이에는 리타더 없음: 버튼 숨김
+    rb.hidden=!playing || motoUIOn() || (EXAM.active && (EXAM.mode==='class2_car' || EXAM.mode==='class1_truck'));   // v4.6 오토바이 · v4.7 승용차/1톤 트럭에는 리타더 없음
     const lbl=$('tbRetLbl'); const t='리타더 '+TECH.retarder;
     if(lbl && lbl.textContent!==t) lbl.textContent=t;
     rb.classList.toggle('on', TECH.retarder>0);
@@ -13228,14 +13772,17 @@ function examStartPose(kind, key){
   if(typeof EXAM!=='undefined' && examIsSingle(EXAM.mode)){
     const D=examVehDims(EXAM.mode), fo=D.fo, hb=(D.hb!==undefined?D.hb:D.wid/2);   // v4.6 — v4.5에서 실측 타이어 판정에 맞춘 우측 30cm 정렬(D.hb: 승용차 0.92 · 1톤트럭 0.91 · 오토바이 0.07)
     if(key==='c2start'||key==='c2road'||key==='c2accel') return {x:-59.5-fo, z:316, h:0};        // 도로 차로 출발선 -49.5의 10m 전
-    if(key==='z'||key==='mz') return {x:-63.0-fo, z:EXAM_ALIGN.z.guide-hb, h:0};
-    if(key==='s'||key==='ms') return {x:EXAM_ALIGN.s.guide-hb, z:249.5+fo, h:Math.PI/2};
+    if(key==='z') return {x:-63.0-fo, z:EXAM_ALIGN.z.guide-hb, h:0};
+    if(key==='s') return {x:EXAM_ALIGN.s.guide-hb, z:249.5+fo, h:Math.PI/2};
+    /* v4.7 — 2종 소형 전용 코스 출발 위치 (출발선 10m 전 · 우측 30cm 기준선 정렬, 단 평균대는 중앙 정렬) */
+    if(key==='mz') return {x:(MOTO_Z.x0-1.0)-10-fo, z:(MOTO_Z.z1+MOTO_Z.w/2-0.30)-hb, h:0};
+    if(key==='ms') return {x:(COU.ms.cx-(COU.ms.R-COU.ms.hw)-0.30)-hb, z:(COU.ms.cz+1.5)+10+fo, h:Math.PI/2};
     if(key==='t'||key==='c2park') return {x:12.5-fo, z:EXAM_ALIGN.t.guide-hb, h:0};
     if(key==='p') return {x:-67.5-fo, z:EXAM_ALIGN.p.guide-hb, h:0};
     if(key==='ramp') return {x:-24.0-fo, z:293, h:0};
     if(key==='road') return {x:-59.5-fo, z:316, h:0};
     if(key==='mtray') return {x:10.0-fo, z:260, h:0};
-    if(key==='mslalom') return {x:6.0-fo, z:272, h:0};
+    if(key==='mslalom') return {x:3.0-fo, z:(272+1.5-0.30)-hb, h:0};
     return {x:0,z:0,h:0};
   }
   const small = (typeof EXAM!=='undefined' && EXAM.mode==='small_trailer');
@@ -13272,10 +13819,10 @@ function examEntryCrossed(V, key){
   if(key==='c2start') return V.front.x >= -49.0;
   if(key==='c2road'||key==='c2accel') return V.front.x >= -48;
   if(key==='c2park') return V.front.x >= 24;
-  if(key==='mz') return V.front.x >= -52;
-  if(key==='ms') return V.front.z <= 238;
+  if(key==='mz') return V.front.x >= 30;
+  if(key==='ms') return V.front.z <= 290;
   if(key==='mtray') return V.front.x >= 20;
-  if(key==='mslalom') return V.front.x >= 8;
+  if(key==='mslalom') return V.front.x >= 14;
   if(key==='rz') return V.front.x >= -52;
   if(key==='rs') return V.front.z <= 238;
   if(key==='rt') return V.front.x >= 24;
@@ -13357,9 +13904,9 @@ function startExam(mode){
   toast('🪪 '+def.name+' 시험 시작 — '+(EXAM.course?EXAM.course.title:''), 2600);
 }
 /* v4.1 — 면허시험별 표시 코스: 대형=Z·S·T·P·경사로·도로 / 대형견인=대형견인 코스만 / 소형견인·구난차=Z·S·T / 기초반 연습=코스 없음(평탄 자유 주행) */
-const EXAM_COURSE_KEYS=['z','s','t','p','ramp','road','trailer'];
+const EXAM_COURSE_KEYS=['z','s','t','p','ramp','road','trailer','mz','ms','mtray','mslalom'];
 const EXAM_COURSE_VIS={ large_bus:['z','s','t','p','ramp','road'], large_trailer:['trailer'], small_trailer:['z','s','t'], rescue:['z','s','t'],
-  class2_car:['ramp','road','t'], class1_truck:['ramp','road','t'], class2_moto:['z','s','moto'] };   // v4.4 — 신규 3종 코스 가시성
+  class2_car:['ramp','road','t'], class1_truck:['ramp','road','t'], class2_moto:['mz','ms','mtray','mslalom'] };   // v4.7 — 2종 소형 전용 규격 코스 분리
 function examCourseSetFor(mode){
   const cg=world.examCourseGroups; if(!cg) return [];
   let list;
@@ -13668,16 +14215,36 @@ function examDistReset(){
 function updateExamDist(V){
   if(!world.examDist) return;
   const c=EXAM.course; let segs=(c && EX_CONTACTS[c.geom||c.key]) || null;
-  if(c && !EXAM.entered){   // v4.3 — 코스 진입 전에는 10m 연장 경계선까지 포함해 좌/우 cm 안내
+  if(c){   // v4.7 — 코스 진입 전·후 모두 연장 경계선(10m 출발 구간·도로/경사로 진입로 포함)을 이어서 좌/우 cm 안내 (끝점 왜곡 0)
     const bk=({rz:'z', rs:'s', rt:'t'})[c.key]||c.geom||c.key;
     if(EXAM_LEADIN_CONTACTS[bk]) segs=(segs||[]).concat(EXAM_LEADIN_CONTACTS[bk]);
   }
   if(!EXAM.active || EXAM.done || !segs || !segs.length || !V || !V.sides){ if(world.examDist.L.visible){ examDistReset(); } return; }
   const sides=V.sides();
   const out={};
+  /* v4.7 — 좌/우 cm 정확도 수정: 각 방향(좌/우)은 '차량 중심에서 그 바깥쪽에 실제로 있는 코스 노란 실선'까지의 거리만 측정
+     (기존: 8방향 모두 전체 선 중 최소값 → 반대쪽 선이 더 가까우면 좌/우가 뒤바뀌거나, 선 끝점에 걸려 엉뚱한 값(예: 360cm·1259cm)이 나옴) */
+  const rx=Math.sin(V.h), rz=Math.cos(V.h);   // 진행 방향 fwd=(cos h, -sin h) 기준 오른쪽 단위벡터
   for(const side of ['left','right']){
+    const want=(side==='right')?1:-1;
     let best={d:1e9, px:0, pz:0, qx:0, qz:0};
-    for(const p of sides[side]){ const n=nearestOnSegs(p, segs); if(n.d<best.d) best={d:n.d, px:p.x, pz:p.z, qx:n.x, qz:n.z}; }
+    for(const p of sides[side]){
+      let nb={d:1e9, x:p.x, z:p.z};
+      for(let k=0;k<segs.length;k++){
+        const q=segs[k]; const x1=q[0], z1=q[1], x2=q[2], z2=q[3];
+        const dx=x2-x1, dz=z2-z1; const L2=dx*dx+dz*dz;
+        let t=L2>0 ? ((p.x-x1)*dx+(p.z-z1)*dz)/L2 : 0; t=clamp(t,0,1);
+        const qx=x1+dx*t, qz=z1+dz*t;
+        const sd=((qx-V.mid.x)*rx+(qz-V.mid.z)*rz)*want;
+        if(sd < -0.06) continue;              // 차량 반대쪽 선은 이 방향 거리에서 제외
+        const d=Math.hypot(p.x-qx, p.z-qz);
+        if(d<nb.d) nb={d, x:qx, z:qz};
+      }
+      if(nb.d<best.d) best={d:nb.d, px:p.x, pz:p.z, qx:nb.x, qz:nb.z};
+    }
+    if(best.d>1e8){   // 해당 방향에 선이 하나도 없으면(코스 밖) 기존 방식으로 폴백
+      for(const p of sides[side]){ const n=nearestOnSegs(p, segs); if(n.d<best.d) best={d:n.d, px:p.x, pz:p.z, qx:n.x, qz:n.z}; }
+    }
     out[side]=best;
   }
   const setEl=(id, cm)=>{
@@ -13920,9 +14487,17 @@ COU.c2start.nav=(ex)=> ex.phase===0 ? {x:exRig.tr.x+9, z:316, rev:false} : {x:-4
 COU.c2road.nav=(ex)=> ex.phase===0 ? {x:-15.5, z:316, rev:false} : {x:2, z:316, rev:false};
 COU.c2park.nav=COU.t.nav;
 COU.c2accel.nav=(ex)=> ex.phase===0 ? {x:14, z:316, rev:false} : {x:46.2, z:316, rev:false};
-COU.mz.nav=COU.z.nav; COU.ms.nav=COU.s.nav;
-COU.mtray.nav=(ex)=> ex.phase===0 ? {x:23, z:260, rev:false} : {x:35.5, z:260, rev:false};
-COU.mslalom.nav=(ex)=> ({x:Math.min(35, 16+ex.phase*4), z:272 + (ex.phase%2===0?-0.7:0.7), rev:false});
+/* v4.7 — 2종 소형 전용 코스 유도 포인트 (전용 규격 좌표) */
+COU.mz.nav=(ex)=>{ const k=ex.phase;
+  if(k===0) return {x:31.5, z:266.0, rev:false};
+  if(k===1) return {x:33.0, z:262.2, rev:false};
+  if(k===2) return {x:33.0, z:258.8, rev:false};
+  if(k===3) return {x:36.4, z:256.0, rev:false};
+  return {x:43.4, z:256.0, rev:false}; };
+COU.ms.nav=(ex)=>{ const c=COU.ms; const f=[0.10,0.45,0.80,1.12][Math.min(ex.phase,3)];
+  const a=c.a0+(c.a1-c.a0)*f; return {x:c.cx+Math.cos(a)*c.R, z:c.cz+Math.sin(a)*c.R, rev:false}; };
+COU.mtray.nav=(ex)=> ex.phase===0 ? {x:22.5, z:260, rev:false} : {x:36.6, z:260, rev:false};
+COU.mslalom.nav=(ex)=> ex.phase>=5 ? {x:41.8, z:272, rev:false} : ({x:18.5+ex.phase*4.5+0.9, z:272 + (ex.phase%2===0?-0.95:0.95), rev:false});
 COU.trailer.nav=(ex)=>{ const oz=262;
   if(ex.phase===0) return {x:exRig.tr.x+10, z:oz, rev:false};
   if(ex.phase===1) return {x:7, z:oz, rev:false};
@@ -13969,6 +14544,9 @@ function buildNavGraph(){
     parking:{x:W.parking.x,z:W.parking.z}, ramp:{x:W.rampMark.x,z:W.rampMark.z}, office:{x:W.office.x,z:W.office.z},
     repair:{x:W.repair.x,z:W.repair.z}, stall:{x:W.stall1.x,z:W.stall1.z}, stall2:{x:W.stall2.x,z:W.stall2.z},
   };
+  // v4.7 — 신규 견인차 고장 차량 위치 + 버스 정류장 허브
+  for(const k in TOW_STALLS) hubDefs[k]={x:TOW_STALLS[k].x, z:TOW_STALLS[k].z};
+  for(const k in BUS_STOPS) hubDefs[k]={x:BUS_STOPS[k].x, z:BUS_STOPS[k].z};
   const hub={};
   for(const k in hubDefs){ const id=addNode(hubDefs[k].x, hubDefs[k].z, 'hub'); nodes[id].hub=k; hub[k]=id; }
   // 2) 도로 중심선을 약 2.2m 간격으로 샘플 — 허브·다른 도로와 가까우면 그 노드에 합류(교차점)
@@ -14072,10 +14650,19 @@ function examNavPath(){
   if(key==='ramp') return [[-22,293],[21,293]];
   if(key==='road'||key==='c2start'||key==='c2road'||key==='c2accel') return [[-64,316],[45,316]];
   if(key==='c2park') return ph>=2 ? [[38,231],[38,242],[53,242]] : [[6,242],[38,242],[38,231]];
-  if(key==='mz') return [[-68,236],[-40.35,236],[-40.35,221],[-24,221]];
-  if(key==='ms'){ const pts=[[-10,254],[-10,238]]; const N=18; for(let i=1;i<=N;i++){ const a=st.a0+(st.a1-st.a0)*i/N; pts.push([st.cx+Math.cos(a)*st.R, st.cz+Math.sin(a)*st.R]); } return pts; }
-  if(key==='mtray') return [[8,260],[36,260]];
-  if(key==='mslalom') return [[4,272],[36,272]];
+  if(key==='mz'){   // v4.7 — 2종 소형 전용 굴절 Z 경로 (모의주행 통과 경로: 좌회전 R=2.42 · x0=30.80 → 직선 → 우회전 → 출구)
+    const R=2.42, xmc=MOTO_Z.xmc, z1=MOTO_Z.z1, z3=MOTO_Z.z3, x0=30.80;
+    const pts=[[16,266],[x0,266]];
+    for(let i=1;i<=8;i++){ const th=(Math.PI/2)*i/8; pts.push([x0+R*Math.sin(th), (z1-R)+R*Math.cos(th)]); }
+    const xa=x0+R, zb=z3+R;
+    pts.push([xa,zb]);
+    for(let i=1;i<=8;i++){ const th=(Math.PI/2)*i/8; pts.push([(xa+R)-R*Math.cos(th), zb-R*Math.sin(th)]); }
+    pts.push([45,z3]);
+    return pts;
+  }
+  if(key==='ms'){ const pts=[[st.cx-(st.R-0.3), st.cz+13.5],[st.cx-st.R, st.cz]]; const N=20; for(let i=1;i<=N;i++){ const a=st.a0+(st.a1-st.a0)*i/N; pts.push([st.cx+Math.cos(a)*st.R, st.cz+Math.sin(a)*st.R]); } return pts; }
+  if(key==='mtray') return [[9,260],[36,260]];
+  if(key==='mslalom'){ const pts=[[1.5,272],[41,272]]; return pts; }
   if(key==='trailer') return [[-44,262],[8,262],[4,266],[2,271],[2,279.5]];
   return null;
 }
@@ -14088,6 +14675,13 @@ function navTarget(){
   const M=game.mission, id=M.id, ph=M.phase;
   if(id==='tutorial' || id==='sandbox' || id==='sandboxTow' || id==='sandboxBus') return null;
   const T=(hub,x,z,rev)=>({hub, x, z, rev:!!rev});
+  if(M.def && M.def.eq==='bus'){
+    const seq=(M.def.stops||[]).concat(M.def.finish?[M.def.finish]:[]);
+    const key=seq[Math.min(ph, seq.length-1)]; const st=BUS_STOPS[key]; if(!st) return null;
+    return {hub:key, x:st.x, z:st.z, rev:false, stop:true};
+  }
+  if(M.def && M.def.eq==='tow'){ return ph===0 ? T(M.def.stallKey||'stall', stalled.x, stalled.z) : T('repair', W.repair.x, W.repair.z); }
+  if(M.def && M.def.rounds){ return (ph%2===0) ? T('hopper', W.hopper.x, W.hopper.z) : T('unload', W.unload.x, W.unload.z); }
   switch(id){
     case 'm1': return ph===0 ? T('hopper', W.hopper.x, W.hopper.z) : T('unload', W.unload.x, W.unload.z);
     case 'm2': case 'm8': return (ph===0||ph===2) ? T('hopper', W.hopper.x, W.hopper.z) : T('unload', W.unload.x, W.unload.z);
@@ -14137,6 +14731,7 @@ function updateNavArrows(dt){
   } else if(game.active==='dump'){ cx=truck.x; cz=truck.z; minD=6.0; }
   else if(game.active==='mixer'){ cx=mixer.x; cz=mixer.z; minD=6.0; }
   else if(game.active==='tow'){ cx=towTruck.x; cz=towTruck.z; minD=6.0; }
+  else if(game.active==='bus'){ cx=bus.x; cz=bus.z; minD=6.0; }
   else { cx=(tractor.x+trailer.x)/2; cz=(tractor.z+trailer.z)/2; minD=7.6; }
   NAV.veh.x=cx; NAV.veh.z=cz;
   const distT=Math.hypot(tgt.x-cx, tgt.z-cz);
@@ -14210,6 +14805,152 @@ function navInfo(){
     arrows, onRoad, onPad, dirt, routeLen:+(NAV.routeLen||0).toFixed(2),
     veh:{x:+NAV.veh.x.toFixed(2), z:+NAV.veh.z.toFixed(2)}};
 }
+/* ============================================================
+   v4.7 — 비상등(해저드) 램프: 전 차종 앞·뒤 양쪽 주황(#ff9f0a) 램프가 0.5초 간격으로 점멸
+     · 트레일러 / 피견인차 후미 램프도 같은 리듬으로 동기화 점멸
+     · 운전석 계기판 ◄►비상 아이콘 점멸(CSS) + WebAudio 똑딱-똑딱 릴레이음(hazardTick)
+============================================================ */
+const HAZ={ t:0, phase:-1, on:false, lit:false, count:0, items:[], tex:null, models:[] };
+function hazGlowTex(){
+  if(HAZ.tex) return HAZ.tex;
+  HAZ.tex=makeTex(64,64,(c,w,h)=>{ const g=c.createRadialGradient(32,32,1,32,32,30); g.addColorStop(0,'rgba(255,220,150,1)'); g.addColorStop(0.32,'rgba(255,159,10,0.78)'); g.addColorStop(1,'rgba(255,120,0,0)'); c.clearRect(0,0,w,h); c.fillStyle=g; c.fillRect(0,0,w,h); });
+  return HAZ.tex;
+}
+function hazLocalBox(root){
+  root.updateMatrixWorld(true);
+  const inv=new THREE.Matrix4().copy(root.matrixWorld).invert();
+  const box=new THREE.Box3(), tmp=new THREE.Box3(), m=new THREE.Matrix4();
+  let any=false;
+  root.traverse(o=>{ if(!o.isMesh || !o.geometry || !o.visible) return;
+    const mm=Array.isArray(o.material)?o.material[0]:o.material;
+    if(mm && (mm.blending===THREE.AdditiveBlending || (mm.transparent && (mm.opacity||1)<0.6))) return;   // 전조등 콘·빔(22m) 같은 투명 보조 메시는 차체 크기에서 제외
+    if(o.geometry.type==='PlaneGeometry' && o.geometry.parameters && Math.max(o.geometry.parameters.width||0, o.geometry.parameters.height||0)>8) return;
+    if(!o.geometry.boundingBox) o.geometry.computeBoundingBox(); if(!o.geometry.boundingBox) return;
+    tmp.copy(o.geometry.boundingBox); m.multiplyMatrices(inv, o.matrixWorld); tmp.applyMatrix4(m); box.union(tmp); any=true; });
+  return any?box:null;
+}
+function ensureHazardLamps(model){
+  if(!model || !model.root) return null;
+  if(model.__hz) return model.__hz;
+  let bb=null; try{ bb=hazLocalBox(model.root); }catch(e){ bb=null; }
+  if(!bb) return null;
+  const minX=bb.min.x, maxX=bb.max.x, minZ=bb.min.z, maxZ=bb.max.z, minY=bb.min.y, maxY=bb.max.y;
+  const len=maxX-minX, wid=maxZ-minZ, hgt=maxY-minY;
+  if(!(len>0.5 && wid>0.3)) return null;
+  const lx=Math.max(0.08, Math.min(0.18, len*0.011));      // 램프 두께(앞뒤)
+  const ly=Math.max(0.10, Math.min(0.22, hgt*0.04));      // 램프 높이
+  const lz=Math.max(0.16, Math.min(0.42, wid*0.11));      // 램프 가로 길이
+  const zinset=Math.max(0.05, Math.min(0.20, wid*0.06));
+  const yF=clamp(minY+hgt*0.50, minY+0.28, maxY-0.12);
+  const yR=clamp(minY+hgt*0.44, minY+0.24, maxY-0.12);
+  const glow=hazGlowTex();
+  const g=new THREE.Group(); g.name='hazardLamps';
+  const lamps=[], sprites=[];
+  const addLamp=(x,y,z,dir)=>{
+    const mat=new THREE.MeshBasicMaterial({color:0x6b4413, toneMapped:false, fog:false});
+    const mesh=new THREE.Mesh(new THREE.BoxGeometry(lx, ly, lz), mat);
+    mesh.position.set(x, y, z); mesh.renderOrder=4; g.add(mesh); lamps.push({mat, mesh});
+    const sm=new THREE.SpriteMaterial({map:glow, color:0xff9f0a, transparent:true, opacity:0, depthWrite:false, blending:THREE.AdditiveBlending, toneMapped:false, fog:false});
+    const sp=new THREE.Sprite(sm); const sc=clamp(Math.max(len,wid)*0.085, 0.6, 1.6);
+    sp.scale.set(sc*(1+dir*0), sc, 1); sp.position.set(x+dir*lx*0.6, y, z); sp.renderOrder=5; g.add(sp); sprites.push(sp);
+  };
+  const zc=Math.max(Math.abs(minZ), Math.abs(maxZ))*0.90;
+  addLamp(maxX+lx*0.35, yF,  zc, 1); addLamp(maxX+lx*0.35, yF, -zc, 1);
+  addLamp(minX-lx*0.35, yR,  zc, -1); addLamp(minX-lx*0.35, yR, -zc, -1);
+  model.root.add(g);
+  const hz={ group:g, lamps, sprites, lit:-1, box:{minX,maxX,minZ,maxZ,minY,maxY}, root:model.root };
+  model.__hz=hz; HAZ.models.push(model);
+  return hz;
+}
+function hazardOnNow(){ return EXAM.active ? !!EXAM.hazard : !!game.hazardOn; }
+function hazardTargets(){
+  const out=[];
+  const push=(m)=>{ if(m && m.root && m.root.visible && out.indexOf(m)<0) out.push(m); };
+  if(EXAM.active){
+    if(examIsSingle(EXAM.mode)){ push(bus.model); }
+    else {
+      push(tractor.model); push(trailer.model);
+      push(towTruck.model); push(stalled.model);
+      if(typeof exSmall!=='undefined'){ push(exSmall.tow); push(exSmall.tra); }
+    }
+  } else if(game.screen==='play'){
+    if(game.active==='dump') push(truck.model);
+    else if(game.active==='mixer') push(mixer.model);
+    else if(game.active==='tow'){ push(towTruck.model); push(stalled.model); }
+    else if(game.active==='bus') push(bus.model);
+    else { push(tractor.model); push(trailer.model); }
+  }
+  return out;
+}
+function updateHazardLamps(dt){
+  HAZ.t+=dt;
+  const on=hazardOnNow();
+  const ph=on ? (Math.floor(HAZ.t/0.5)%2) : 0;         // 0.5초 간격 ON/OFF
+  const lit=on && ph===0;
+  if(on && HAZ.phase!==ph){ HAZ.phase=ph; if(typeof sound!=='undefined' && sound.hazardTick) sound.hazardTick(ph===0); }
+  if(!on) HAZ.phase=-1;
+  const targets=hazardTargets();
+  let n=0;
+  const apply=(hz,k)=>{
+    if(hz.lit===k) return;
+    hz.lit=k;
+    for(const l of hz.lamps){ l.mat.color.setHex(k?0xffb020:0x6b4413); }
+    for(const sp of hz.sprites){ sp.material.opacity=k?0.92:0; }
+  };
+  for(const m of HAZ.models){ if(!m.__hz) continue; apply(m.__hz, 0); }
+  for(const m of targets){ const hz=ensureHazardLamps(m); if(!hz) continue; apply(hz, lit?1:0); n++; }
+  HAZ.count=n; HAZ.on=on; HAZ.lit=lit; HAZ.lampCount=n*4;
+}
+
+/* ============================================================
+   v4.7 — 버스 정류장 3D 링 (활성 정류장 시안 맥동 · 완료 초록 · 대기 회색) + 승하차 판정
+============================================================ */
+const BUSSTOP={ R:4.8, group:null, items:[] };
+function buildBusStopRings(){
+  if(BUSSTOP.group) return;
+  const g=new THREE.Group(); g.name='busStops'; g.visible=false; scene.add(g);
+  for(const k in BUS_STOPS){
+    const st=BUS_STOPS[k];
+    const mat=new THREE.MeshBasicMaterial({color:0x38BDF8, transparent:true, opacity:0.5, depthWrite:false, side:THREE.DoubleSide, toneMapped:false, fog:false});
+    const ring=new THREE.Mesh(new THREE.RingGeometry(BUSSTOP.R-0.36, BUSSTOP.R, 56), mat);
+    ring.rotation.x=-Math.PI/2; ring.position.set(st.x, 0.17, st.z); ring.renderOrder=2; g.add(ring);
+    const mat2=new THREE.MeshBasicMaterial({color:0x38BDF8, transparent:true, opacity:0.12, depthWrite:false, side:THREE.DoubleSide, toneMapped:false, fog:false});
+    const disc=new THREE.Mesh(new THREE.CircleGeometry(BUSSTOP.R-0.37, 48), mat2);
+    disc.rotation.x=-Math.PI/2; disc.position.set(st.x, 0.16, st.z); disc.renderOrder=2; g.add(disc);
+    BUSSTOP.items.push({key:k, x:st.x, z:st.z, ring, disc, mat, mat2});
+  }
+  BUSSTOP.group=g;
+}
+function busStopsReset(def){
+  buildBusStopRings();
+  BUSSTOP.t=0;
+}
+function updateBusStops(dt){
+  const g=BUSSTOP.group; if(!g) return;
+  const M=game.mission;
+  const on=!!(game.screen==='play' && M && M.def && M.def.eq==='bus' && !M.done);
+  if(g.visible!==on) g.visible=on;
+  if(!on) return;
+  const def=M.def; const seq=(def.stops||[]).concat(def.finish?[def.finish]:[]);
+  BUSSTOP.t+=dt;
+  const pulse=0.5+0.5*Math.sin(BUSSTOP.t*5.0);
+  for(const it of BUSSTOP.items){
+    const idx=seq.indexOf(it.key);
+    const show=(idx>=0);
+    if(it.ring.visible!==show) it.ring.visible=show;
+    if(it.disc.visible!==show) it.disc.visible=show;
+    if(!show) continue;
+    if(idx===M.phase){
+      it.mat.color.setHex(0x38BDF8); it.mat.opacity=0.45+0.45*pulse; it.mat2.color.setHex(0x38BDF8); it.mat2.opacity=0.16;
+      const s=1+0.04*pulse; it.ring.scale.set(s,s,1); it.disc.scale.set(s,s,1);
+    } else if(idx<M.phase){
+      it.mat.color.setHex(0x22C55E); it.mat.opacity=0.34; it.mat2.color.setHex(0x22C55E); it.mat2.opacity=0.07; it.ring.scale.set(1,1,1); it.disc.scale.set(1,1,1);
+    } else {
+      it.mat.color.setHex(0x94A3B8); it.mat.opacity=0.28; it.mat2.color.setHex(0x94A3B8); it.mat2.opacity=0.05; it.ring.scale.set(1,1,1); it.disc.scale.set(1,1,1);
+    }
+  }
+}
+
 /* ============================================================
    MAIN LOOP
 ============================================================ */
@@ -14317,7 +15058,10 @@ function frame(now){
   updateParticles(dt);
   updateMarkers(dt);
   updateNavArrows(dt);
+  updateBusStops(dt);
+  updateHazardLamps(dt);
   updateExamPointMark(dt);
+  updateExamGuideArrow(dt);
   updateContactMarks(dt);
   examOverlayTick(dt);
   updateCamera(dt);
@@ -14463,6 +15207,15 @@ function setMirrorsEnabled(on, silent){
   if(!silent){ sound.click(); toast(game.mirrors?'🪞 실시간 미러 켜짐 — 좌·우 사이드미러'+(roomMirrorFor()?' + 룸미러':''):'🪞 실시간 미러 꺼짐', 1500); }
 }
 $('setMirrors').addEventListener('click', ()=>{ setMirrorsEnabled(!game.mirrors); });
+/* v4.7 — 공식 가이드 화살표 ON/OFF (기본 켜짐 · 익숙해지면 끌 수 있음) */
+function setGuideEnabled(on, silent){
+  game.guide=!!on;
+  store.set('hf_guide', game.guide?'1':'0');
+  updateStatsUI();
+  if(EXG.key!==null){ EXG.key=examGuideKey(); examGuideApply(); }
+  if(!silent){ sound.click(); toast(game.guide?'🪪 공식 가이드 화살표 켜짐 — 바닥 포인트 + 핸들·페달 가이드':'🪪 공식 가이드 화살표 꺼짐', 1600); }
+}
+$('setGuide').addEventListener('click', ()=>{ setGuideEnabled(!game.guide); });
 $('btnMirrors').addEventListener('click', ()=>{ sound.ensure(); sound.resume(); setMirrorsEnabled(!game.mirrors); });
 /* v4.0 — 게임 종료: 진행 상황 자동 저장 → window.close() 시도 → 브라우저 정책상 안 닫히면 안내 모달 */
 function saveProgressNow(){
@@ -14470,6 +15223,7 @@ function saveProgressNow(){
     store.set('hf_money', game.money); store.set('hf_xp', game.xp);
     store.set('hf_sound', game.sound?'1':'0'); store.set('hf_vibrate', game.vibrate?'1':'0');
     store.set('hf_rearCam', game.rearCam?'1':'0'); store.set('hf_mirrors', game.mirrors?'1':'0');
+    store.set('hf_guide', game.guide?'1':'0');
     game.cleared={...game.cleared};
     for(const k in game.licenses){ if(game.licenses[k]) store.set('hf_license_'+k,'1'); }
     persistRank();
@@ -14565,14 +15319,15 @@ function readSaves(){
   game.sound=store.get('hf_sound','1')!=='0';
   game.vibrate=store.get('hf_vibrate','1')!=='0';
   sound.on=game.sound;
-  for(let i=1;i<=10;i++) if(store.get('hf_clear_m'+i,'')==='1') game.cleared['m'+i]=true;
-  for(const id of ['t1','t2']) if(store.get('hf_clear_'+id,'')==='1') game.cleared[id]=true;   // v3.5 견인 미션
+  for(let i=1;i<=15;i++) if(store.get('hf_clear_m'+i,'')==='1') game.cleared['m'+i]=true;
+  for(const id of ['t1','t2','t3','t4','t5','t6','t7','b1','b2','b3','b4','b5']) if(store.get('hf_clear_'+id,'')==='1') game.cleared[id]=true;   // v3.5 견인 미션 · v4.7 신규 견인/버스 노선
   if(store.get('hf_clear_tutorial','')==='1') game.cleared['tutorial']=true;
   game.rearCam=store.get('hf_rearCam','1')!=='0';
   game.mirrors=store.get('hf_mirrors','1')!=='0';   // v4.0 실시간 미러 ON/OFF (기본 켜짐)
+  game.guide=store.get('hf_guide','1')!=='0';       // v4.7 공식 가이드 화살표 ON/OFF (기본 켜짐)
   game.records.best={};
-  for(let i=1;i<=10;i++){ const v=parseFloat(store.get('hf_best_m'+i,'')); if(isFinite(v) && v>0) game.records.best['m'+i]=v; }
-  for(const id of ['t1','t2']){ const v=parseFloat(store.get('hf_best_'+id,'')); if(isFinite(v) && v>0) game.records.best[id]=v; }
+  for(let i=1;i<=15;i++){ const v=parseFloat(store.get('hf_best_m'+i,'')); if(isFinite(v) && v>0) game.records.best['m'+i]=v; }
+  for(const id of ['t1','t2','t3','t4','t5','t6','t7','b1','b2','b3','b4','b5']){ const v=parseFloat(store.get('hf_best_'+id,'')); if(isFinite(v) && v>0) game.records.best[id]=v; }
   game.records.runs=parseInt(store.get('hf_runs','0'),10)||0;
   game.records.streak=parseInt(store.get('hf_streak','0'),10)||0;
   game.records.nick=(store.get('hf_nick','')||'초보 기사').trim().slice(0,16)||'초보 기사';
@@ -14641,7 +15396,7 @@ const ldTasks=[
     exSmall.tow=buildSmallTowModel(); exSmall.tra=buildSmallTrailerModel();
     tagCockpitBlockers(bus.model); tagCockpitBlockers(exSmall.tow); tagCockpitBlockers(exSmall.tra);
     for(const kk in examSingleModels){ tagCockpitBlockers(examSingleModels[kk]); }
-    buildExamWorld(); buildNavArrows(); buildExamPointMark(); resetExamScene();
+    buildExamWorld(); buildNavArrows(); buildExamPointMark(); buildExamGuideArrow(); resetExamScene();
   }],
   ['현장 개방 준비', ()=>{ readSaves(); applyHudAlpha(game.hudAlpha,false); applyBrightness(game.brightness,false); applyShopStats(); updateStatsUI(); renderMissions(); renderLicense(); renderUpdates(); renderShop(); updateDriverChips(); setupShowcase(); onResize(); }],
 ];
@@ -14765,7 +15520,7 @@ window.__hf={
   },
   trailerHingeInfo(){
     const d=wrap(trailer.t - (trailer.bodyT||trailer.t));
-    return {version:'hf-4.6.0', hasBody:!!(trailer.model && trailer.model.bodyG), coupled:trailer.coupled,
+    return {version:'hf-4.7.0', hasBody:!!(trailer.model && trailer.model.bodyG), coupled:trailer.coupled,
       t:+trailer.t.toFixed(4), bodyT:+(trailer.bodyT||0).toFixed(4), hingeDeg:+(d*180/Math.PI).toFixed(2), absHingeDeg:+(Math.abs(d)*180/Math.PI).toFixed(2)};
   },
   rigInfo(){
@@ -14967,7 +15722,7 @@ window.__hf={
   /* ---- v2.3 검증용: 보호 구역 좌표 + 카메라 오빗 상태 ---- */
   guardInfo(){ layoutTouchGuards();
     const rc=(el)=>{ if(!el) return null; const b=el.getBoundingClientRect(); return {l:Math.round(b.left), t:Math.round(b.top), r:Math.round(b.right), b:Math.round(b.bottom), w:Math.round(b.width), h:Math.round(b.height)}; };
-    return { version:'hf-4.6.0', marginWheel:GUARD.marginWheel, marginPedal:GUARD.marginPedal,
+    return { version:'hf-4.7.0', marginWheel:GUARD.marginWheel, marginPedal:GUARD.marginPedal,
       rects:GUARD.rects.map(r=>({l:r.l, t:r.t, r:r.r, b:r.b})),
       wheel:rc($('wheel')), pedalRow:rc($('pedalRow')), gearBox:rc($('gearBox')), brake:rc($('brakePedal')), accel:rc($('accelPedal')), actions:rc($('actions')),
       guardPtCount:GUARD.ptrs.size, camPtrCount:camPtrs.size,
@@ -14982,7 +15737,7 @@ window.__hf={
     return {active:game.titleTab, tabs, panels, docScrollW:document.documentElement.scrollWidth, innerW:innerWidth, docScrollH:document.documentElement.scrollHeight, innerH:innerHeight, scScrollW:sc?sc.scrollWidth:0, scClientW:sc?sc.clientWidth:0, scScrollTop:sc?sc.scrollTop:0, driver:($('tDriverName')||{}).textContent, recordsOpen:!$('records').hidden}; },
   shopTabs(){ const rc=(el)=>{ const b=el.getBoundingClientRect(); return {l:Math.round(b.left), t:Math.round(b.top), r:Math.round(b.right), b:Math.round(b.bottom), w:Math.round(b.width), h:Math.round(b.height)}; };
     const bar=document.querySelector('#shopRoot .shop-tabs');
-    return {version:'hf-4.6.0', active:shopActiveTab(), tab:game.shopTab, counts:shopCounts(),
+    return {version:'hf-4.7.0', active:shopActiveTab(), tab:game.shopTab, counts:shopCounts(),
       tabs:[...document.querySelectorAll('#shopRoot .shop-tab')].map(b=>({id:b.dataset.shopTab, text:b.textContent.trim(), on:b.classList.contains('on'), rect:rc(b), visible:b.getBoundingClientRect().width>1})),
       bar:bar?{rect:rc(bar), scrollW:bar.scrollWidth, clientW:bar.clientWidth, scrollable:bar.scrollWidth>bar.clientWidth+1}:null,
       cards:[...document.querySelectorAll('#shopRoot .shop-card')].map(c=>({cat:c.dataset.cat||null, veh:c.dataset.veh||null, opt:c.dataset.optcard||null})),
@@ -15024,7 +15779,7 @@ window.__hf={
     const mdl=(m)=>m?{rootVisible:!!(m.root&&m.root.visible), paint:hex(m.paint), premium:vis(m,'premium'), ledKit:vis(m,'ledKit'),
       head: (m.heads&&m.heads.lights&&m.heads.lights[0])?+m.heads.lights[0].intensity.toFixed(1):0,
       work: (m.heads&&m.heads.work)?+m.heads.work.intensity.toFixed(1):0, x:+m.root.position.x.toFixed(2), y:+m.root.position.y.toFixed(2), z:+m.root.position.z.toFixed(2)}:null;
-    return { version:'hf-4.6.0', active:!!PREVIEW.active, cat:PREVIEW.cat, variant:PREVIEW.variant, paintKey:PREVIEW.paintKey, led:!!PREVIEW.led, option:PREVIEW.option, action:PREVIEW.action,
+    return { version:'hf-4.7.0', active:!!PREVIEW.active, cat:PREVIEW.cat, variant:PREVIEW.variant, paintKey:PREVIEW.paintKey, led:!!PREVIEW.led, option:PREVIEW.option, action:PREVIEW.action,
       night:!!PREVIEW.night, headOn:!!PREVIEW.headOn, env:ENV.mode, savedEnv:PREVIEW.savedEnv, yaw:+PREVIEW.yaw.toFixed(3), pitch:+PREVIEW.pitch.toFixed(3), auto:!!PREVIEW.auto, dragging:!!PREVIEW.dragging,
       title:(($('spTitle')||{}).textContent||''), sub:(($('spSub')||{}).textContent||''), status:(($('spStatus')||{}).textContent||''),
       primary:(($('spPrimary')||{}).textContent||''), primaryDisabled:!!(($('spPrimary')||{}).disabled),
@@ -15045,7 +15800,7 @@ window.__hf={
   swInfo(){ const rc=(el)=>{ if(!el || el.hidden) return null; const b=el.getBoundingClientRect(); return {l:Math.round(b.left),t:Math.round(b.top),r:Math.round(b.right),b:Math.round(b.bottom),w:Math.round(b.width),h:Math.round(b.height)}; };
     const btns=[...document.querySelectorAll('#eqBar button, #actions button, #techPad button')].filter(b=>!b.hidden).map(b=>{ const r=b.getBoundingClientRect(); return {act:b.dataset.act||b.dataset.eq||b.id, id:b.id||null, l:Math.round(r.left), t:Math.round(r.top), w:Math.round(r.width), h:Math.round(r.height), disabled:!!b.disabled, on:b.classList.contains('on'), text:b.querySelector('.lbl')?b.querySelector('.lbl').textContent:(b.querySelector('.tb-lb')?b.querySelector('.tb-lb').textContent:''), svg:!!b.querySelector('svg'), dir:b.dataset.dir||null, lvl:b.dataset.lvl||null, ang:b.dataset.ang||null, coupled:b.dataset.coupled||null}; });
     const tip=$('swTip'); const ts=tip && !tip.hidden;
-    return { version:'hf-4.6.0', tab:(tut.tab||'basics'), practice:isPractice(), pTab:swPracticeTab(),
+    return { version:'hf-4.7.0', tab:(tut.tab||'basics'), practice:isPractice(), pTab:swPracticeTab(),
       ptoSw:!!TECH.ptoSw, ptoOn:!!TECH.ptoOn, hazardOn:!!game.hazardOn, drumMode:mixer.drumMode||'fwd', drumDir:mixer.drumDir, drumSpin:+mixer.drumSpin.toFixed(3),
       done:{ dump:swPracCount('dump'), trailer:swPracCount('trailer'), mixer:swPracCount('mixer'), tow:swPracCount('tow'), bus:swPracCount('bus'), small:swPracCount('small') },
       totals:{ dump:SW_TABS.dump.list.length, trailer:SW_TABS.trailer.list.length, mixer:SW_TABS.mixer.list.length, tow:SW_TABS.tow.list.length, bus:SW_TABS.bus.list.length, small:SW_TABS.small.list.length },
@@ -15098,7 +15853,7 @@ window.__hf={
     const toastEl=$('toast'), tr=toastEl?toastEl.getBoundingClientRect():null;
     const tpn=_hudRect('tutPanel');
     const ov=(a,b)=>{ if(!a||!b) return null; const w=Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left)); const h=Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)); return {w:Math.round(w),h:Math.round(h)}; };
-    return { version:'hf-4.6.0', active:!!tut.active, step:tut.step, tab:tut.tab||'basics',
+    return { version:'hf-4.7.0', active:!!tut.active, step:tut.step, tab:tut.tab||'basics',
       skipCount:document.querySelectorAll('#tutSkip, #tutTip button').length, skipById:!!document.getElementById('tutSkip'),
       tutActive:document.querySelectorAll('#tutTabs .tt-tab').length,
       spotHidden:spot?spot.hidden:null, spotBoxShadow:bsh, spotBorder:cs?cs.borderTopColor:null,
@@ -15110,7 +15865,7 @@ window.__hf={
   },
   brightInfo(){
     const cv=document.getElementById('scene'), sl=$('setBrightness');
-    return { version:'hf-4.6.0', value:game.brightness, slider:sl?sl.value:null, min:sl?sl.min:null, max:sl?sl.max:null,
+    return { version:'hf-4.7.0', value:game.brightness, slider:sl?sl.value:null, min:sl?sl.min:null, max:sl?sl.max:null,
       val:(($('setBrightVal')||{}).textContent||''), filter:cv?cv.style.filter:null, computed:cv?getComputedStyle(cv).filter:null,
       stored:store.get('hf_brightness',''), settingsOpen:!!settingsOpen, settingsVisible:!!($('settings') && !$('settings').hidden),
       sliderRect:(()=>{ if(!sl || $('settings').hidden) return null; const r=sl.getBoundingClientRect(); return {l:Math.round(r.left),t:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height)}; })() };
@@ -15121,6 +15876,47 @@ window.__hf={
   equipVehicle(cat, id){ shopEquip(cat, id); return vehicleEquipped(cat); },
   equipped(cat){ return vehicleEquipped(cat); },
   playMission(id){ startMission(id); return game.screen; },
+  /* ---- v4.7 검증용: 공식 가이드(바닥 포인트 화살표 + 핸들/페달 가이드) · 버스 노선 정류장 ---- */
+  examGuideInfo(){
+    const ent=examGuideEntry(); const c=EXAM.course;
+    const rc=(el)=>{ if(!el || el.hidden) return null; const cs=getComputedStyle(el); if(cs.display==='none') return null; const b=el.getBoundingClientRect(); if(b.width<1||b.height<1) return null;
+      return {l:Math.round(b.left),t:Math.round(b.top),r:Math.round(b.right),b:Math.round(b.bottom),w:Math.round(b.width),h:Math.round(b.height)}; };
+    const wg=$('wheelGuide'), chip=$('wgChip');
+    const ped=(pid,cid)=>{ const p=$(pid), ch=$(cid); return {cls:p?p.className:'', on:!!(p&&p.classList.contains('guide-on')), txt:ch?ch.textContent:null, visible:!!(ch&&!ch.hidden), rect:rc(ch), pedRect:rc(p)}; };
+    const a0=EXA.chev[0];
+    return {version:'hf-4.7.0', on:!!game.guide, active:!!EXAM.active, done:!!EXAM.done, mode:EXAM.mode, stage:EXAM.stageIdx, course:c?c.key:null, phase:EXAM.phase, key:EXG.key,
+      entry:ent?{w:ent.w||null, wc:ent.wc||EXG_WCHIP[ent.w]||'', a:ent.a||null, b:ent.b||null, stop:!!ent.stop}:null,
+      wheel:{hidden:!!(wg&&wg.hidden), cls:wg?wg.className:'', chip:chip?chip.textContent:null, rect:rc(wg), wheelRect:rc($('wheel'))},
+      pedals:{accel:ped('accelPedal','accelGuide'), brake:ped('brakePedal','brakeGuide'), motoThrottle:ped('motoThrottle','motoThrottleGuide'), motoBrake:ped('motoBrake','motoBrakeGuide')},
+      arrow: EXA.last ? Object.assign({visible:!!EXA.group.visible, matColor: a0?('#'+a0.m.material.color.getHexString()):null}, EXA.last) : {visible:!!(EXA.group&&EXA.group.visible)},
+      moto: motoUIOn()};
+  },
+  setGuide(on){ setGuideEnabled(on!==false, true); return game.guide; },
+  busMissionInfo(){
+    const M=game.mission, def=M&&M.def;
+    if(!def || def.eq!=='bus') return null;
+    const seq=(def.stops||[]).concat(def.finish?[def.finish]:[]);
+    const key=seq[Math.min(M.phase, seq.length-1)]; const st=key?BUS_STOPS[key]:null;
+    return {version:'hf-4.7.0', id:M.id, phase:M.phase, total:seq.length, rounds:def.rounds||null, stopT:+(M.stopT||0).toFixed(2), curKey:key||null,
+      cur:st?{x:st.x,z:st.z,name:st.name}:null, dist:st?+Math.hypot(bus.x-st.x, bus.z-st.z).toFixed(2):null, v:+bus.v.toFixed(2),
+      done:!!M.done, variant:busDriveId(), modelBusId:bus.model?bus.model.__busId:null, modelVisible:!!(bus.model&&bus.model.root.visible),
+      stopsVisible:!!(BUSSTOP.group&&BUSSTOP.group.visible), rings:BUSSTOP.items.map(it=>({key:it.key, visible:!!it.ring.visible, op:+it.mat.opacity.toFixed(2), color:'#'+it.mat.color.getHexString()})).filter(r=>r.visible),
+      ringR:BUSSTOP.R, cleared:Object.assign({}, game.cleared), money:game.money, carried:!!(M.def)};
+  },
+  hazardInfo(){
+    const targets=hazardTargets();
+    const infos=targets.map(m=>{ const hz=m.__hz; return hz?{lamps:hz.lamps.length, lit:hz.lit, color:'#'+hz.lamps[0].mat.color.getHexString(), glow:+(hz.sprites[0].material.opacity||0).toFixed(2), rootVisible:!!m.root.visible, box:hz.box}:null; }).filter(Boolean);
+    return {version:'hf-4.7.0', on:hazardOnNow(), exam:!!EXAM.active, mode:EXAM.mode||null, active:game.active, t:+HAZ.t.toFixed(2), phase:HAZ.phase, lit:!!HAZ.lit, count:HAZ.count, lampCount:HAZ.lampCount||0, targets:infos,
+      ticks:(sound.stats&&sound.stats.hazardTicks)||0, dash:document.querySelectorAll('#cockpit .cp-lamp[data-lamp="hazard"].on').length, dashText:(document.querySelector('#cockpit .cp-lamp[data-lamp="hazard"] .cp-lamp-tx')||{}).textContent||null};
+  },
+  hazSet(t){ HAZ.t=Number(t)||0; return {t:HAZ.t, lit:HAZ.lit, phase:HAZ.phase}; },
+  busPlace(o){ o=o||{};
+    const M=game.mission; if(!M || !M.def || M.def.eq!=='bus') return false;
+    if(typeof o.x==='number' && typeof o.z==='number'){ examSetBusPose(o.x, o.z, (typeof o.h==='number')?o.h:bus.h); bus.y=groundH(bus.x,bus.z); }
+    if(typeof o.v==='number'){ bus.v=o.v; bus.prevV=o.v; }
+    if(o.artH!==undefined){ busArt.h=o.artH; }
+    cam.snap=true; return this.busMissionInfo();
+  },
   truckPose(x,z,h){ resetTruck(x===undefined?W.spawnTruck.x:x, z===undefined?W.spawnTruck.z:z, h||0); setGear('D', true); return this.snap().truck; },
   worldSpawn(){ return {truck:Object.assign({},W.spawnTruck), hopper:Object.assign({},W.hopper)}; },
   dumpInfo(){
@@ -15135,7 +15931,7 @@ window.__hf={
       return {id, name:v?v.name:GARAGE_BASE.dump.name, ton:sp.ton, price:v?v.price:0, scale:sp.scale, pay:sp.pay,
         owned:(id==='base')||!!game.garageOwned[id], equipped:vehicleEquipped('dump')===id, modelKey:key, cached:!!m, bbox:m?_box(m):null};
     });
-    return { version:'hf-4.6.0', equipped:vehicleEquipped('dump'), spec:{ton:spec.ton, scale:spec.scale, pay:spec.pay, builder:spec.builder||'std'},
+    return { version:'hf-4.7.0', equipped:vehicleEquipped('dump'), spec:{ton:spec.ton, scale:spec.scale, pay:spec.pay, builder:spec.builder||'std'},
       live: live? { key:live.__dumpKey||null, rootScale:+live.root.scale.x.toFixed(3), bbox:_box(live), visible:!!live.root.visible,
         bedAngle:+truck.bedAngle.toFixed(3), bedFront:live.bedPts?_pt(live.bedPts.front):null, bedRear:live.bedPts?_pt(live.bedPts.rear):null,
         cylGap: live.cyls && live.cyls[0] && live.cyls[0].dbg ? live.cyls[0].dbg.gap : null } : null,
@@ -15153,7 +15949,7 @@ window.__hf={
     let badges=0, words=0, visible=0; const list=[];
     scene.traverse(o=>{ if(o.isMesh && o.userData && o.userData.hyun){ badges++; const k=o.userData.hyun.kind; if(k==='plate') words++; let vis=o.visible,p=o.parent; while(p){ if(!p.visible){ vis=false; break; } p=p.parent; } if(vis) visible++;
       list.push({kind:k, name:o.name, visible:!!vis}); } });
-    return {version:'hf-4.6.0', cockpitTexts:texts, cockpitHasHyun:texts.filter(t=>t==='HYUN').length, hmGlyphs, badges:list.length, plates:list.filter(x=>x.kind==='plate').length, words:list.filter(x=>x.kind!=='plate').length, visibleBadges:visible};
+    return {version:'hf-4.7.0', cockpitTexts:texts, cockpitHasHyun:texts.filter(t=>t==='HYUN').length, hmGlyphs, badges:list.length, plates:list.filter(x=>x.kind==='plate').length, words:list.filter(x=>x.kind!=='plate').length, visibleBadges:visible};
   },
   examLeadinInfo(){
     const out=[]; const grp=world.examGroup;
@@ -15182,7 +15978,7 @@ window.__hf={
     const visTr=Object.keys(TRAILER_MODELS).filter(k=>TRAILER_MODELS[k].root.visible);
     const visTw=Object.keys(TOW_MODELS).filter(k=>TOW_MODELS[k].root.visible);
     const examModel=(EXAM.active||world.examGroup)?{mode:EXAM.mode||null, active:!!EXAM.active, trailerKey:(exRig.tsModel&&exRig.tsModel.__trKey)||null, towKey:(exRig.trModel&&exRig.trModel.__twKey)||null, trVisible:!!(exRig.tsRoot&&exRig.tsRoot.visible), towVisible:!!(exRig.trRoot&&exRig.trRoot.visible), equippedTrailer:vehicleEquipped('trailer'), equippedTow:vehicleEquipped('tow'), visibleTrailerModels:visTr, visibleTowModels:visTw}:null;
-    return {version:'hf-4.6.0', guides:out, tickCount:ticks, align:EXAM_ALIGN, half:EXAM_HALF, start, examModel, alignCheck};
+    return {version:'hf-4.7.0', guides:out, tickCount:ticks, align:EXAM_ALIGN, half:EXAM_HALF, start, examModel, alignCheck};
   },
   trailerLineupInfo(){
     const _box=(m)=>{ if(!m||!m.root) return null; try{ m.root.updateMatrixWorld(true); const b=new THREE.Box3(); const sz=new THREE.Vector3(); let n=0;
@@ -15191,7 +15987,7 @@ window.__hf={
     const items=TRAILER_TIER_ORDER.map(id=>{ const v=GARAGE_VEHICLES[id]||null, sp=trailerSpecOf(id), key=trailerModelKey(id), m=TRAILER_MODELS[key]||null;
       return {id, name:v?v.name:sp.name, price:v?v.price:0, pay:sp.pay, owned:(id==='base')||!!game.garageOwned[id], equipped:vehicleEquipped('trailer')===id, modelKey:key, cached:!!m, bbox:m?_box(m):null}; });
     const live=trailer.model;
-    return {version:'hf-4.6.0', equipped:vehicleEquipped('trailer'), spec:{pay:trailerSpecOf(vehicleEquipped('trailer')).pay},
+    return {version:'hf-4.7.0', equipped:vehicleEquipped('trailer'), spec:{pay:trailerSpecOf(vehicleEquipped('trailer')).pay},
       live: live?{key:live.__trKey||null, visible:!!live.root.visible, hasVtop:!!live.vtop, vtopVisible:live.vtop?!!live.vtop.visible:null, bbox:_box(live)}:null,
       items, cachedKeys:Object.keys(TRAILER_MODELS), payMul:SHOPFX.payMul.trailer,
       preview:{active:!!PREVIEW.active, cat:PREVIEW.cat, variant:PREVIEW.variant, modelKey:PREVIEW_TRAILER_MODEL?(PREVIEW_TRAILER_MODEL.__trKey||null):null, bbox:PREVIEW_TRAILER_MODEL?_box(PREVIEW_TRAILER_MODEL):null}};
@@ -15203,7 +15999,7 @@ window.__hf={
     const items=TOW_TIER_ORDER.map(id=>{ const v=GARAGE_VEHICLES[id]||null, sp=towSpecOf(id), key=towModelKey(id), m=TOW_MODELS[key]||null;
       return {id, name:v?v.name:sp.name, price:v?v.price:0, pay:sp.pay, sway:sp.sway, owned:(id==='base')||!!game.garageOwned[id], equipped:vehicleEquipped('tow')===id, modelKey:key, cached:!!m, bbox:m?_box(m):null}; });
     const live=towTruck.model;
-    return {version:'hf-4.6.0', equipped:vehicleEquipped('tow'), spec:{pay:towSpecOf(vehicleEquipped('tow')).pay, sway:towSpecOf(vehicleEquipped('tow')).sway},
+    return {version:'hf-4.7.0', equipped:vehicleEquipped('tow'), spec:{pay:towSpecOf(vehicleEquipped('tow')).pay, sway:towSpecOf(vehicleEquipped('tow')).sway},
       live: live?{key:live.__twKey||null, visible:!!live.root.visible, paint:'#'+live.paint.color.getHexString(), wheels:live.wheels.length, hasBoom:!!live.boomG, hasRot:!!live.rotG, bedCar:!!live.bedCar, bbox:_box(live)}:null,
       items, cachedKeys:Object.keys(TOW_MODELS), payMul:SHOPFX.payMul.tow, towSwayMul:SHOPFX.towSwayMul,
       preview:{active:!!PREVIEW.active, cat:PREVIEW.cat, variant:PREVIEW.variant, modelKey:PREVIEW_TOW_MODEL?(PREVIEW_TOW_MODEL.__twKey||null):null, bbox:PREVIEW_TOW_MODEL?_box(PREVIEW_TOW_MODEL):null}};
@@ -15217,7 +16013,7 @@ window.__hf={
       return {id, name:v?v.name:GARAGE_BASE.bus.name, price:v?v.price:0, owned:(id==='base')||!!game.garageOwned[id], equipped:vehicleEquipped('bus')===id, modelKey:key, cached:!!m,
         len:sp.len, wid:sp.wid, roof:sp.roof, wb:(sp.cfg||{}).wb, maxF:(sp.cfg||{}).maxF, paint:'#'+(sp.paint>>>0).toString(16).padStart(6,'0'), bbox:m?_box(m):null}; });
     const live=bus.model;
-    return {version:'hf-4.6.0', equipped:vehicleEquipped('bus'), driveId:busDriveId(), active:game.active,
+    return {version:'hf-4.7.0', equipped:vehicleEquipped('bus'), driveId:busDriveId(), active:game.active,
       live: live?{busId:live.__busId||null, key:live.__busKey||null, visible:!!live.root.visible, bbox:_box(live), hasArt:!!live.artCfg, wheels:live.wheels.length, rearWheels:(live.rearWheels||[]).length}:null,
       items, cachedKeys:Object.keys(BUS_MODELS),
       preview:{active:!!PREVIEW.active, cat:PREVIEW.cat, variant:PREVIEW.variant, busId:PREVIEW_BUS_MODEL?(PREVIEW_BUS_MODEL.__busId||null):null, bbox:PREVIEW_BUS_MODEL?_box(PREVIEW_BUS_MODEL):null},
@@ -15240,7 +16036,7 @@ window.__hf={
         rearGrotY:+(m.rearG?m.rearG.rotation.y:0).toFixed(3), bellowsRotY:+(m.bellowsG?m.bellowsG.rotation.y:0).toFixed(3),
         rearGpos:m.rearG?[+m.rearG.position.x.toFixed(2), +m.rearG.position.z.toFixed(2)]:null };
     }
-    return {version:'hf-4.6.0', active:game.active, missionId:game.mission?game.mission.id:null, exam:!!EXAM.active, driveId:busDriveId(), spec:busSpecOf(busDriveId()).id,
+    return {version:'hf-4.7.0', active:game.active, missionId:game.mission?game.mission.id:null, exam:!!EXAM.active, driveId:busDriveId(), spec:busSpecOf(busDriveId()).id,
       modelBusId:m?m.__busId:null, modelVisible:!!(m&&m.root.visible),
       x:+bus.x.toFixed(3), z:+bus.z.toFixed(3), y:+bus.y.toFixed(3), h:+bus.h.toFixed(4), v:+bus.v.toFixed(2), steer:+bus.steer.toFixed(3), spin:+bus.spin.toFixed(2), yawRate:+bus.yawRate.toFixed(3),
       cfg:{wb:+busCfgOf(busDriveId()).wb.toFixed(2), maxF:busCfgOf(busDriveId()).maxF, maxSteer:busCfgOf(busDriveId()).maxSteer},
@@ -15260,13 +16056,13 @@ window.__hf={
     return this.busFreeInfo();
   },
   rankInfo(){ const R=game.rank||{};
-    return {version:'hf-4.6.0', registered:!!R.registered, dist:+(R.dist||0).toFixed(2), time:+(R.time||0).toFixed(2), bestExam:R.bestExam||0,
+    return {version:'hf-4.7.0', registered:!!R.registered, dist:+(R.dist||0).toFixed(2), time:+(R.time||0).toFixed(2), bestExam:R.bestExam||0,
       sessionDist:+(R.sessionDist||0).toFixed(2), sessionTime:+(R.sessionTime||0).toFixed(2),
       stored:{dist:store.get('hf_dist_m',null), playSec:store.get('hf_play_sec',null), examBest:store.get('hf_exam_best',null), reg:store.get('hf_rank_reg',null), at:store.get('hf_rank_at',null)},
       records:this.recordsInfo() };
   },
   examTiresInfo(){
-    const out={version:'hf-4.6.0', lineHalf:LINE_HALF, contactTol:WHEEL_CONTACT_TOL, contactLimOf:(h)=>+wheelContactLim(h).toFixed(3), modes:[]};
+    const out={version:'hf-4.7.0', lineHalf:LINE_HALF, contactTol:WHEEL_CONTACT_TOL, contactLimOf:(h)=>+wheelContactLim(h).toFixed(3), modes:[]};
     const add=(mode, label, models, list)=>{
       const a=_hfTireAudit(label, models, list); out.modes.push({mode, label, rows:a.rows});
     };
@@ -15289,7 +16085,7 @@ window.__hf={
     const m=examSingleModels.class2_moto; let meshes=0, mats=new Set(); if(m && m.body){ m.body.traverse(o=>{ if(o.isMesh){ meshes++; } }); }
     const rgr=$('gearR'); const gd=$('gearD');
     const bar=document.getElementById('motoBarRot');
-    return { version:'hf-4.6.0', uiOn:document.body.classList.contains('moto-ui'), motoUIOn:motoUIOn(),
+    return { version:'hf-4.7.0', uiOn:document.body.classList.contains('moto-ui'), motoUIOn:motoUIOn(),
       gear:ctrl.gear, gearRDisplay:rgr?getComputedStyle(rgr).display:null, gearDlabel:gd?(gd.querySelector('i')||{}).textContent:null,
       gearNlabel:$('gearN')?($('gearN').querySelector('i')||{}).textContent:null,
       wheel:rc($('wheel')), barSvg:rc($('motoBarSvg')), wheelSvg:rc($('wheelSvg')), barTransform:bar?(bar.getAttribute('transform')||''):null,
@@ -15301,12 +16097,12 @@ window.__hf={
     mats:world.hopperFadeMats?world.hopperFadeMats.length:0, transparent:world.hopperFadeMats?world.hopperFadeMats.filter(x=>x.m.transparent).length:0,
     opacity:world.hopperFadeMats&&world.hopperFadeMats[0]?+world.hopperFadeMats[0].m.opacity.toFixed(3):null,
     cam:camera?{x:+camera.position.x.toFixed(2), y:+camera.position.y.toFixed(2), z:+camera.position.z.toFixed(2)}:null }; },
-  version:'hf-4.6.0',
+  version:'hf-4.7.0',
   /* ---- v3.1 검증용: 현장 1.5× 확장 · 도로망 · 과태료 ---- */
   siteInfo(){ const roads={};
     for(const k of ROAD_KEYS){ const r=world['road'+k]; if(!r) continue; roads[k]={len:+r.len.toFixed(2), width:ROAD_W[k], paveHalf:ROAD_PAVE[k], name:ROAD_NAMES[k], ctrl:W['road'+k], samples:roadPts[k].length}; }
     const pads=PADS_PAVED.map(p=>({name:p.name,x:p.x,z:p.z,w:p.w,d:p.d}));
-    return { version:'hf-4.6.0', scale:SITE_SCALE, roads, pads, unload:Object.assign({},W.unload), pour:Object.assign({},W.pour),
+    return { version:'hf-4.7.0', scale:SITE_SCALE, roads, pads, unload:Object.assign({},W.unload), pour:Object.assign({},W.pour),
       W:{ hopper:W.hopper, unload:W.unload, cargoBay:W.cargoBay, pour:W.pour, pad:W.pad, dockPark:W.dockPark, parking:W.parking, office:W.office, rampMark:W.rampMark,
           spawnTruck:W.spawnTruck, spawnRig:W.spawnRig, truckSpawnM5:W.truckSpawnM5, mixerSpawn:W.mixerSpawn, mixerIdle:W.mixerIdle, mound:W.mound, hill:W.hill,
           fenceX:W.fenceX, fenceZ:W.fenceZ, deckX0:W.deckX0, deckX1:W.deckX1, deckZ0:W.deckZ0, deckZ1:W.deckZ1, dockFaceX:W.dockFaceX,
@@ -15403,7 +16199,7 @@ window.__hf={
     const knobM=/translate\(\s*[-\d.]+\s*,\s*(-?[\d.]+)\)/.exec(knb?(knb.getAttribute('transform')||''):'');
     const rv=(v)=>(v===null||v===undefined)?null:+v.toFixed(2);
     const wdeg=rotOf(whl);
-    return { version:'hf-4.6.0', camMode:game.camMode, hidden:el.hidden, bodyClass:document.body.classList.contains('cockpit-on'),
+    return { version:'hf-4.7.0', camMode:game.camMode, hidden:el.hidden, bodyClass:document.body.classList.contains('cockpit-on'),
       blockers:{ truck:bl(truck.model), tractor:bl(tractor.model), trailer:bl(trailer.model), mixer:bl(mixer.model), tow:bl(towTruck.model), bus:bl(bus.model), exSmallTow:bl(exSmall.tow), active:bl(cur) },
       layout: wideShown?'wide':'mini', wideShown:wideShown,
       wheelDeg:+(wheel.deg||0).toFixed(1), steerWheelDeg:rv(wdeg), steerWheelTransform: whl?(whl.getAttribute('transform')||''):'',
