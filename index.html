@@ -7451,6 +7451,7 @@ const UPDATES=[
     '기본 시작 카메라 25~27% 줌인(덤프 19 · 트레일러 28 · 믹서 20 · 견인차 24) + 상단 💺 운전석 1탭 토글(3인칭 ↔ 운전석, 전 차종): 운전석은 앞유리 틴팅·와이퍼를 숨긴 밝은 시야 + 하단 대시보드(실시간 회전 핸들 · 계기판 · D/N/R 기어 레버)',
     '후진(R) 자동 후방 카메라: 3인칭·운전석 모두 좌상단 PiP 자동 표시(✕로 닫아도 D/N 후 R 재진입 시 자동 열림) · 실제 후방 영상 + 선명한 3m/1.5m/0.5m 가이드라인 · 견인 중에는 고장 승용차와 언더리프트가 보이는 각도',
     '대형차 에어 브레이크 해제 배기음 「치이이익—」(WebAudio): 풋브레이크를 0.2초 이상 밟았다 떼는 순간 · T-브레이크 노브 토글 시 1회 재생(음소거 존중)',
+    '핸들 자동 복귀 완화: 손을 뗀 뒤 센터 복귀를 기존의 약 30% 속도로 3배 이상 천천히 — 정차·저속에서는 실차처럼 거의 유지, 주행 중에만 부드럽게 복귀',
    ]},
   {v:'v3.4', date:'2026-12-31', now:false, title:'실물 조작 스위치 · 기초반 3종 스위치 연습실 · 실물 레미콘·현대 유니버스 버스',
    items:[
@@ -7885,8 +7886,16 @@ function updateSteering(dt){
     if(kL!==kR){
       wheel.deg=clamp(wheel.deg+(kR-kL)*420*dt, -WHEEL_MAX, WHEEL_MAX);   // 키보드 조향: 초당 420° (최대 ±200°)
     } else if(wheel.deg!==0){
-      // 손을 뗀 뒤 자동 센터 복귀 — 임계 감쇠(출렁거림 없음)로 빠르게 중앙으로
-      wheel.deg=damp(wheel.deg, 0, 13, dt);
+      // v3.5 — [현수님 피드백] 손을 뗀 뒤 자동 센터 복귀를 3배 이상 천천히(기존 13 → 주행 3.9 ≈ 30%)
+      //   · 정차/저속(|v| < 1.5 m/s)은 실차처럼 거의 그대로 유지(아주 느린 복귀 1.1)
+      //   · 주행 중에는 부드럽고 일정하게 천천히 센터로 (출렁임·과보정 방지)
+      let spd=0;
+      if(game.screen==='play'){
+        if(EXAM.active) spd=Math.abs(EXAM.mode==='large_bus'?bus.v:exRig.tr.v);
+        else spd=Math.abs(game.active==='dump'?truck.v:(game.active==='mixer'?mixer.v:(game.active==='tow'?towTruck.v:tractor.v)));
+      }
+      const backRate = spd < 1.5 ? 1.1 : 3.9;
+      wheel.deg=damp(wheel.deg, 0, backRate, dt);
       if(Math.abs(wheel.deg)<0.05) wheel.deg=0;
     }
   }
