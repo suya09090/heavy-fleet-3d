@@ -407,12 +407,12 @@ body.exam-on #gaugeBox{display:none !important;}
   white-space:normal;width:max-content;max-width:min(520px,calc(100vw - 440px));pointer-events:none;}
 
 /* ---------- 기초반(튜토리얼) 스포트라이트 + 말풍선 ---------- */
-#tutSpot{position:fixed;z-index:46;border-radius:16px;border:3px solid #F59E0B;pointer-events:none;
-  box-shadow:0 0 0 9999px rgba(2,6,23,.42), 0 0 0 4px rgba(245,158,11,.35), 0 0 22px rgba(245,158,11,.85);
+#tutSpot{position:fixed;z-index:46;border-radius:16px;border:4px solid #F59E0B;pointer-events:none;
+  box-shadow:0 0 0 4px rgba(245,158,11,.38), 0 0 24px rgba(245,158,11,.92), inset 0 0 18px rgba(245,158,11,.42);
   animation:tutpulse 1.1s ease-in-out infinite;}
 @keyframes tutpulse{
-  0%,100%{border-color:#F59E0B;box-shadow:0 0 0 9999px rgba(2,6,23,.42), 0 0 0 4px rgba(245,158,11,.35), 0 0 18px rgba(245,158,11,.8);}
-  50%{border-color:#38BDF8;box-shadow:0 0 0 9999px rgba(2,6,23,.42), 0 0 0 7px rgba(56,189,248,.42), 0 0 30px rgba(56,189,248,.95);}
+  0%,100%{border-color:#F59E0B;box-shadow:0 0 0 4px rgba(245,158,11,.38), 0 0 22px rgba(245,158,11,.9), inset 0 0 16px rgba(245,158,11,.40);}
+  50%{border-color:#38BDF8;box-shadow:0 0 0 8px rgba(56,189,248,.46), 0 0 34px rgba(56,189,248,.98), inset 0 0 22px rgba(56,189,248,.50);}
 }
 #tutTip{position:fixed;z-index:47;max-width:min(262px,74vw);padding:8px 11px 9px;border-radius:12px;
   background:rgba(15,23,42,var(--hud-alpha));border:1px solid rgba(56,189,248,.55);color:#E2E8F0;box-shadow:0 10px 30px rgba(2,6,23,.55);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
@@ -420,9 +420,6 @@ body.exam-on #gaugeBox{display:none !important;}
 #tutTip .tut-head{display:flex;align-items:center;gap:6px;margin-bottom:3px;font-size:11px;font-weight:800;color:#38BDF8;font-variant-numeric:tabular-nums;}
 #tutTip .tut-title{color:#FBBF24;}
 #tutMsg{font-weight:700;word-break:keep-all;}
-#tutSkip{pointer-events:auto;margin-top:7px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(56,189,248,.45);
-  background:rgba(56,189,248,.12);color:#E0F2FE;font-size:12.5px;font-weight:800;}
-#tutSkip:active{transform:scale(.96);}
 
 /* ---------- 충격 비네트 플래시 ---------- */
 #hitFlash{position:fixed;inset:0;z-index:14;pointer-events:none;opacity:0;
@@ -911,6 +908,8 @@ body.preview-open #title{visibility:hidden;pointer-events:none;}
 #shopPreview .sp-paint.locked small{color:#94A3B8;}
 #shopPreview .sp-paint.on{border-color:#FBBF24;background:rgba(245,158,11,.2);color:#fff;box-shadow:0 0 0 1px rgba(251,191,36,.28) inset;}
 #shopPreview .sp-variants{gap:6px;}
+#shopPreview .sp-variants.scroll{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;padding-bottom:3px;scrollbar-width:thin;}
+#shopPreview .sp-variants.scroll .sp-vbtn{flex:0 0 auto;min-width:78px;padding:0 8px;}
 #shopPreview .sp-vbtn{flex:1;min-height:40px;border-radius:11px;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);color:#CBD5E1;font-family:inherit;font-size:12px;font-weight:800;
   display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.08;padding:2px 4px;min-width:0;}
 #shopPreview .sp-vbtn small{font-size:9px;font-weight:800;color:#94A3B8;}
@@ -1627,7 +1626,6 @@ body.tut-mode #missionCard, body.tut-mode #statusChip{display:none !important;}
 <div id="tutTip" hidden role="dialog" aria-label="기초반 안내">
   <div class="tut-head"><span id="tutStep">1 / 5</span><span class="tut-title">기초반</span></div>
   <div id="tutMsg">…</div>
-  <button type="button" id="tutSkip">건너뛰기 ›</button>
 </div>
 
 <!-- v3.4 기초반 4탭(조작 기초 · 덤프 · 트레일러 · 믹서 스위치 연습실) + 좌상단 실물 스위치 설명 캡슐 -->
@@ -1695,6 +1693,11 @@ body.tut-mode #missionCard, body.tut-mode #statusChip{display:none !important;}
       <h3>🪟 알림창 투명도<span class="alpha-val" id="setAlphaVal">50%</span></h3>
       <div class="alpha-row"><span>20%</span><input type="range" id="setHudAlpha" min="20" max="90" step="5" value="50" aria-label="알림창 투명도"><span>90%</span></div>
       <div class="alpha-note">낮출수록 알림창 뒤 바탕이 더 비쳐 보입니다 · 조절 즉시 미리보기 반영 · 자동 저장</div>
+    </div>
+    <div class="set-block">
+      <h3>🔆 화면 밝기<span class="alpha-val" id="setBrightVal">100%</span></h3>
+      <div class="alpha-row"><span>60%</span><input type="range" id="setBrightness" min="60" max="160" step="5" value="100" aria-label="화면 밝기"><span>160%</span></div>
+      <div class="alpha-note">3D 화면(캔버스)만 밝아지고 알림창·버튼 글자는 그대로 선명하게 유지됩니다 · 조절 즉시 반영 · 자동 저장</div>
     </div>
     <div class="set-block"><h3>🚛 덤프트럭 도색</h3><div class="swatches" id="paintDump"></div></div>
     <div class="set-block"><h3>🚚 트레일러 도색</h3><div class="swatches" id="paintTrailer"></div></div>
@@ -1895,7 +1898,7 @@ const game={
   records:{best:{}, runs:0, streak:0, nick:'초보 기사', friends:[]},
   licenses:{},                                     // v2.1 면허시험 합격 기록
   /* v3.0 — 차고·상점 · 별명 · 탭 · 알림창 투명도 */
-  nickSet:false, titleTab:'license', hudAlpha:50,
+  nickSet:false, titleTab:'license', hudAlpha:50, brightness:100,
   garageOwned:{}, garageEquip:{dump:'base', trailer:'base', mixer:'base', bus:'base', tow:'base'},
   optOwned:{}, optActive:{}, shopPaint:'',
   hazardOn:false,                                 // v3.4 비상등(일반 주행·연습)
@@ -3293,6 +3296,8 @@ function buildTruckModel(){
   // ---- bed (적재함) — 피벗(힌지)은 트럭 뒤쪽 끝(테일게이트·후미등 위)
   // bedRoot: 힌지 기준 회전 그룹 · bed: 기존 좌표(앞쪽 기준) 유지용 오프셋 그룹
   const bedRoot=new THREE.Group(); bedRoot.position.set(-4.35,1.45,0); body.add(bedRoot);
+  const _bfP=new THREE.Object3D(); _bfP.position.set(5.4,1.45,0); bedRoot.add(_bfP);   // v4.2 — 덤핑 방향 진단용(앞쪽 상단)
+  const _brP=new THREE.Object3D(); _brP.position.set(0,0.2,0); bedRoot.add(_brP);      // v4.2 — 뒤쪽 힌지
   const bed=new THREE.Group(); bed.position.set(5.6,0,0); bedRoot.add(bed);
   bx(5.6,0.16,2.5,M.steelD,-2.8,0.08,0,bed);
   bx(5.6,0.22,0.14,M.steelD,-2.8,-0.1,0.42,bed); bx(5.6,0.22,0.14,M.steelD,-2.8,-0.1,-0.42,bed);
@@ -3345,7 +3350,7 @@ function buildTruckModel(){
   bx(0.06,1.1,0.06,M.steel,1.27,2.25,0.80,body); bx(0.06,1.1,0.06,M.steel,1.57,2.25,0.80,body);
   for(let i=0;i<6;i++){ bx(0.07,1.2,0.06,M.steel,-0.15-i*1.04,0.75,1.365,bed); bx(0.07,1.2,0.06,M.steel,-0.15-i*1.04,0.75,-1.365,bed); }  // 적재함 보강 리브
   bx(5.6,0.09,0.025,M.reflect,-2.8,1.54,1.338,bed); bx(5.6,0.09,0.025,M.reflect,-2.8,1.54,-1.338,bed);   // 반사 안전띠
-  bx(0.025,0.12,2.4,M.reflect,-5.70,0.22,0,tailgate);
+  bx(0.025,0.12,2.4,M.reflect,-0.09,0.22,0,tailgate);   // v4.2 — 테일게이트 반사띠 위치 보정(테일게이트 로컬 좌표 기준, 이전엔 차체 5.6m 뒤에 떠 있었음)
   // 25톤 프리미엄 외형 (구매·장착 시 표시)
   const prem=new THREE.Group(); prem.visible=false; body.add(prem);
   for(const s of [-1,1]){
@@ -3369,10 +3374,306 @@ function buildTruckModel(){
   const seat=new THREE.Object3D(); seat.position.set(3.15,3.08,-0.58); body.add(seat);
   const seatTarget=new THREE.Object3D(); seatTarget.position.set(10,-1.0,0); seat.add(seatTarget);
 
-  const model={root, body, paint, bed, bedRoot, tailgate, heaps, pourPoint, cyls, wheels, frontPivots, seat, seatTarget, premium:prem};
+  const model={root, body, paint, bed, bedRoot, tailgate, heaps, pourPoint, cyls, wheels, frontPivots, seat, seatTarget, premium:prem, bedPts:{front:_bfP, rear:_brP}};
   model.ledKit=makeLedKit(body, 3.85, 3.92, 0.78);
   addHeadlights(body, model, 4.46, 1.46, 0.86);
   return model;
+}
+
+/* ============================================================
+   v4.2 — 덤프트럭 1톤 ~ 450톤 라인업
+   (BelAZ 75710 · CAT 797F · Liebherr T 282C · Terex 33-19 Titan)
+============================================================ */
+const DUMP_TIER_ORDER=['base','dump_1t','dump_2_5t','dump_5t','dump_15t','dump_premium','dump_100t','dump_titan','dump_t282c','dump_797f','dump_75710'];
+const DUMP_SPECS={
+  base:{id:'base', ton:25, scale:1.0, pay:1.0, maxF:1.0, acc:1.0, brakeMul:1.0, steer:1.0, builder:'std', chip:'25톤 기본',
+        desc:'25톤 대형 건설 덤프 · 무료 기본 보유 · 수익 1.0×'},
+  dump_1t:{id:'dump_1t', ton:1, scale:0.68, pay:0.7, maxF:0.95, acc:1.4, brakeMul:0.95, steer:1.12, builder:'std', paint:0x2f70d4, decal:'1 TON', chip:'1톤',
+        desc:'1톤 소형 덤프 · 입문용 컴팩트 · 민첩한 기동 · 수익 0.7×'},
+  dump_2_5t:{id:'dump_2_5t', ton:2.5, scale:0.74, pay:0.75, maxF:0.98, acc:1.3, brakeMul:0.98, steer:1.08, builder:'std', paint:0xe9eef4, decal:'2.5 TON', chip:'2.5톤',
+        desc:'2.5톤 소형 덤프 · 가벼운 몸놀림 · 수익 0.75×'},
+  dump_5t:{id:'dump_5t', ton:5, scale:0.82, pay:0.85, maxF:1.0, acc:1.18, brakeMul:1.0, steer:1.04, builder:'std', paint:0xf4b11c, decal:'5 TON', chip:'5톤',
+        desc:'5톤 중형 덤프 · 도심 건설 현장 단골 · 수익 0.85×'},
+  dump_15t:{id:'dump_15t', ton:15, scale:0.92, pay:0.95, maxF:1.0, acc:1.06, brakeMul:1.0, steer:1.0, builder:'std', paint:0xf06a1f, decal:'15 TON', chip:'15톤',
+        desc:'15톤 대형 덤프 · 묵직한 적재감 · 수익 0.95×'},
+  dump_premium:{id:'dump_premium', ton:25, scale:1.0, pay:1.15, maxF:1.06, acc:1.15, brakeMul:1.18, steer:1.0, builder:'std', chip:'25톤 프리미엄',
+        desc:'25톤 프리미엄 덤프 · 수익 +15% · 듀얼 크롬 스택 · 루프 스포일러 · 가속·제동 향상'},
+  dump_100t:{id:'dump_100t', ton:100, scale:1.18, pay:1.3, maxF:0.9, acc:0.72, brakeMul:1.05, steer:0.94, builder:'mining', tireR:1.12, grilleSlats:12, decal:'100 TON', chip:'100톤',
+        paint:0xf2b233, cab:0xf2b233, accent:0x1a1e24, bed:0xf2b233,
+        axles:[{x:2.95, steer:true, zs:[-1.5,1.5]},{x:-2.55, zs:[-1.16,-1.72,1.16,1.72]}],
+        desc:'100톤 광산용 덤프 · 중대형 마이닝 클래스 · 수익 1.3×'},
+  dump_titan:{id:'dump_titan', ton:350, scale:1.34, pay:1.75, maxF:0.74, acc:0.5, brakeMul:1.05, steer:0.96, builder:'mining', tireR:1.1, grilleSlats:8, decal:'TEREX 33-19 TITAN', chip:'타이탄',
+        paint:0x94c93d, cab:0x94c93d, accent:0x1b1f16, bed:0x94c93d,
+        axles:[{x:2.95, steer:true, zs:[-1.5,1.5]},{x:-1.15, zs:[-1.16,-1.72,1.16,1.72]},{x:-3.15, zs:[-1.16,-1.72,1.16,1.72]}],
+        desc:'350톤 테렉스 33-19 타이탄 · 1973 클래식 연녹색 · 6×6 3축 구조 · 수익 1.75×'},
+  dump_t282c:{id:'dump_t282c', ton:360, scale:1.36, pay:1.85, maxF:0.72, acc:0.48, brakeMul:1.05, steer:0.96, builder:'mining', tireR:1.12, grilleSlats:6, decal:'LIEBHERR T 282C', chip:'T 282C',
+        paint:0xf1f5f9, cab:0xf1f5f9, accent:0x12161b, bed:0xf1f5f9, truss:true, cabFlat:true,
+        axles:[{x:2.95, steer:true, zs:[-1.5,1.5]},{x:-2.55, zs:[-1.16,-1.72,1.16,1.72]}],
+        desc:'360톤 리브헤어 T 282C · 화이트/블랙 직선형 캐빈 · 특수 강재 프레임 · 수익 1.85×'},
+  dump_797f:{id:'dump_797f', ton:363, scale:1.38, pay:1.9, maxF:0.72, acc:0.47, brakeMul:1.05, steer:0.96, builder:'mining', tireR:1.12, grilleSlats:20, decal:'CATERPILLAR 797F', chip:'797F',
+        paint:0xf4b11c, cab:0xf4b11c, accent:0x171a1f, bed:0xf4b11c,
+        axles:[{x:2.95, steer:true, zs:[-1.5,1.5]},{x:-2.55, zs:[-1.16,-1.72,1.16,1.72]}],
+        desc:'363톤 캐터필러 797F · 노랑/검정 울트라 클래스 · 20기통 라디에이터 그릴 · 수익 1.9×'},
+  dump_75710:{id:'dump_75710', ton:450, scale:1.48, pay:2.3, maxF:0.62, acc:0.4, brakeMul:1.05, steer:0.98, builder:'mining', tireR:1.0, grilleSlats:10, decal:'BelAZ 75710', chip:'75710',
+        paint:0xf4f7fa, cab:0xf4f7fa, accent:0xf59e0b, bed:0x11151b,
+        x4:true, mirror:{cx:4.15,my:3.95,wy:3.25,mz:1.95,wz:1.85,side:1.7,tail:-5.0},
+        axles:[{x:3.2, steer:true, zs:[-1.5,1.5]},{x:0.9, steer:true, zs:[-1.5,1.5]},{x:-1.8, zs:[-1.5,1.5]},{x:-4.0, zs:[-1.5,1.5]}],
+        desc:'450톤 벨라즈 75710 · 세계 최대 적재량 · 전·후 더블 듀얼 8타이어 · 수익 2.3×'},
+};
+function dumpSpecOf(id){ return DUMP_SPECS[id] || DUMP_SPECS.base; }
+function dumpScaleOf(id){ return dumpSpecOf(id).scale||1; }
+const _DUMP_DECAL_MATS={};
+function dumpDecalMat(text, color){
+  const key=text+'|'+(color||'#ffffff');
+  if(_DUMP_DECAL_MATS[key]) return _DUMP_DECAL_MATS[key];
+  const tex=makeTex(512,96,(g,w,h)=>{
+    g.clearRect(0,0,w,h);
+    g.font='900 56px Arial, sans-serif'; g.textAlign='center'; g.textBaseline='middle';
+    g.lineWidth=9; g.strokeStyle='rgba(0,0,0,.6)'; g.strokeText(text, w/2, h/2-6);
+    g.fillStyle=color||'#ffffff'; g.fillText(text, w/2, h/2-6);
+    g.fillStyle='#f59e0b'; g.fillRect(w*0.2, h-15, w*0.6, 6);
+  });
+  try{ tex.anisotropy=4; }catch(e){}
+  const mat=new THREE.MeshBasicMaterial({map:tex, transparent:true, depthWrite:false, toneMapped:false});
+  _DUMP_DECAL_MATS[key]=mat; return mat;
+}
+function addStdDumpDecal(m, text){
+  for(const s of [-1,1]){
+    const p=plane(2.5,0.46,dumpDecalMat(text), -2.85, 0.84, s*1.412, m.bed, s>0?0:Math.PI);
+    p.renderOrder=2;
+  }
+}
+function tuneStandardDump(m, spec){
+  m.root.scale.setScalar(spec.scale||1);
+  if(spec.decal) addStdDumpDecal(m, spec.decal);
+  return m;
+}
+
+/* v4.2 — 광산용 울트라 클래스 덤프트럭 빌더 (360~450톤 · 100톤)
+   거대 타이어 · 좌측 오프셋 캐빈 · 캡 위로 덮는 캐노피 적재함 · 2단 유압 실린더 */
+function buildMiningDumpModel(spec){
+  const root=new THREE.Group(); root.rotation.order='YXZ'; scene.add(root);
+  const sc=spec.scale||1; root.scale.setScalar(sc);
+  const body=new THREE.Group(); root.add(body);
+  const paint=new THREE.MeshStandardMaterial({color:spec.paint, roughness:.4, metalness:.32});
+  const accM=new THREE.MeshStandardMaterial({color:(spec.accent!=null?spec.accent:0x22272e), roughness:.5, metalness:.35});
+  const bedMat=new THREE.MeshStandardMaterial({color:(spec.bed!=null?spec.bed:spec.paint), roughness:.5, metalness:.35});
+  const cabMat=new THREE.MeshStandardMaterial({color:(spec.cab!=null?spec.cab:spec.paint), roughness:.4, metalness:.3});
+  const darkM=new THREE.MeshStandardMaterial({color:0x1b2028, roughness:.62, metalness:.3});
+
+  const R=spec.tireR||1.12, WW=spec.tireW||0.88;
+  const railY=1.62, deckY=2.44;
+  const HX=-4.15, HY=2.55;
+  const BL=spec.bedLen||6.5, BW=spec.bedWid||3.12, WH=spec.wallH||1.28;
+
+  /* ---------------- chassis ---------------- */
+  for(const z of [-0.62,0.62]) bx(8.95,0.46,0.3,M.steelD,0.0,railY,z,body);
+  for(const cx of [-3.6,-2.1,-0.6,0.9,2.4,3.9]) bx(0.3,0.34,1.24,M.steelD,cx,railY,0,body);
+  const atkL=cy(0.24,0.24,1.5,M.steelD,1.1,1.06,-1.12,body,12); atkL.rotation.z=Math.PI/2;
+  const atkR=cy(0.24,0.24,1.5,M.steelD,1.1,1.06,1.12,body,12); atkR.rotation.z=Math.PI/2;
+
+  /* ---------------- front: radiator shell + nose grille ---------------- */
+  bx(0.62,2.35,3.24,paint,4.42,2.02,0,body);
+  bx(0.2,1.9,2.62,M.dark,4.72,2.02,0,body);
+  plane(2.5,1.8,M.grilleMat,4.83,2.02,0,body,Math.PI/2);
+  bx(0.14,0.14,2.72,M.chrome,4.84,2.98,0,body);
+  bx(0.14,0.14,2.72,M.chrome,4.84,1.08,0,body);
+  const slats=spec.grilleSlats||0;
+  if(slats>1){ for(let i=0;i<slats;i++){ const z=-1.18+i*(2.36/(slats-1)); bx(0.09,2.02,0.06, spec.x4?accM:M.chrome, 4.845, 2.17, z, body); } }
+  bx(0.34,0.9,3.3,M.steelD,4.6,0.72,0,body);
+  bx(0.4,0.2,3.3,darkM,4.66,1.16,0,body);
+  for(const z of [-1.34,1.34]){
+    bx(0.24,0.56,0.66,M.chrome,4.62,1.72,z,body);
+    bx(0.1,0.38,0.5,M.headlight,4.72,1.72,z,body);
+    bx(0.1,0.18,0.32,M.amber,4.7,1.3,z,body);
+    bx(0.2,0.2,0.24,M.red,4.66,0.86,z*1.15,body);
+  }
+  bx(0.16,0.3,1.9,M.chrome,4.66,3.42,0,body);
+  bx(0.1,0.1,0.1,M.rubber,4.66,3.2,-0.7,body); bx(0.1,0.1,0.1,M.rubber,4.66,3.2,0.7,body);
+
+  /* ---------------- front deck (walkway) + railings ---------------- */
+  bx(3.3,0.16,3.7,darkM,2.62,deckY-0.08,0,body);
+  bx(0.22,0.46,3.7,M.steelD,0.98,deckY-0.3,0,body);
+  for(const s of [-1,1]){
+    for(const x of [1.4,2.15,2.9,3.65]) bx(0.07,1.02,0.07,M.yellowP,x,deckY+0.51,s*1.78,body);
+    bx(2.5,0.07,0.07,M.yellowP,2.5,deckY+1.02,s*1.78,body);
+    bx(2.5,0.06,0.06,M.yellowP,2.5,deckY+0.55,s*1.78,body);
+  }
+  // right-side access ladder (outer side)
+  for(let i=0;i<3;i++) bx(0.52,0.06,0.62,M.steel,4.18,deckY-0.44-i*0.44,1.4,body);
+  bx(0.07,1.35,0.07,M.steel,3.95,deckY-0.95,1.72,body);
+  bx(0.07,1.35,0.07,M.steel,4.42,deckY-0.95,1.72,body);
+
+  /* ---------------- cab (driver side = left / -z, offset outboard) ---------------- */
+  const cabD=1.78, cabH=2.32, cabW=1.62, cabX=3.34, cabZ=-0.92, cabY0=deckY+0.02;
+  bx(cabD, cabH, cabW, cabMat, cabX, cabY0+cabH/2, cabZ, body);
+  bx(cabD+0.12, 0.15, cabW+0.14, accM, cabX-0.02, cabY0+cabH+0.03, cabZ, body);
+  bx(cabD+0.06, 0.22, cabW+0.08, accM, cabX, cabY0+cabH*0.40, cabZ, body);
+  bx(0.1,1.25,cabW-0.28,M.glass, cabX+cabD/2+0.02, cabY0+cabH*0.70, cabZ, body, 0,0, (spec.cabFlat?0:-0.05));
+  for(const s of [-1,1]) bx(cabD-0.50,1.02,0.05,M.glass, cabX-0.05, cabY0+cabH*0.70, cabZ+s*(cabW/2+0.012), body);
+  for(const s of [-1,1]) bx(0.1,cabH,0.1,accM, cabX+cabD/2-0.03, cabY0+cabH/2, cabZ+s*cabW*0.46, body);
+  bx(0.05,1.1,0.04,M.dark, cabX-0.52, cabY0+cabH*0.58, cabZ+cabW/2+0.02, body);
+  bx(0.26,0.07,0.06,M.chrome, cabX-0.34, cabY0+cabH*0.42, cabZ+cabW/2+0.05, body);
+  bx(0.9,0.34,0.6,accM, cabX-0.4, cabY0-0.2, cabZ, body);
+  cy(0.11,0.14,0.22,M.beacon, cabX-0.3, cabY0+cabH+0.22, cabZ+0.46, body, 10);
+  cy(0.09,0.12,0.16,M.amber, cabX+0.42, cabY0+cabH+0.2, cabZ-0.44, body, 10);
+  cy(0.016,0.016,1.05,M.dark, cabX-0.62, cabY0+cabH+0.62, cabZ-0.6, body, 6);
+  for(const s of [-1,1]){
+    bx(0.05,0.05,0.52,M.dark, cabX+cabD/2-0.14, cabY0+cabH*0.9, cabZ+s*(cabW/2+0.28), body);
+    bx(0.1,0.54,0.32,M.dark, cabX+cabD/2-0.02, cabY0+cabH*0.8, cabZ+s*(cabW/2+0.56), body);
+    bx(0.03,0.44,0.24,M.mirror, cabX+cabD/2+0.05, cabY0+cabH*0.8, cabZ+s*(cabW/2+0.56), body);
+  }
+  // cab rock deflector (separate from the body canopy so the cab stays visible)
+  bx(cabD+0.5,0.14,cabW+0.3,accM, cabX-0.1, cabY0+cabH+0.42, cabZ, body, 0,0,0.1);
+  for(const z of [-1,1]) bx(0.16,cabH*0.9,0.16,accM, cabX-cabD/2+0.1, cabY0+cabH*0.55, cabZ+z*(cabW/2+0.04), body);
+  // exhaust stacks + air cleaners behind the cab (bed front area)
+  for(const z of [-0.35,0.35]){ cy(0.15,0.15,1.25,M.steelD, 2.05, deckY+0.6, z, body, 10); cy(0.16,0.13,0.3,M.chrome, 2.05, deckY+1.3, z, body, 10); }
+  if(spec.truss){
+    for(const s of [-1,1]){
+      bx(0.1,0.1,0.1,M.steel, 1.5, deckY+0.16, s*1.6, body);
+      bx(0.08,1.95,0.08,M.steel, 1.5, deckY+1.1, s*1.6, body);
+      bx(0.08,0.08,1.6,M.steel, 1.5, deckY+2.05, s*0.8, body);
+      bx(0.08,0.08,1.6,M.steel, 1.5, deckY+0.16, s*0.8, body);
+    }
+  }
+
+  /* ---------------- dump body (rear hinge, sloped side walls) ---------------- */
+  const bedRoot=new THREE.Group(); bedRoot.position.set(HX,HY,0); body.add(bedRoot);
+  const bed=new THREE.Group(); bedRoot.add(bed);
+  const wallTilt=0.10;
+  bx(BL,0.24,BW,bedMat, BL/2,0.12,0,bed);
+  for(const s of [-1,1]){
+    bx(BL,WH,0.18,bedMat, BL/2, 0.24+WH/2-0.02, s*(BW/2-0.09), bed, s*wallTilt,0,0);
+    bx(BL+0.1,0.16,0.3,accM, BL/2, 0.24+WH+0.03, s*(BW/2+0.06), bed, s*wallTilt,0,0);
+    for(let i=0;i<6;i++) bx(0.12,WH*0.9,0.07,darkM, 0.6+i*(BL-1.2)/5, 0.24+WH/2, s*(BW/2-0.005), bed, s*wallTilt,0,0);
+    bx(BL,0.26,0.06,M.hazard, BL/2, 0.34, s*(BW/2+0.005), bed, s*wallTilt,0,0);
+    bx(BL,0.1,0.04,M.reflect, BL/2, 0.24+WH-0.12, s*(BW/2+0.02), bed, s*wallTilt,0,0);
+  }
+  // front wall + rock deflector over the body front
+  bx(0.2,WH+0.7,BW,bedMat, BL-0.1, (WH+0.7)/2+0.2, 0, bed);
+  bx(0.24,0.18,BW+0.2,accM, BL-0.08, WH+0.95, 0, bed);
+  bx(1.12,0.16,BW+0.06,bedMat, BL-0.62, WH+0.82, 0, bed, 0,0,0.09);
+  bx(0.16,0.5,BW+0.04,accM, BL-1.16, WH+0.58, 0, bed);
+  const tailgate=new THREE.Group(); tailgate.position.set(0.09,1.44,0); bed.add(tailgate);
+  bx(0.16,1.42,BW-0.12,bedMat, 0,-0.71,0, tailgate);
+  bx(0.24,0.16,BW+0.06,accM, 0,0.02,0, tailgate);
+  bx(0.05,0.22,BW-0.3,M.hazard, -0.1,-1.24,0, tailgate);
+  bx(0.12,0.2,0.16,M.steel, -0.06,-1.06,0.72, tailgate); bx(0.12,0.2,0.16,M.steel, -0.06,-1.06,-0.72, tailgate);
+  if(spec.decal){
+    for(const s of [-1,1]){
+      const p=plane(3.0,0.5,dumpDecalMat(spec.decal,'#ffffff'), BL*0.46, 0.24+WH*0.55, s*(BW/2+0.02), bed, s>0?0:Math.PI);
+      p.renderOrder=2;
+    }
+  }
+  const heaps=[]; const heapMat=new THREE.MeshStandardMaterial({map:repTex(TEX.dirt,1,1), color:0xc9a377, roughness:.98});
+  for(const hx of [1.4,3.2,5.0]){ if(hx>BL-0.4) continue; const h=new THREE.Mesh(new THREE.SphereGeometry(1,12,9), heapMat); h.position.set(hx,0.5,0); h.castShadow=true; h.visible=false; bed.add(h); heaps.push(h); }
+  const pourPoint=new THREE.Object3D(); pourPoint.position.set(0.5,0.9,0); bed.add(pourPoint);
+  const bf=new THREE.Object3D(); bf.position.set(BL-0.3,WH,0); bedRoot.add(bf);
+  const br=new THREE.Object3D(); br.position.set(0,0.2,0); bedRoot.add(br);
+  const cyls=[]; for(const s of [-1,1]){ const cb=cylMesh(M.yellowP,body); const cr=cylMesh(M.chrome,body); const cc=cylMesh(M.steelD,body); cyls.push({cb,cr,cc,s}); }
+  const cylCfg={HX:HX, HY:HY, rx:BL-1.0, ry:0.15, ax:1.35, ay:1.5, az:0.78, barrel:2.8, inset:0.55, cap:0.14, rb:0.22, rr:0.12, rc:0.26};
+
+  /* ---------------- wheels ---------------- */
+  const wheels=[], frontPivots=[];
+  for(const ax of spec.axles){
+    const r=ax.r||R, ww=ax.w||WW;
+    for(const z of ax.zs){
+      if(ax.steer){ const p=new THREE.Group(); p.position.set(ax.x,r,z); root.add(p); const w=makeWheel(r,ww); p.add(w); frontPivots.push(p); wheels.push(w); }
+      else { const w=makeWheel(r,ww); w.position.set(ax.x,r,z); root.add(w); wheels.push(w); }
+    }
+  }
+  for(const ax of spec.axles){
+    if(ax.x>0.5) continue;
+    const r=ax.r||R, zs=ax.zs, zMin=Math.min.apply(null,zs), zMax=Math.max.apply(null,zs);
+    bx(1.65,0.12,(zMax-zMin)+0.72, M.dark, ax.x, r*2-0.06, (zMin+zMax)/2, body);
+  }
+  // front axle arch / suspension link
+  bx(0.5,0.24,0.3,M.steelD, 2.95, railY-0.5, -1.1, body); bx(0.5,0.24,0.3,M.steelD, 2.95, railY-0.5, 1.1, body);
+
+  const seat=new THREE.Object3D(); seat.position.set(cabX+0.12, cabY0+cabH*0.5, cabZ-0.08); body.add(seat);
+  const seatTarget=new THREE.Object3D(); seatTarget.position.set(10,-1.0,0); seat.add(seatTarget);
+  const prem=new THREE.Group(); prem.visible=false; body.add(prem);
+  const model={root, body, paint, bed, bedRoot, tailgate, heaps, pourPoint, cyls, wheels, frontPivots, seat, seatTarget, premium:prem,
+    heapK:1.55, heapY:0.5, cylCfg, bedPts:{front:bf, rear:br}, mining:true};
+  model.ledKit=makeLedKit(body, cabX+0.3, cabY0+cabH+0.36, 0.98);
+  addHeadlights(body, model, 4.9, 1.72, 1.34);
+  return model;
+}
+const MINING_MIRROR_RIG={cx:4.15, my:3.9, wy:3.2, mz:1.95, wz:1.85, side:1.72, tail:-5.0};
+const DUMP_MODELS={};
+function dumpModelKey(id){ return (id==='base'||id==='dump_premium'||!DUMP_SPECS[id]) ? 'std25' : id; }
+function getDumpModel(id){
+  const key=dumpModelKey(id);
+  if(DUMP_MODELS[key]) return DUMP_MODELS[key];
+  const spec=dumpSpecOf(id);
+  let m;
+  if(spec.builder==='mining') m=buildMiningDumpModel(spec);
+  else { m=buildTruckModel(); tuneStandardDump(m, spec); }
+  m.__dumpKey=key; m.root.visible=false;
+  measureDump(m);
+  DUMP_MODELS[key]=m;
+  return m;
+}
+/* v4.2 — 차종별 실제 크기(길이·높이) 측정: 3인칭 카메라 거리·시선 높이를 트럭 크기에 맞춘다 */
+function measureDump(m){
+  try{
+    const b=new THREE.Box3(); m.root.updateMatrixWorld(true);
+    m.root.traverse(o=>{ if(o.isMesh && o.castShadow){ if(o.geometry && !o.geometry.boundingBox) o.geometry.computeBoundingBox(); b.union(new THREE.Box3().setFromObject(o)); } });
+    const sz=new THREE.Vector3(); b.getSize(sz);
+    m.__len=Math.max(4, sz.x); m.__ht=Math.max(1.5, sz.y); m.__wid=Math.max(1.5, sz.z);
+  }catch(e){ m.__len=9.25; m.__ht=4.62; m.__wid=2.6; }
+  return m;
+}
+function dumpCamLen(){ const m=truck.model; return (m && m.__len) ? m.__len : 9.25; }
+function dumpCamHt(){ const m=truck.model; return (m && m.__ht) ? m.__ht : 4.62; }
+function dumpCamDist(){ return clamp(dumpCamLen()*1.55, 11.0, 27.0); }
+function dumpMirrorRig(){
+  const sp=dumpSpecOf(vehicleEquipped('dump'));
+  if(sp.builder==='mining') return sp.mirror||MINING_MIRROR_RIG;
+  return MIRROR_RIGS.dump;
+}
+/* 장착된 덤프트럭이 바뀌면 실제 주행 모델을 교체 (캐시된 모델 재사용) */
+function syncDumpModel(){
+  const want=vehicleEquipped('dump');
+  const key=dumpModelKey(want);
+  const m=getDumpModel(want);
+  if(truck.model!==m || truck.__dumpKey!==key){
+    for(const k in DUMP_MODELS){ const mm=DUMP_MODELS[k]; if(mm!==m){ if(mm.root.visible) mm.root.visible=false; setHeadlights(mm,false); } }
+    truck.model=m; truck.root=m.root; truck.__dumpKey=key;
+    tagCockpitBlockers(m); measureDump(m);
+    if(game.screen==='play' && !EXAM.active && !PREVIEW.active && game.active==='dump'){ cam.dist=dumpCamDist(); cam.snap=true; }
+  }
+  if(!EXAM.active && !PREVIEW.active) m.root.visible=true;
+  applyShopVisuals();
+  m.root.position.set(truck.x, truck.y, truck.z);
+  m.root.rotation.set(truck.roll, truck.h, truck.pitch, 'YXZ');
+  applyPoses(0);
+}
+/* v4.2 — 적재함 유압 실린더 자세 (기본 25톤·광산 트럭 공용) */
+function poseDumpCyls(m, a){
+  const cc=m.cylCfg||{HX:-4.35, HY:1.45, rx:3.75, ry:-0.15, ax:1.5, ay:1.15, az:0.42, barrel:2.9, inset:0.42, cap:0.12, rb:0.17, rr:0.095, rc:0.195};
+  if(!m || !m.cyls) return;
+  const ca=Math.cos(a), sa=Math.sin(a);
+  for(const c of m.cyls){
+    const s=c.s;
+    const A={x:cc.ax, y:cc.ay, z:s*cc.az};
+    const Bx=cc.HX + cc.rx*ca - cc.ry*sa;
+    const By=cc.HY + cc.rx*sa + cc.ry*ca;
+    const Bz=s*cc.az;
+    const len=Math.hypot(Bx-A.x, By-A.y, Bz-A.z);
+    const barrelFrac=Math.min(1, cc.barrel/len);
+    const rodStart=Math.max(0, barrelFrac - cc.inset/len);
+    const capStart=Math.max(0, barrelFrac - cc.cap/len);
+    orientCyl(c.cb, A.x,A.y,A.z, Bx,By,Bz, 0, barrelFrac, cc.rb);
+    orientCyl(c.cr, A.x,A.y,A.z, Bx,By,Bz, rodStart, 1, cc.rr);
+    if(c.cc) orientCyl(c.cc, A.x,A.y,A.z, Bx,By,Bz, capStart, barrelFrac, cc.rc);
+    c.dbg={len:+len.toFixed(3), barrelFrac:+barrelFrac.toFixed(3), rodStart:+rodStart.toFixed(3), gap:+((rodStart-barrelFrac)*len).toFixed(3)};
+  }
+}
+let PREVIEW_DUMP_MODEL=null;
+function previewSetDumpModel(){
+  if(PREVIEW.cat!=='dump'){ PREVIEW_DUMP_MODEL=null; return; }
+  PREVIEW_DUMP_MODEL=getDumpModel(PREVIEW.variant||'base');
 }
 
 function buildTractorModel(){
@@ -5955,6 +6256,7 @@ function completeMission(){
   let lines=`<div class="bn-line"><span>기본 보상</span><b>+${def.reward}만원</b></div>`;
   if(bonus) lines+=`<div class="bn-line"><span>⏱ 시간 보너스</span><b>+${bonus}만원</b></div>`;
   if(reward>baseReward) lines+=`<div class="bn-line"><span>🚛 차종 보너스 +${Math.round((payMul-1)*100)}%</span><b>+${reward-baseReward}만원</b></div>`;
+  else if(reward<baseReward && def.eq==='dump'){ const dsp=dumpSpecOf(vehicleEquipped('dump')); lines+=`<div class="bn-line"><span>🚛 ${dsp.ton}톤 적재 보정 ${Math.round((payMul-1)*100)}%</span><b>${reward-baseReward}만원</b></div>`; }
   lines+=`<div class="bn-line"><span>경험치</span><b>+${def.xp} XP</b></div>`;
   lines+=`<div class="bn-line total"><span>누적 수입</span><b>₩ ${game.money}만원</b></div>`;
   { const tag=document.querySelector('#banner .bn-tag'); if(tag) tag.textContent='MISSION COMPLETE'; }
@@ -6589,6 +6891,7 @@ function updateHUD(force){
   const tutMode = !!(game.screen==='play' && game.mission && game.mission.id==='tutorial' && (!EXAM.active || EXAM.practice));
   if(document.body.classList.contains('tut-mode')!==tutMode) document.body.classList.toggle('tut-mode', tutMode);
   const tpEl=$('tutPanel'); if(tpEl && tpEl.hidden===tutMode) tpEl.hidden=!tutMode;
+  if($('toast').classList.contains('show')) layoutToast();   // v4.2 — 기초반 탭 패널이 열린 뒤 표시 중인 토스트를 탭 아래로 재배치(겹침 0)
   setMarkersList(info.markers);
   updateActions();
   updateGauge();
@@ -6803,6 +7106,28 @@ function layoutToast(){
   const el=$('toast'); if(!el || !el.classList.contains('show')) return null;
   const vw=window.innerWidth, vh=window.innerHeight;
   el.style.left='50%'; el.style.top='8px'; el.style.maxWidth=Math.min(vw-24, 320)+'px';
+  /* v4.2 — 기초반 7탭 패널과 알림 토스트 겹침 0: 탭 그리드 아래로 내리고 우측 HUD 열과도 겹치지 않게 폭 조절 */
+  { const tpn0=_hudRect('tutPanel');
+    if(tpn0 && document.body.classList.contains('tut-mode')){
+      const left=Math.max(8, Math.round(tpn0.left));
+      let top=Math.round(tpn0.bottom)+8;
+      let maxW=Math.min(320, vw-left-12);
+      const et0=_hudRect('exTip');
+      if(et0 && et0.left<left+maxW && et0.bottom>top-4) top=Math.round(et0.bottom)+6;
+      let rl=vw;
+      for(const id of ['topBtns','gaugeBox','examBoard','techPad','rearCam','missionCard']){
+        const b=_hudRect(id); if(!b) continue;
+        if(b.left>vw*0.45 && b.top<top+54 && b.bottom>top) rl=Math.min(rl, b.left);
+      }
+      if(rl<left+maxW) maxW=Math.max(140, rl-left-8);
+      el.style.maxWidth=Math.round(maxW)+'px';
+      el.style.left=Math.round(left+maxW/2)+'px';
+      el.style.top=top+'px';
+      const rb=el.getBoundingClientRect();
+      if(rb.bottom>vh-6) el.style.top=Math.max(8, Math.round(vh-6-rb.height))+'px';
+      return el.getBoundingClientRect();
+    }
+  }
   /* v3.7 — 면허시험: 조작 팁 캡슐 바로 아래 '전용 슬롯'에 토스트를 쌓아 팁과 절대 겹치지 않게 (겹침 버그 수정) */
   { const tipEl=$('exTip');
     if(EXAM.active && tipEl && !tipEl.hidden){
@@ -7097,7 +7422,7 @@ function renderMissions(){
       <div class="mc-num">🎓</div>
       <div class="mc-body">
         <div class="mc-title">기초반 — 조작 배우기</div>
-        <div class="mc-desc">핸들 · 오토 기어 D·N·R · 엑셀·브레이크를 5단계 스포트라이트로 차근차근 (건너뛰기 가능)</div>
+        <div class="mc-desc">핸들 · 오토 기어 D·N·R · 엑셀·브레이크를 5단계 스포트라이트로 차근차근 (상단 ✕ 나가기로 언제든 이탈)</div>
       </div>
       <div class="mc-side">
         <span class="mc-reward">+10만 · 25XP</span>
@@ -7132,7 +7457,16 @@ const PREMIUM_PAINT={
   titan:{id:'titan',name:'다크 티탄',hex:0x3a4048,price:80},
 };
 const GARAGE_VEHICLES={
-  dump_premium:{id:'dump_premium',cat:'dump',name:'25톤 대형 덤프트럭',ico:'🚛',price:350,desc:'적재량·수익 <b>+15%</b> · 가속·제동 향상'},
+  dump_1t:{id:'dump_1t',cat:'dump',ton:1,name:'1톤 소형 덤프트럭',ico:'🛻',price:40,desc:'입문용 컴팩트 · 민첩한 기동 · 수익 <b>0.7×</b>'},
+  dump_2_5t:{id:'dump_2_5t',cat:'dump',ton:2.5,name:'2.5톤 소형 덤프트럭',ico:'🚙',price:75,desc:'가벼운 몸놀림 · 수익 <b>0.75×</b>'},
+  dump_5t:{id:'dump_5t',cat:'dump',ton:5,name:'5톤 중형 덤프트럭',ico:'🚚',price:130,desc:'도심 건설 현장 단골 · 수익 <b>0.85×</b>'},
+  dump_15t:{id:'dump_15t',cat:'dump',ton:15,name:'15톤 대형 덤프트럭',ico:'🚛',price:240,desc:'묵직한 적재감 · 수익 <b>0.95×</b>'},
+  dump_premium:{id:'dump_premium',cat:'dump',ton:25,name:'25톤 프리미엄 덤프트럭',ico:'🚛',price:350,desc:'수익 <b>+15%</b> · 듀얼 크롬 스택 · 루프 스포일러 · 가속·제동 향상'},
+  dump_100t:{id:'dump_100t',cat:'dump',ton:100,name:'100톤 광산용 덤프트럭',ico:'⛏️',price:800,desc:'100톤 광산용 · 거대 광산 타이어 · 수익 <b>1.3×</b>'},
+  dump_titan:{id:'dump_titan',cat:'dump',ton:350,name:'350톤 테렉스 33-19 타이탄',ico:'🦖',price:1500,desc:'1973 클래식 <b>연녹색</b> · <b>6×6 3축</b> 거대 구조 · 수익 <b>1.75×</b>'},
+  dump_t282c:{id:'dump_t282c',cat:'dump',ton:360,name:'360톤 리브헤어 T 282C',ico:'🏔️',price:1600,desc:'화이트/블랙 <b>직선형 캐빈</b> · 강재 프레임 · 수익 <b>1.85×</b>'},
+  dump_797f:{id:'dump_797f',cat:'dump',ton:363,name:'363톤 캐터필러 797F',ico:'🐆',price:1700,desc:'노랑/검정 <b>울트라 클래스</b> · 20기통 라디에이터 그릴 · 수익 <b>1.9×</b>'},
+  dump_75710:{id:'dump_75710',cat:'dump',ton:450,name:'450톤 벨라즈 75710',ico:'👑',price:2200,desc:'세계 최대 적재량 · <b>전·후 더블 듀얼 8타이어</b> · 수익 <b>2.3×</b>'},
   trailer_heavy:{id:'trailer_heavy',cat:'trailer',name:'중장비 헤비 로우베드 트레일러',ico:'🚚',price:550,desc:'스웨이 저항↑ · 코너 안정성↑ · 수익 <b>+20%</b>'},
   mixer_high:{id:'mixer_high',cat:'mixer',name:'대형 하이루프 믹서트럭',ico:'🛠',price:450,desc:'타설 속도·수익 <b>+20%</b>'},
   bus_premium:{id:'bus_premium',cat:'bus',name:'시내 저상 대형버스(프리미엄)',ico:'🚌',price:300,desc:'저상 시내버스 · LED 행선지판 · 면허·자유 운행'},
@@ -7140,7 +7474,7 @@ const GARAGE_VEHICLES={
 };
 const GARAGE_CATS={ dump:{name:'덤프트럭',ico:'🚛'}, trailer:{name:'트레일러',ico:'🚚'}, mixer:{name:'믹서트럭',ico:'🛠'}, bus:{name:'대형버스',ico:'🚌'}, tow:{name:'견인차',ico:'🚨'} };
 const GARAGE_BASE={
-  dump:{name:'기본 덤프트럭',desc:'무료 보유 · 기본 성능'},
+  dump:{name:'25톤 대형 건설 덤프',desc:'무료 보유 · 25톤 · 수익 1.0× · 기본 성능'},
   trailer:{name:'기본 트레일러',desc:'무료 보유 · 기본 성능'},
   mixer:{name:'기본 믹서트럭',desc:'무료 보유 · 기본 성능'},
   bus:{name:'기본 시험 차량(대형버스)',desc:'무료 보유 · 1종 대형면허 시험용'},
@@ -7160,8 +7494,13 @@ function isPremiumEquipped(cat){ return vehicleEquipped(cat)!=='base'; }
 function optionOn(id){ return !!(game.optActive && game.optActive[id] && game.optOwned && game.optOwned[id]); }
 
 function applyShopStats(){
-  const pDump=isPremiumEquipped('dump'), pTr=isPremiumEquipped('trailer'), pMix=isPremiumEquipped('mixer'), pTow=isPremiumEquipped('tow');
-  Object.assign(TRUCK_CFG, _BASE_CFG.truck, pDump?{maxF:_BASE_CFG.truck.maxF*1.06, acc:_BASE_CFG.truck.acc*1.15, brakeMul:1.18}:{brakeMul:1, brakeMulBase:1});
+  const pTr=isPremiumEquipped('trailer'), pMix=isPremiumEquipped('mixer'), pTow=isPremiumEquipped('tow');
+  /* v4.2 — 장착된 덤프트럭 톤급 스펙(크기·수익·가속·조향·타이어 반지름)을 물리·수익에 반영 */
+  const dsp=dumpSpecOf(vehicleEquipped('dump')), dsc=dsp.scale||1;
+  const dTireR=(dsp.builder==='mining')?(dsp.tireR||1.12):0.62;
+  Object.assign(TRUCK_CFG, _BASE_CFG.truck, {maxF:_BASE_CFG.truck.maxF*dsp.maxF, acc:_BASE_CFG.truck.acc*dsp.acc,
+    revAcc:_BASE_CFG.truck.revAcc*Math.min(1.2, dsp.acc), maxSteer:_BASE_CFG.truck.maxSteer*(dsp.steer||1)*Math.pow(dsc,-0.2),
+    wb:_BASE_CFG.truck.wb*Math.pow(dsc,0.5), wr:dTireR*dsc, brakeMul:dsp.brakeMul||1, brakeMulBase:dsp.brakeMul||1});
   Object.assign(TRACTOR_CFG, _BASE_CFG.tractor, pTr?{maxF:_BASE_CFG.tractor.maxF*1.04, acc:_BASE_CFG.tractor.acc*1.06}:{});
   Object.assign(MIXER_CFG, _BASE_CFG.mixer, pMix?{maxF:_BASE_CFG.mixer.maxF*1.05, acc:_BASE_CFG.mixer.acc*1.06}:{});
   const cooler=optionOn('brakeCooler'), sway=optionOn('swaySus'), tune=optionOn('engineTune'), led=optionOn('ledKit');
@@ -7174,12 +7513,12 @@ function applyShopStats(){
   SHOPFX.ledOn = led;
   SHOPFX.pourRate = pMix?1.25:1;
   SHOPFX.towSwayMul = pTow?0.45:1;          // v3.5 견인차 프리미엄: 견인 시 흔들림↓
-  SHOPFX.payMul = { dump: pDump?1.15:1, trailer: pTr?1.20:1, mixer: pMix?1.20:1, bus:1, tow: pTow?1.20:1 };
-  applyShopVisuals();
+  SHOPFX.payMul = { dump: dsp.pay, trailer: pTr?1.20:1, mixer: pMix?1.20:1, bus:1, tow: pTow?1.20:1 };
+  syncDumpModel();
 }
 function applyShopVisuals(){
   const tg=(model, flag)=>{ if(model && model.premium) model.premium.visible=!!flag; };
-  tg(truck.model, isPremiumEquipped('dump'));
+  tg(truck.model, vehicleEquipped('dump')==='dump_premium');
   tg(tractor.model, isPremiumEquipped('trailer'));
   tg(trailer.model, isPremiumEquipped('trailer'));
   tg(mixer.model, isPremiumEquipped('mixer'));
@@ -7217,10 +7556,9 @@ function renderShop(){
         <button type="button" class="shop-btn ${eq==='base'?'on':'equip'}" data-equip="base" data-cat="${cat}" ${eq==='base'?'disabled':''}>${eq==='base'?'장착 중':'장착'}</button>
       </div>
     </div>`;
-    const v=Object.values(GARAGE_VEHICLES).find(x=>x.cat===cat);
-    if(v){
+    for(const v of Object.values(GARAGE_VEHICLES).filter(x=>x.cat===cat)){
       const owned=!!game.garageOwned[v.id], on=eq===v.id;
-      h+=`<div class="shop-card ${on?'equipped':(owned?'owned':'')}" data-veh="${v.id}">
+      h+=`<div class="shop-card ${on?'equipped':(owned?'owned':'')}" data-veh="${v.id}" data-ton="${v.ton||''}">
         <div class="shop-ico">${v.ico}</div>
         <div class="shop-body"><div class="shop-name">${v.name}</div><div class="shop-desc">${v.desc}</div></div>
         <div class="shop-actions">
@@ -7272,7 +7610,8 @@ function shopEquip(cat, id){
   store.set('hf_garage_equip', JSON.stringify(game.garageEquip));
   applyShopStats(); sound.click();
   const nm = id==='base' ? GARAGE_BASE[cat].name : GARAGE_VEHICLES[id].name;
-  toast(nm+' 장착 완료', 1800);
+  const dsp=(cat==='dump')?dumpSpecOf(id):null;
+  toast(nm+' 장착 완료'+(dsp?(' · '+dsp.ton+'톤 · 수익 '+(Math.round(dsp.pay*100)/100)+'×'):''), 2000);
   renderShop();
 }
 function shopBuyOption(id){
@@ -7371,14 +7710,17 @@ function applyPreviewPoses(){
   const S=PREVIEW_STAGE, cat=PREVIEW.cat;
   if(PREVIEW.led) M.vbeacon.emissiveIntensity=0.8+3.2*Math.abs(Math.sin(game.t*9.0));
   const tm=truck.model, trm=tractor.model, tsm=trailer.model, mxm=mixer.model, bm=bus.model, tw=towTruck.model;
-  if(tm){
-    tm.root.visible=(cat==='dump');
-    if(cat==='dump'){
-      tm.root.position.set(S.x,S.y,S.z); tm.root.rotation.set(0,0,0,'YXZ');
-      tm.body.rotation.set(0,0,0);
-      for(const p of tm.frontPivots) p.rotation.y=0;
-      tm.bedRoot.rotation.z=0; tm.tailgate.rotation.z=0;
-      for(const h of tm.heaps) h.visible=false;
+  { const dm=(cat==='dump') ? (PREVIEW_DUMP_MODEL||tm) : null;
+    for(const k in DUMP_MODELS){ const mm=DUMP_MODELS[k]; const on=!!(dm && mm===dm); if(mm.root.visible!==on) mm.root.visible=on; }
+    if(tm) tm.root.visible=!!(dm && tm===dm);
+    if(dm){
+      dm.root.visible=true;
+      dm.root.position.set(S.x,S.y,S.z); dm.root.rotation.set(0,0,0,'YXZ');
+      dm.body.rotation.set(0,0,0);
+      for(const p of dm.frontPivots) p.rotation.y=0;
+      dm.bedRoot.rotation.z=0; dm.tailgate.rotation.z=0;
+      for(const h of dm.heaps) h.visible=false;
+      poseDumpCyls(dm, 0);
     }
   }
   if(trm){
@@ -7435,7 +7777,9 @@ function applyPreviewPoses(){
 function applyPreviewVisuals(){
   if(!PREVIEW.active) return;
   ensurePreviewStage();
-  const S=PREVIEW_STAGE, spec=PREVIEW_STAGE_SPEC[PREVIEW.cat]||PREVIEW_STAGE_SPEC.dump;
+  const S=PREVIEW_STAGE, spec0=PREVIEW_STAGE_SPEC[PREVIEW.cat]||PREVIEW_STAGE_SPEC.dump;
+  const dk=(PREVIEW.cat==='dump') ? Math.max(0.72, Math.min(1.5, dumpScaleOf(PREVIEW.variant))) : 1;
+  const spec=Object.assign({}, spec0, {sx:spec0.sx*dk, sz:spec0.sz*dk, shx:spec0.shx*dk, shz:spec0.shz*dk});
   if(S.group){
     S.group.visible=true;
     S.disc.position.x=spec.cx; S.disc.scale.set(spec.sx,1,spec.sz);
@@ -7447,9 +7791,10 @@ function applyPreviewVisuals(){
   }
   const paintHex=previewPaintHex(PREVIEW.cat);
   const isPrem=PREVIEW.variant!=='base';
-  for(const m of previewModelsForCat(PREVIEW.cat)){
+  const _models=(PREVIEW.cat==='dump') ? [PREVIEW_DUMP_MODEL||truck.model].filter(Boolean) : previewModelsForCat(PREVIEW.cat);
+  for(const m of _models){
     if(m.paint) m.paint.color.setHex(paintHex);
-    if(m.premium) m.premium.visible=isPrem;
+    if(m.premium) m.premium.visible=(PREVIEW.cat==='dump') ? (PREVIEW.variant==='dump_premium') : isPrem;
     if(m.ledKit) m.ledKit.visible=!!PREVIEW.led;
     setHeadlights(m, PREVIEW.headOn, PREVIEW.led?1.4:1, PREVIEW.led);
   }
@@ -7465,7 +7810,7 @@ function previewPaintOwned(k){ const p=PREMIUM_PAINT[k]; return !!(p && (p.price
 function previewPaintHex(cat){
   if(PREVIEW.paintKey && PREMIUM_PAINT[PREVIEW.paintKey]) return PREMIUM_PAINT[PREVIEW.paintKey].hex;
   if(game.shopPaint && PREMIUM_PAINT[game.shopPaint]) return PREMIUM_PAINT[game.shopPaint].hex;
-  if(cat==='dump') return (PAINT[game.paints.dump]||PAINT.yellow).hex;
+  if(cat==='dump'){ const dsp=dumpSpecOf(PREVIEW.variant); if(dsp.paint!=null) return dsp.paint; return (PAINT[game.paints.dump]||PAINT.yellow).hex; }
   if(cat==='trailer') return (PAINT[game.paints.trailer]||PAINT.yellow).hex;
   if(cat==='mixer') return mixerPaintHex();
   if(cat==='tow') return TOW_PAINT_RED;
@@ -7478,10 +7823,11 @@ function previewPaintLabel(cat){
 }
 function previewVehicleInfo(){
   const cat=PREVIEW.cat;
-  const premId=(Object.values(GARAGE_VEHICLES).find(v=>v.cat===cat)||{}).id;
-  const isPrem=PREVIEW.variant!=='base';
-  const name=isPrem && premId ? GARAGE_VEHICLES[premId].name : GARAGE_BASE[cat].name;
-  return {cat, premId, isPrem, name};
+  const vid=PREVIEW.variant||'base';
+  const v=GARAGE_VEHICLES[vid]||null;
+  const isPrem=!!v;
+  const name=v ? v.name : GARAGE_BASE[cat].name;
+  return {cat, premId: v?v.id:null, vehId:vid, isPrem, name};
 }
 function previewStatusAndPrimary(){
   if(PREVIEW.action==='paint'){
@@ -7527,15 +7873,35 @@ function renderShopPreviewUI(){
   }
   const variants=$('spVariants');
   if(variants){
-    const premOwned=info.premId ? !!game.garageOwned[info.premId] : false;
-    const premPrice=info.premId ? GARAGE_VEHICLES[info.premId].price : 0;
-    variants.innerHTML=`<button type="button" class="sp-vbtn ${!info.isPrem?'on':''}" data-sp-variant="base" aria-pressed="${!info.isPrem?'true':'false'}"><span>기본</span><small>무료 보유</small></button>
+    if(PREVIEW.cat==='dump'){
+      variants.classList.add('scroll');
+      let vh='';
+      for(const id of DUMP_TIER_ORDER){
+        const eqv=vehicleEquipped('dump')===id;
+        const v=GARAGE_VEHICLES[id]||null;
+        const owned=(id==='base') || !!game.garageOwned[id];
+        const nm=(id==='base') ? '25톤 기본' : (DUMP_SPECS[id].chip||v.name);
+        const sub=eqv ? '장착 중' : (owned ? '보유' : (v ? v.price+'만' : '무료'));
+        vh+=`<button type="button" class="sp-vbtn ${PREVIEW.variant===id?'on':''} ${id==='dump_premium'?'prem':''}" data-sp-variant="${id}" aria-pressed="${PREVIEW.variant===id?'true':'false'}"><span>${nm}</span><small>${sub}</small></button>`;
+      }
+      variants.innerHTML=vh;
+    } else {
+      variants.classList.remove('scroll');
+      const premOwned=info.premId ? !!game.garageOwned[info.premId] : false;
+      const premPrice=info.premId ? GARAGE_VEHICLES[info.premId].price : 0;
+      variants.innerHTML=`<button type="button" class="sp-vbtn ${!info.isPrem?'on':''}" data-sp-variant="base" aria-pressed="${!info.isPrem?'true':'false'}"><span>기본</span><small>무료 보유</small></button>
       <button type="button" class="sp-vbtn prem ${info.isPrem?'on':''}" data-sp-variant="${info.premId||'base'}" aria-pressed="${info.isPrem?'true':'false'}"><span>👑 프리미엄</span><small>${premOwned?'보유 중':(premPrice+'만 · 미구매')}</small></button>`;
+    }
   }
   const cmp=$('spCmp');
   if(cmp){
-    const c=PREVIEW_COMPARE[PREVIEW.cat]||PREVIEW_COMPARE.dump;
-    cmp.innerHTML=`<span class="sp-cmp-side ${!info.isPrem?'on':''}"><b>기본</b><span>${c.base}</span></span><span class="sp-cmp-vs">VS</span><span class="sp-cmp-side prem ${info.isPrem?'on':''}"><b>프리미엄</b><span>${c.prem}</span></span>`;
+    if(PREVIEW.cat==='dump'){
+      const dsp=dumpSpecOf(PREVIEW.variant);
+      cmp.innerHTML=`<span class="sp-cmp-side on"><b>${dsp.ton}톤</b><span>${dsp.desc} · 크기 ${dsp.scale}× · 수익 ${dsp.pay}×</span></span>`;
+    } else {
+      const c=PREVIEW_COMPARE[PREVIEW.cat]||PREVIEW_COMPARE.dump;
+      cmp.innerHTML=`<span class="sp-cmp-side ${!info.isPrem?'on':''}"><b>기본</b><span>${c.base}</span></span><span class="sp-cmp-vs">VS</span><span class="sp-cmp-side prem ${info.isPrem?'on':''}"><b>프리미엄</b><span>${c.prem}</span></span>`;
+    }
   }
   const tools=$('spTools');
   if(tools){
@@ -7559,7 +7925,7 @@ function openShopPreview(opts){
   if(!cat || !(cat in GARAGE_CATS)) cat=PREVIEW.lastCat||'dump';
   const premId=(Object.values(GARAGE_VEHICLES).find(v=>v.cat===cat)||{}).id;
   if(variant===undefined || variant===null || variant==='') variant=vehicleEquipped(cat);
-  if(variant!=='base' && !(GARAGE_VEHICLES[variant] && GARAGE_VEHICLES[variant].cat===cat)) variant=premId||'base';
+  if(variant!=='base' && !(GARAGE_VEHICLES[variant] && GARAGE_VEHICLES[variant].cat===cat)) variant=vehicleEquipped(cat);
   const first=!PREVIEW.active;
   if(first){
     PREVIEW.savedEnv=ENV.mode||'day'; PREVIEW.yaw=cat==='trailer'?0.68:0.62; PREVIEW.pitch=0.30;
@@ -7573,6 +7939,7 @@ function openShopPreview(opts){
   if(PREVIEW.option==='ledKit') PREVIEW.action='option';
   document.body.classList.add('preview-open');
   const ov=$('shopPreview'); if(ov) ov.hidden=false;
+  previewSetDumpModel();
   syncPreviewEnvironment();
   applyPreviewVisuals();
   renderShopPreviewUI();
@@ -7585,7 +7952,9 @@ function closeShopPreview(){
   const ov=$('shopPreview'); if(ov) ov.hidden=true;
   if(PREVIEW_STAGE.group) PREVIEW_STAGE.group.visible=false;
   if(ENV.mode!==saved) applyEnvironment(saved, true);
-  if(truck.model) truck.model.root.visible=true;
+  PREVIEW_DUMP_MODEL=null;
+  for(const k in DUMP_MODELS){ const mm=DUMP_MODELS[k]; const live=(mm===truck.model); mm.root.visible=live && !EXAM.active; if(!live) setHeadlights(mm,false); }
+  if(truck.model) truck.model.root.visible=!EXAM.active;
   if(tractor.model) tractor.model.root.visible=true;
   if(trailer.model){ trailer.model.root.visible=true; trailer.model.cargoHolder.visible=true; }
   if(mixer.model) mixer.model.root.visible=true;
@@ -7626,6 +7995,7 @@ function previewDoPrimary(){
     }
     if(b.dataset.spVariant){
       const v=b.dataset.spVariant; if(v==='base' || (GARAGE_VEHICLES[v] && GARAGE_VEHICLES[v].cat===PREVIEW.cat)) PREVIEW.variant=v;
+      previewSetDumpModel();
       PREVIEW.action='vehicle'; applyPreviewVisuals(); renderShopPreviewUI(); return;
     }
     if(b.dataset.spLed){
@@ -7670,6 +8040,19 @@ function applyHudAlpha(v, save){
   if(save) store.set('hf_hud_alpha', String(n));
 }
 function getHudAlphaPx(){ const cs=getComputedStyle(document.documentElement).getPropertyValue('--hud-alpha'); return parseFloat(cs)||0.5; }
+
+/* ---------- v4.2 — 화면 밝기 (60~160% · 기본 100%) : 3D 캔버스에만 filter:brightness 적용 → HUD 가독성 유지 ---------- */
+function applyBrightness(v, save){
+  let n=parseFloat(v); if(!isFinite(n)) n=100;
+  n=clamp(Math.round(n/5)*5, 60, 160);
+  game.brightness=n;
+  const cv=document.getElementById('scene');
+  if(cv) cv.style.filter = (n===100) ? '' : ('brightness('+(n/100).toFixed(2)+')');
+  try{ document.documentElement.style.setProperty('--hf-bright', (n/100).toFixed(2)); }catch(e){}
+  const val=$('setBrightVal'); if(val) val.textContent=Math.round(n)+'%';
+  const sl=$('setBrightness'); if(sl && Number(sl.value)!==n) sl.value=String(n);
+  if(save) store.set('hf_brightness', String(n));
+}
 
 /* ---------- v3.0 — 첫 접속 기사님 별명 등록 (- hf_nick 통합) ---------- */
 function updateDriverChips(){
@@ -7725,7 +8108,19 @@ function switchTab(tab, silent){
 
 /* ---------- v3.0 — 업데이트 내역 탭 ---------- */
 const UPDATES=[
-  {v:'v4.1', date:'2026-12-31', now:true, title:'🔧 경사로 관통 수정 · 우측 미러↔리타더/T-브레이크 겹침 제거 · 면허 10m 전 출발 · 3인칭 카메라 줌인 · 검지선은 바퀴에만 반응',
+  {v:'v4.2', date:'2026-12-31', now:true, title:'🚚 덤프트럭 1톤~450톤 라인업(BelAZ 75710·CAT 797F·Terex 타이탄·Liebherr T 282C) · 밝은 기초반 · 화면 밝기 슬라이더',
+   items:[
+    '덤프트럭 1톤~450톤 10개 톤급 라인업: 1톤(0.68×) · 2.5톤(0.74×) · 5톤(0.82×) · 15톤(0.92×) · 25톤 기본(1.0× 무료 보유) · 25톤 프리미엄 · 100톤(1.18×) · 350톤 테렉스 33-19 타이탄(1.34×) · 360톤 리브헤어 T 282C(1.36×) · 363톤 캐터필러 797F(1.38×) · 450톤 벨라즈 75710(1.48×) — 차고·상점 3D 쇼룸 미리보기·구매·실제 운전 모두 가능',
+    '광산 울트라 클래스 전용 3D 모델: 벨라즈 75710(화이트/오렌지, 전·후 더블 듀얼 8타이어) · 캐터필러 797F(노랑/검정, 20기통 라디에이터 그릴) · 리브헤어 T 282C(화이트/블랙 직선형 캐빈, 강재 프레임) · 테렉스 33-19 타이탄(1973 연녹색, 6×6 3축 구조) — 좌측 오프셋 캐빈·캐노피 적재함·거대 타이어',
+    '톤수별 스펙 차이: 적재 톤수 표시, 덤프 배차 수익 배율(1톤 0.7× ~ 450톤 2.3×), 가속·최고속·회전 반경·타이어 회전(저음 무게감)이 차종마다 다르게 적용 — 미션 완료 배너에 "○○톤 적재 보정" 표시',
+    '적재함 방향 검증: 모든 덤프트럭이 덤핑(bedAngle>0)할 때 앞쪽(캡 뒤)이 올라가고 뒤쪽 테일게이트로 흙이 쏟아짐 · 톤수별 유압 실린더 길이/부착점 자동 계산',
+    '기초반 UX 정리: "건너뛰기 ›" 버튼 완전 제거(상단 ✕ 나가기로 언제든 이탈) · 화면 전체를 어둡게 덮던 가림막 제거 → 밝고 선명한 화면에서 강조 대상에 노란/시안 펄스 테두리만 표시',
+    '기초반 7탭(①조작 기초~⑦소형견인)과 "기초반 시작!" 알림 토스트 겹침 0px: 토스트를 탭 그리드 아래로 내리고 우측 HUD 열과도 겹치지 않게 폭 자동 조절(모바일 390×844 포함)',
+    '설정에 "🔆 화면 밝기" 슬라이더 신설(60%~160% · 기본 100% · 5% 단위): 3D 캔버스에만 filter:brightness 적용해 HUD·버튼 글자 가독성 유지, 조절 즉시 반영·자동 저장(hf_brightness)',
+    '면허시험장 4종은 장착 차종과 무관하게 법정 규격 시험 차량으로 고정(BelAZ 75710을 장착해도 1종 대형면허는 대형버스) · 기존 localStorage 키(hf_*)·저장소 URL 그대로',
+    '버전 표시 hf-4.2.0',
+   ]},
+  {v:'v4.1', date:'2026-12-31', now:false, title:'🔧 경사로 관통 수정 · 우측 미러↔리타더/T-브레이크 겹침 제거 · 면허 10m 전 출발 · 3인칭 카메라 줌인 · 검지선은 바퀴에만 반응',
    items:[
     '면허시험 코스 분리: 시험에 쓰지 않는 다른 코스의 경사로 램프·철길건널목·표지판·차로를 숨김 — 1종 대형견인·소형견인·구난차 주행 중에 1종 대형면허 경사로(육교)를 유령처럼 통과하던 문제 해결 (대형견인은 대형견인 코스만 · 소형견인/구난차는 굴절 Z·곡선 S·방향전환 T만 · 기초반 차종 연습은 코스 없음)',
     '1종 대형면허 경사로: 단계와 관계없이 차가 램프 위에 있으면 높이(y)·피치가 램프를 그대로 따라감 — 경사로 위를 지날 때 차체가 램프를 뚫지 않음',
@@ -7733,7 +8128,7 @@ const UPDATES=[
     '면허시험 출발 위치를 모든 코스에서 출발선(바닥 출발 선) 정확히 10.0m 전으로 통일 — 1종 대형견인도 출발선 10m 뒤(앞범퍼 기준)에서 여유 있게 출발, 트레일러 뒤범퍼는 -69.45m',
     '3인칭 기본 카메라를 약 24% 더 가까이(차량·노란 검지선·코스 폭이 크고 선명하게): 면허시험 17→13.0(버스) · 15.5→11.8(소형견인) · 21→16.0(구난차) · 24→18.2(대형견인) / 일반 주행 19→14.4(덤프) · 20→15.2(믹서) · 24→18.2(견인차) · 28→21.3(트레일러)',
     '검지선 접촉 판정·경보·감점·빨간 화살표는 4종 면허시험 모두 오직 실제 타이어 접지면(바퀴 중심 ± 타이어 반폭)에만 반응 — 차체 모서리·앞뒤 범퍼·오버행은 닿아도 무반응. 좌/우 거리(cm) 안내와 연결선·색상 경고도 차체 옆면이 아니라 타이어 바깥 끝 기준으로 변경',
-    '버전 표시 hf-4.1.0',
+    '버전 표시 hf-4.2.0',
    ]},
   {v:'v4.0', date:'2026-12-31', now:false, title:'🚀 모의주행 버그 수정 · 기초반 6차종 · 룸미러 · 3인칭 미러 · 검지선 빨간 화살표 · 종료 버튼',
    items:[
@@ -7914,6 +8309,7 @@ function openSettings(){
   $('settings').hidden=false;
   game.uiPaused=true;
   updateStatsUI();
+  applyBrightness(game.brightness, false);
   refreshSetCam();
   refreshSetEnv();
   refreshSwatches();
@@ -7940,7 +8336,8 @@ function applyPaint(which){
   const pp=(game.shopPaint && PREMIUM_PAINT[game.shopPaint]) ? PREMIUM_PAINT[game.shopPaint] : null;
   if(which==='dump' && truck.model){
     const key=PAINT[game.paints.dump]?game.paints.dump:'yellow';
-    truck.model.paint.color.setHex(pp ? pp.hex : PAINT[key].hex);
+    const dsp=dumpSpecOf(vehicleEquipped('dump'));
+    truck.model.paint.color.setHex(pp ? pp.hex : (dsp.paint!=null ? dsp.paint : PAINT[key].hex));
   }
   if(which==='mixer' && mixer.model){
     mixer.model.paint.color.setHex(pp ? pp.hex : mixerPaintHex());
@@ -7967,7 +8364,7 @@ const cam={
   droneYaw:2.45, dronePitch:0.86, droneDist:96,
   curPos:new THREE.Vector3(), curTgt:new THREE.Vector3(), snap:true,
   /* v3.5 — [다른 유저 피드백] 시작하자마자 차량이 큼직하게: 기존보다 25~27% 줌인 */
-  modeReset(eq){ const rig=eq==='trailer'; this.orbitYaw=rig?-0.55:(eq==='tow'?-0.5:0); this.pitch=rig?0.5:0.46; this.dist=rig?21.3:(eq==='mixer'?15.2:(eq==='tow'?18.2:14.4)); this.snap=true; }   // v4.1 — 3인칭 기본 카메라 약 24% 줌인(28→21.3 · 20→15.2 · 24→18.2 · 19→14.4)
+  modeReset(eq){ const rig=eq==='trailer'; this.orbitYaw=rig?-0.55:(eq==='tow'?-0.5:0); this.pitch=rig?0.5:(eq==='dump'?clamp(0.46+(dumpCamHt()-4.6)*0.012, 0.46, 0.60):0.46); this.dist=rig?21.3:(eq==='mixer'?15.2:(eq==='tow'?18.2:dumpCamDist())); this.snap=true; }   // v4.1 — 3인칭 기본 카메라 약 24% 줌인 · v4.2 — 덤프는 차체 길이에 맞춰 자동(25톤 14.4 · 벨라즈 22.6)
 };
 function setCamMode(m, silent){
   game.camMode=((m%3)+3)%3;
@@ -7984,8 +8381,11 @@ function updateCamera(dt){
   if(PREVIEW.active){
     const S=PREVIEW_STAGE, cat=PREVIEW.cat, aspect=w/Math.max(1,h);
     if(PREVIEW.auto && !PREVIEW.dragging && performance.now()>=PREVIEW.resumeAt) PREVIEW.yaw += dt*0.32;
-    const baseDist={dump:17.0, trailer:24.0, mixer:18.2, bus:20.6, tow:16.2}[cat]||17.5;
-    const fitW={dump:9.4, trailer:22.2, mixer:9.4, bus:12.5, tow:8.0}[cat]||9.4;
+    const dsc=(cat==='dump') ? dumpScaleOf(PREVIEW.variant) : 1;
+    const pL=PREVIEW_DUMP_MODEL && PREVIEW_DUMP_MODEL.__len ? PREVIEW_DUMP_MODEL.__len : 9.4;
+    const pH=PREVIEW_DUMP_MODEL && PREVIEW_DUMP_MODEL.__ht ? PREVIEW_DUMP_MODEL.__ht : 4.6;
+    const baseDist=(cat==='dump') ? Math.max(11.5, pL*1.95) : (({trailer:24.0, mixer:18.2, bus:20.6, tow:16.2}[cat]||17.5));
+    const fitW=(cat==='dump') ? pL*0.62 : (({trailer:22.2, mixer:9.4, bus:12.5, tow:8.0}[cat]||9.4));
     const fov=44;
     const d=Math.max(baseDist, fitW*1.12/(2*Math.tan(fov*Math.PI/360)*Math.max(0.2,aspect)));
     const cx=S.x + (cat==='trailer' ? -3.25 : (cat==='tow' ? -0.3 : 0));
@@ -8000,7 +8400,7 @@ function updateCamera(dt){
     const topH=topEl?topEl.offsetHeight:58, botH=botEl?botEl.offsetHeight:230;
     const shiftPx=Math.max(0, (botH-topH)/2);
     const shiftWorld=(shiftPx/Math.max(1,h))*2*d*Math.tan(fov*Math.PI/360)*0.86;
-    const ty=S.y + 2.15 - shiftWorld;
+    const ty=S.y + (cat==='dump' ? pH*0.52 : 2.15) - shiftWorld;
     const p=PREVIEW.pitch;
     camera.position.set(cx + d*Math.cos(PREVIEW.yaw)*Math.cos(p), ty + d*Math.sin(p), S.z + d*Math.sin(PREVIEW.yaw)*Math.cos(p));
     camera.lookAt(cx, ty, S.z);
@@ -8050,7 +8450,7 @@ function updateCamera(dt){
       baseYaw=exRig.tr.h; minD=8; maxD=92; lookAhead=3.0;
     }
   } else if(game.active==='dump'){
-    tx=truck.x; ty=truck.y+2.5; tz=truck.z; baseYaw=truck.h; minD=9; maxD=66;
+    tx=truck.x; ty=truck.y + dumpCamHt()*0.62; tz=truck.z; baseYaw=truck.h; minD=Math.max(8, dumpCamLen()*0.95); maxD=Math.max(60, dumpCamLen()*7);   // v4.2 — 차체가 클수록 카메라도 뒤로·높이
   } else if(game.active==='mixer'){
     tx=mixer.x; ty=mixer.y+2.8; tz=mixer.z; baseYaw=mixer.h; minD=10; maxD=66;
   } else if(game.active==='tow'){
@@ -8420,36 +8820,17 @@ function applyPoses(dt){
     // bed & tailgate — 뒤쪽 힌지 기준: bedAngle>0 이면 앞쪽(캡 뒤)이 올라가고 테일게이트는 낮게 유지
     m.bedRoot.rotation.z = tk.bedAngle;
     m.tailgate.rotation.z = -tk.tgAngle;
-    // hydraulic cylinders — 섀시 앞쪽(캡 바로 뒤)에서 적재함 앞쪽 하단을 밀어 올림
-    // 겉통(노랑)은 고정 길이 2.9m, 크롬 봉은 겉통 속(0.42m 삽입)에서 뽑혀 나와 B에 정확히 닿는다 → 최대 상승(52°)에도 틈 없음
-    const a=tk.bedAngle, ca=Math.cos(a), sa=Math.sin(a);
-    const HX=-4.35, HY=1.45;                    // 뒤쪽 힌지 (body 좌표)
-    const rx=-0.6-HX, ry=1.30-HY;              // 힌지 기준: 적재함 앞쪽 하단 부착점 (−0.6, 1.30)
-    const CY_BARREL=2.9, CY_INSET=0.42, CY_CAP=0.12;
-    for(const c of m.cyls){
-      const s=c.s;
-      const A={x:1.5, y:1.15, z:s*0.42};        // 섀시 앞쪽 실린더 베이스
-      const Bx=HX + rx*ca - ry*sa;
-      const By=HY + rx*sa + ry*ca;
-      const Bz=s*0.42;
-      const len=Math.hypot(Bx-A.x, By-A.y, Bz-A.z);
-      const barrelFrac=Math.min(1, CY_BARREL/len);
-      const rodStart=Math.max(0, barrelFrac - CY_INSET/len);
-      const capStart=Math.max(0, barrelFrac - CY_CAP/len);
-      orientCyl(c.cb, A.x,A.y,A.z, Bx,By,Bz, 0, barrelFrac, 0.17);
-      orientCyl(c.cr, A.x,A.y,A.z, Bx,By,Bz, rodStart, 1, 0.095);
-      if(c.cc) orientCyl(c.cc, A.x,A.y,A.z, Bx,By,Bz, capStart, barrelFrac, 0.195);
-      c.dbg={len:+len.toFixed(3), barrelFrac:+barrelFrac.toFixed(3), rodStart:+rodStart.toFixed(3), gap:+((rodStart-barrelFrac)*len).toFixed(3)};
-    }
+    // hydraulic cylinders — v4.2: 차종별 cylCfg(기본 25톤·광산 트럭)로 자세 계산
+    poseDumpCyls(m, tk.bedAngle);
     // cargo heaps
     for(let i=0;i<m.heaps.length;i++){
       const s=clamp(tk.cargo - i, 0, 1);
       const h=m.heaps[i];
       h.visible = s>0.03;
       if(h.visible){
-        const k=0.25+0.75*s;
-        h.scale.set(1.02*k, 0.62*k, 1.12*k);
-        h.position.y = 0.42*(0.4+0.6*k);
+        const k=0.25+0.75*s, hk=m.heapK||1, hy=m.heapY||0.42;
+        h.scale.set(1.02*k*hk, 0.62*k*hk, 1.12*k*hk);
+        h.position.y = hy*(0.4+0.6*k);
       }
     }
   }
@@ -8872,7 +9253,7 @@ function mirRoot(){
     if(EXAM.mode==='rescue') return {root:exRig.trRoot, rig:MIRROR_RIGS.tow, name:'tow'};
     return {root:exRig.trRoot, rig:MIRROR_RIGS.tractor, name:'tractor'};
   }
-  if(game.active==='dump') return {root:truck.root, rig:MIRROR_RIGS.dump, name:'dump'};
+  if(game.active==='dump') return {root:truck.root, rig:dumpMirrorRig(), name:'dump'};   // v4.2 — 광산 트럭은 전용 미러 리그
   if(game.active==='mixer') return {root:mixer.root, rig:MIRROR_RIGS.mixer, name:'mixer'};
   if(game.active==='tow') return {root:towTruck.root, rig:MIRROR_RIGS.tow, name:'tow'};
   return {root:tractor.root, rig:MIRROR_RIGS.tractor, name:'tractor'};
@@ -11352,6 +11733,7 @@ $('nickStart').addEventListener('click', submitNick);
 $('nickInput').addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); submitNick(); } });
 $('nickInput').addEventListener('input', ()=>{ const err=$('nickErr'); if(err && err.textContent) err.textContent=''; });
 $('setHudAlpha').addEventListener('input', ()=>{ applyHudAlpha($('setHudAlpha').value, true); });
+$('setBrightness').addEventListener('input', ()=>{ applyBrightness($('setBrightness').value, true); });   // v4.2 화면 밝기
 $('tDriver').addEventListener('click', ()=>{ sound.ensure(); sound.resume(); sound.click(); openRecords(); });
 $('hudDriver').addEventListener('click', ()=>{ sound.ensure(); sound.resume(); sound.click(); openRecords(); });
 $('tSound').addEventListener('click', ()=>{ toggleSound(); });
@@ -11412,7 +11794,7 @@ $('recFriendInput').addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.pr
 $('camBtn').addEventListener('click', ()=>{ sound.click(); if(game.camMode===1){ setCamMode(0); } else { cycleCam(); } });   // v3.7 — 운전석에서 왼쪽 '3인칭'을 누르면 3인칭 복귀
 $('btnCockpit').addEventListener('click', ()=>{ sound.ensure(); sound.resume(); sound.click(); setCamMode(game.camMode===1 ? 0 : 1); });
 $('toast').addEventListener('click', hideToast);
-$('tutSkip').addEventListener('click', ()=>{ sound.ensure(); sound.resume(); skipTutorial(); });
+/* v4.2 — 기초반 '건너뛰기 ›' 버튼 제거: 상단 ✕ 나가기로 언제든 나갈 수 있음 */
 function hfActionClick(e){
   const eq=e.target.closest('button[data-eq]');
   if(eq){ const v=eq.dataset.eq;
@@ -11507,6 +11889,8 @@ function readSaves(){
   if(game.shopPaint && PREMIUM_PAINT[game.shopPaint].price>0 && !game.optOwned['paint_'+game.shopPaint]) game.shopPaint='';
   let ha=parseFloat(store.get('hf_hud_alpha','50')); if(!isFinite(ha) || ha<20 || ha>90) ha=50;
   game.hudAlpha=Math.round(ha/5)*5;
+  let br=parseFloat(store.get('hf_brightness','100')); if(!isFinite(br) || br<60 || br>160) br=100;
+  game.brightness=Math.round(br/5)*5;
 }
 
 /* ---------- loading sequence ---------- */
@@ -11516,7 +11900,7 @@ const ldTasks=[
   ['하늘과 지형 준비', ()=>{ buildSky(); buildGround(); }],
   ['현장 도로와 구역 설치', ()=>{ buildSite(); }],
   ['중장비 조립 준비', ()=>{
-    truck.model=buildTruckModel(); truck.root=truck.model.root;
+    truck.model=getDumpModel('base'); truck.root=truck.model.root; truck.__dumpKey='std25'; truck.model.root.visible=true;
     tractor.model=buildTractorModel(); tractor.root=tractor.model.root;
     trailer.model=buildTrailerModel(); trailer.root=trailer.model.root;
     trailer.cargoHolder=trailer.model.cargoHolder; trailer.tieGroup=trailer.model.tieGroup;
@@ -11538,7 +11922,7 @@ const ldTasks=[
     tagCockpitBlockers(bus.model); tagCockpitBlockers(exSmall.tow); tagCockpitBlockers(exSmall.tra);
     buildExamWorld(); buildNavArrows(); buildExamPointMark(); resetExamScene();
   }],
-  ['현장 개방 준비', ()=>{ readSaves(); applyHudAlpha(game.hudAlpha,false); applyShopStats(); updateStatsUI(); renderMissions(); renderLicense(); renderUpdates(); renderShop(); updateDriverChips(); setupShowcase(); onResize(); }],
+  ['현장 개방 준비', ()=>{ readSaves(); applyHudAlpha(game.hudAlpha,false); applyBrightness(game.brightness,false); applyShopStats(); updateStatsUI(); renderMissions(); renderLicense(); renderUpdates(); renderShop(); updateDriverChips(); setupShowcase(); onResize(); }],
 ];
 function ldNext(){
   if(window.__hfDiag && window.__hfDiag.fatal) return;   // 치명 오류면 로딩 진행 중단
@@ -11815,7 +12199,7 @@ window.__hf={
   /* ---- v2.3 검증용: 보호 구역 좌표 + 카메라 오빗 상태 ---- */
   guardInfo(){ layoutTouchGuards();
     const rc=(el)=>{ if(!el) return null; const b=el.getBoundingClientRect(); return {l:Math.round(b.left), t:Math.round(b.top), r:Math.round(b.right), b:Math.round(b.bottom), w:Math.round(b.width), h:Math.round(b.height)}; };
-    return { version:'hf-4.1.0', marginWheel:GUARD.marginWheel, marginPedal:GUARD.marginPedal,
+    return { version:'hf-4.2.0', marginWheel:GUARD.marginWheel, marginPedal:GUARD.marginPedal,
       rects:GUARD.rects.map(r=>({l:r.l, t:r.t, r:r.r, b:r.b})),
       wheel:rc($('wheel')), pedalRow:rc($('pedalRow')), gearBox:rc($('gearBox')), brake:rc($('brakePedal')), accel:rc($('accelPedal')), actions:rc($('actions')),
       guardPtCount:GUARD.ptrs.size, camPtrCount:camPtrs.size,
@@ -11863,7 +12247,7 @@ window.__hf={
     const mdl=(m)=>m?{rootVisible:!!(m.root&&m.root.visible), paint:hex(m.paint), premium:vis(m,'premium'), ledKit:vis(m,'ledKit'),
       head: (m.heads&&m.heads.lights&&m.heads.lights[0])?+m.heads.lights[0].intensity.toFixed(1):0,
       work: (m.heads&&m.heads.work)?+m.heads.work.intensity.toFixed(1):0, x:+m.root.position.x.toFixed(2), y:+m.root.position.y.toFixed(2), z:+m.root.position.z.toFixed(2)}:null;
-    return { version:'hf-4.1.0', active:!!PREVIEW.active, cat:PREVIEW.cat, variant:PREVIEW.variant, paintKey:PREVIEW.paintKey, led:!!PREVIEW.led, option:PREVIEW.option, action:PREVIEW.action,
+    return { version:'hf-4.2.0', active:!!PREVIEW.active, cat:PREVIEW.cat, variant:PREVIEW.variant, paintKey:PREVIEW.paintKey, led:!!PREVIEW.led, option:PREVIEW.option, action:PREVIEW.action,
       night:!!PREVIEW.night, headOn:!!PREVIEW.headOn, env:ENV.mode, savedEnv:PREVIEW.savedEnv, yaw:+PREVIEW.yaw.toFixed(3), pitch:+PREVIEW.pitch.toFixed(3), auto:!!PREVIEW.auto, dragging:!!PREVIEW.dragging,
       title:(($('spTitle')||{}).textContent||''), sub:(($('spSub')||{}).textContent||''), status:(($('spStatus')||{}).textContent||''),
       primary:(($('spPrimary')||{}).textContent||''), primaryDisabled:!!(($('spPrimary')||{}).disabled),
@@ -11884,7 +12268,7 @@ window.__hf={
   swInfo(){ const rc=(el)=>{ if(!el || el.hidden) return null; const b=el.getBoundingClientRect(); return {l:Math.round(b.left),t:Math.round(b.top),r:Math.round(b.right),b:Math.round(b.bottom),w:Math.round(b.width),h:Math.round(b.height)}; };
     const btns=[...document.querySelectorAll('#eqBar button, #actions button, #techPad button')].filter(b=>!b.hidden).map(b=>{ const r=b.getBoundingClientRect(); return {act:b.dataset.act||b.dataset.eq||b.id, id:b.id||null, l:Math.round(r.left), t:Math.round(r.top), w:Math.round(r.width), h:Math.round(r.height), disabled:!!b.disabled, on:b.classList.contains('on'), text:b.querySelector('.lbl')?b.querySelector('.lbl').textContent:(b.querySelector('.tb-lb')?b.querySelector('.tb-lb').textContent:''), svg:!!b.querySelector('svg'), dir:b.dataset.dir||null, lvl:b.dataset.lvl||null, ang:b.dataset.ang||null, coupled:b.dataset.coupled||null}; });
     const tip=$('swTip'); const ts=tip && !tip.hidden;
-    return { version:'hf-4.1.0', tab:(tut.tab||'basics'), practice:isPractice(), pTab:swPracticeTab(),
+    return { version:'hf-4.2.0', tab:(tut.tab||'basics'), practice:isPractice(), pTab:swPracticeTab(),
       ptoSw:!!TECH.ptoSw, ptoOn:!!TECH.ptoOn, hazardOn:!!game.hazardOn, drumMode:mixer.drumMode||'fwd', drumDir:mixer.drumDir, drumSpin:+mixer.drumSpin.toFixed(3),
       done:{ dump:swPracCount('dump'), trailer:swPracCount('trailer'), mixer:swPracCount('mixer'), tow:swPracCount('tow'), bus:swPracCount('bus'), small:swPracCount('small') },
       totals:{ dump:SW_TABS.dump.list.length, trailer:SW_TABS.trailer.list.length, mixer:SW_TABS.mixer.list.length, tow:SW_TABS.tow.list.length, bus:SW_TABS.bus.list.length, small:SW_TABS.small.list.length },
@@ -11928,13 +12312,68 @@ window.__hf={
       bodyBox:{minX:+pb.min.x.toFixed(2),maxX:+pb.max.x.toFixed(2),minY:+pb.min.y.toFixed(2),maxY:+pb.max.y.toFixed(2),minZ:+pb.min.z.toFixed(2),maxZ:+pb.max.z.toFixed(2)},
       rearAxleLocal:-2.7, premium:!!(m.premium&&m.premium.visible), ledKit:!!(m.ledKit&&m.ledKit.visible), rootVisible:!!m.root.visible };
   },
-  _dbg:{ get scene(){return scene;}, get camera(){return camera;}, get renderer(){return renderer;}, get rearCam(){return rearCam;}, get rendererCfg(){return rendererCfg;} },
-  version:'hf-4.1.0',
+  _dbg:{ get scene(){return scene;}, get camera(){return camera;}, get renderer(){return renderer;}, get rearCam(){return rearCam;}, get rendererCfg(){return rendererCfg;}, get truckModel(){return truck.model;}, get dumpModels(){return DUMP_MODELS;} },
+  /* ---- v4.2 검증용: 기초반 UX · 화면 밝기 · 덤프트럭 1~450톤 라인업 ---- */
+  tutInfo(){
+    const rc=(el)=>{ if(!el || el.hidden) return null; const cs=getComputedStyle(el); if(cs.display==='none'||cs.visibility==='hidden') return null; const b=el.getBoundingClientRect(); return {l:Math.round(b.left),t:Math.round(b.top),r:Math.round(b.right),b:Math.round(b.bottom),w:Math.round(b.width),h:Math.round(b.height)}; };
+    const spot=$('tutSpot'), cs=spot?getComputedStyle(spot):null;
+    const bsh=cs?cs.boxShadow:'';
+    const toastEl=$('toast'), tr=toastEl?toastEl.getBoundingClientRect():null;
+    const tpn=_hudRect('tutPanel');
+    const ov=(a,b)=>{ if(!a||!b) return null; const w=Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left)); const h=Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)); return {w:Math.round(w),h:Math.round(h)}; };
+    return { version:'hf-4.2.0', active:!!tut.active, step:tut.step, tab:tut.tab||'basics',
+      skipCount:document.querySelectorAll('#tutSkip, #tutTip button').length, skipById:!!document.getElementById('tutSkip'),
+      tutActive:document.querySelectorAll('#tutTabs .tt-tab').length,
+      spotHidden:spot?spot.hidden:null, spotBoxShadow:bsh, spotBorder:cs?cs.borderTopColor:null,
+      dimOverlay: /9999px/.test(bsh) || /rgba\(2,\s*6,\s*23/.test(bsh),
+      spotRect:rc(spot), tipRect:rc($('tutTip')), panel:rc($('tutPanel')), toast:tr?{l:Math.round(tr.left),t:Math.round(tr.top),r:Math.round(tr.right),b:Math.round(tr.bottom)}:null,
+      toastShow:!!(toastEl&&toastEl.classList.contains('show')), toastText:($('toastMsg')||{}).textContent||'',
+      toastPanelOverlap: (toastEl&&toastEl.classList.contains('show')&&tpn)?ov({left:tr.left,right:tr.right,top:tr.top,bottom:tr.bottom},tpn):null,
+      panelTabRects:[...document.querySelectorAll('#tutTabs .tt-tab')].map(b=>{ const r=b.getBoundingClientRect(); return {tab:b.dataset.tutTab, l:Math.round(r.left),t:Math.round(r.top),r:Math.round(r.right),b:Math.round(r.bottom), on:b.classList.contains('on')}; }) };
+  },
+  brightInfo(){
+    const cv=document.getElementById('scene'), sl=$('setBrightness');
+    return { version:'hf-4.2.0', value:game.brightness, slider:sl?sl.value:null, min:sl?sl.min:null, max:sl?sl.max:null,
+      val:(($('setBrightVal')||{}).textContent||''), filter:cv?cv.style.filter:null, computed:cv?getComputedStyle(cv).filter:null,
+      stored:store.get('hf_brightness',''), settingsOpen:!!settingsOpen, settingsVisible:!!($('settings') && !$('settings').hidden),
+      sliderRect:(()=>{ if(!sl || $('settings').hidden) return null; const r=sl.getBoundingClientRect(); return {l:Math.round(r.left),t:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height)}; })() };
+  },
+  setBright(v, save){ applyBrightness(v, save!==false); return this.brightInfo(); },
+  setMoney(v){ game.money=Math.max(0, Math.round(Number(v)||0)); store.set('hf_money', game.money); updateStatsUI(); return game.money; },
+  buyVehicle(id){ shopBuyVehicle(id); return vehicleEquipped((GARAGE_VEHICLES[id]||{}).cat||'dump'); },
+  equipVehicle(cat, id){ shopEquip(cat, id); return vehicleEquipped(cat); },
+  equipped(cat){ return vehicleEquipped(cat); },
+  playMission(id){ startMission(id); return game.screen; },
+  truckPose(x,z,h){ resetTruck(x===undefined?W.spawnTruck.x:x, z===undefined?W.spawnTruck.z:z, h||0); setGear('D', true); return this.snap().truck; },
+  worldSpawn(){ return {truck:Object.assign({},W.spawnTruck), hopper:Object.assign({},W.hopper)}; },
+  dumpInfo(){
+    const _box=(m)=>{ if(!m || !m.root) return null; try{ m.root.updateMatrixWorld(true); const b=new THREE.Box3(); const sz=new THREE.Vector3(); let n=0;
+        m.root.traverse(o=>{ if(o.isMesh){ n++; if(o.castShadow){ if(!o.geometry.boundingBox) o.geometry.computeBoundingBox(); b.union(new THREE.Box3().setFromObject(o)); } } });
+        b.getSize(sz); return {len:+sz.x.toFixed(2), h:+sz.y.toFixed(2), wid:+sz.z.toFixed(2), minY:+b.min.y.toFixed(2), wheels:m.wheels.length, meshes:n}; }catch(e){ return {err:String(e)}; } };
+    const _pt=(o)=>{ if(!o) return null; const v=new THREE.Vector3(); o.getWorldPosition(v); return {x:+v.x.toFixed(2), y:+v.y.toFixed(2), z:+v.z.toFixed(2)}; };
+    const live=truck.model;
+    const spec=dumpSpecOf(vehicleEquipped('dump'));
+    const items=DUMP_TIER_ORDER.map(id=>{
+      const v=GARAGE_VEHICLES[id]||null, sp=dumpSpecOf(id), key=dumpModelKey(id), m=DUMP_MODELS[key]||null;
+      return {id, name:v?v.name:GARAGE_BASE.dump.name, ton:sp.ton, price:v?v.price:0, scale:sp.scale, pay:sp.pay,
+        owned:(id==='base')||!!game.garageOwned[id], equipped:vehicleEquipped('dump')===id, modelKey:key, cached:!!m, bbox:m?_box(m):null};
+    });
+    return { version:'hf-4.2.0', equipped:vehicleEquipped('dump'), spec:{ton:spec.ton, scale:spec.scale, pay:spec.pay, builder:spec.builder||'std'},
+      live: live? { key:live.__dumpKey||null, rootScale:+live.root.scale.x.toFixed(3), bbox:_box(live), visible:!!live.root.visible,
+        bedAngle:+truck.bedAngle.toFixed(3), bedFront:live.bedPts?_pt(live.bedPts.front):null, bedRear:live.bedPts?_pt(live.bedPts.rear):null,
+        cylGap: live.cyls && live.cyls[0] && live.cyls[0].dbg ? live.cyls[0].dbg.gap : null } : null,
+      items, cachedKeys:Object.keys(DUMP_MODELS),
+      payMul:SHOPFX.payMul.dump,
+      cfg:{wb:+TRUCK_CFG.wb.toFixed(3), maxF:+TRUCK_CFG.maxF.toFixed(3), acc:+TRUCK_CFG.acc.toFixed(3), maxSteer:+TRUCK_CFG.maxSteer.toFixed(3), wr:+TRUCK_CFG.wr.toFixed(3)},
+      preview:{active:!!PREVIEW.active, cat:PREVIEW.cat, variant:PREVIEW.variant, modelKey:PREVIEW_DUMP_MODEL?PREVIEW_DUMP_MODEL.__dumpKey:null, bbox:PREVIEW_DUMP_MODEL?_box(PREVIEW_DUMP_MODEL):null},
+      shopDumpCards:[...document.querySelectorAll('#shopRoot .shop-card')].filter(c=>c.dataset.cat==='dump'||c.dataset.ton||((c.dataset.veh||'').indexOf('dump_')===0)).map(c=>({veh:c.dataset.veh||c.dataset.cat||'', name:(c.querySelector('.shop-name')||{}).textContent||'', btn:[...c.querySelectorAll('button')].map(b=>b.textContent.trim())})) };
+  },
+  version:'hf-4.2.0',
   /* ---- v3.1 검증용: 현장 1.5× 확장 · 도로망 · 과태료 ---- */
   siteInfo(){ const roads={};
     for(const k of ROAD_KEYS){ const r=world['road'+k]; if(!r) continue; roads[k]={len:+r.len.toFixed(2), width:ROAD_W[k], paveHalf:ROAD_PAVE[k], name:ROAD_NAMES[k], ctrl:W['road'+k], samples:roadPts[k].length}; }
     const pads=PADS_PAVED.map(p=>({name:p.name,x:p.x,z:p.z,w:p.w,d:p.d}));
-    return { version:'hf-4.1.0', scale:SITE_SCALE, roads, pads, unload:Object.assign({},W.unload), pour:Object.assign({},W.pour),
+    return { version:'hf-4.2.0', scale:SITE_SCALE, roads, pads, unload:Object.assign({},W.unload), pour:Object.assign({},W.pour),
       W:{ hopper:W.hopper, unload:W.unload, cargoBay:W.cargoBay, pour:W.pour, pad:W.pad, dockPark:W.dockPark, parking:W.parking, office:W.office, rampMark:W.rampMark,
           spawnTruck:W.spawnTruck, spawnRig:W.spawnRig, truckSpawnM5:W.truckSpawnM5, mixerSpawn:W.mixerSpawn, mixerIdle:W.mixerIdle, mound:W.mound, hill:W.hill,
           fenceX:W.fenceX, fenceZ:W.fenceZ, deckX0:W.deckX0, deckX1:W.deckX1, deckZ0:W.deckZ0, deckZ1:W.deckZ1, dockFaceX:W.dockFaceX,
@@ -12027,7 +12466,7 @@ window.__hf={
     const knobM=/translate\(\s*[-\d.]+\s*,\s*(-?[\d.]+)\)/.exec(knb?(knb.getAttribute('transform')||''):'');
     const rv=(v)=>(v===null||v===undefined)?null:+v.toFixed(2);
     const wdeg=rotOf(whl);
-    return { version:'hf-4.1.0', camMode:game.camMode, hidden:el.hidden, bodyClass:document.body.classList.contains('cockpit-on'),
+    return { version:'hf-4.2.0', camMode:game.camMode, hidden:el.hidden, bodyClass:document.body.classList.contains('cockpit-on'),
       blockers:{ truck:bl(truck.model), tractor:bl(tractor.model), trailer:bl(trailer.model), mixer:bl(mixer.model), tow:bl(towTruck.model), bus:bl(bus.model), exSmallTow:bl(exSmall.tow), active:bl(cur) },
       layout: wideShown?'wide':'mini', wideShown:wideShown,
       wheelDeg:+(wheel.deg||0).toFixed(1), steerWheelDeg:rv(wdeg), steerWheelTransform: whl?(whl.getAttribute('transform')||''):'',
