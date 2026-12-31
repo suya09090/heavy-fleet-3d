@@ -6205,6 +6205,7 @@ function startTutVeh(tab){
   game.active='exam'; game.hazardOn=false; game.inputLock=false;
   if(tab==='bus') examSetBusPose(-34, 209, 0); else examSetRigPose(-40, 209, 0, true);
   setGear('D', true); wheel.deg=0;
+  examTipHide(); document.body.classList.remove('exam-on');
   cam.orbitYaw=0; cam.pitch=0.46; cam.dist=(tab==='bus'?17:15.5); cam.snap=true; setCamMode(0, true);
   swVehIntro(tab);
   hideToast(); toast('기초반 · '+(tab==='bus'?'1종 대형버스':'소형견인차')+' 조작 연습 — 핸들·페달·기어를 직접 써 보세요!', 2600);
@@ -10762,7 +10763,7 @@ function applyExamPoses(dt){
 function updateExamBoard(){
   const def=EXAM.def, c=EXAM.course;
   if(!def) return;
-  if(EXAM.practice){ const eb2=$('examBoard'); if(eb2 && !eb2.hidden) eb2.hidden=true; return; }
+  if(EXAM.practice){ const eb2=$('examBoard'); if(eb2 && !eb2.hidden) eb2.hidden=true; examTipHide(); return; }
   const eb=$('examBoard'); if(eb) eb.hidden=false;
   const sc=Math.round(EXAM.score);
   const sEl=$('exScore'); if(sEl) sEl.textContent=String(sc);
