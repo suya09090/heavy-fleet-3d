@@ -909,7 +909,7 @@ body.preview-open #title{visibility:hidden;pointer-events:none;}
 #shopPreview .sp-paint.on{border-color:#FBBF24;background:rgba(245,158,11,.2);color:#fff;box-shadow:0 0 0 1px rgba(251,191,36,.28) inset;}
 #shopPreview .sp-variants{gap:6px;}
 #shopPreview .sp-variants.scroll{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;padding-bottom:3px;scrollbar-width:thin;}
-#shopPreview .sp-variants.scroll .sp-vbtn{flex:0 0 auto;min-width:78px;padding:0 8px;}
+#shopPreview .sp-variants.scroll .sp-vbtn{flex:0 0 auto;min-width:64px;padding:0 7px;font-size:11.5px;}
 #shopPreview .sp-vbtn{flex:1;min-height:40px;border-radius:11px;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);color:#CBD5E1;font-family:inherit;font-size:12px;font-weight:800;
   display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.08;padding:2px 4px;min-width:0;}
 #shopPreview .sp-vbtn small{font-size:9px;font-weight:800;color:#94A3B8;}
@@ -3386,7 +3386,7 @@ function buildTruckModel(){
 ============================================================ */
 const DUMP_TIER_ORDER=['base','dump_1t','dump_2_5t','dump_5t','dump_15t','dump_premium','dump_100t','dump_titan','dump_t282c','dump_797f','dump_75710'];
 const DUMP_SPECS={
-  base:{id:'base', ton:25, scale:1.0, pay:1.0, maxF:1.0, acc:1.0, brakeMul:1.0, steer:1.0, builder:'std', chip:'25톤 기본',
+  base:{id:'base', ton:25, scale:1.0, pay:1.0, maxF:1.0, acc:1.0, brakeMul:1.0, steer:1.0, builder:'std', chip:'25톤',
         desc:'25톤 대형 건설 덤프 · 무료 기본 보유 · 수익 1.0×'},
   dump_1t:{id:'dump_1t', ton:1, scale:0.68, pay:0.7, maxF:0.95, acc:1.4, brakeMul:0.95, steer:1.12, builder:'std', paint:0x2f70d4, decal:'1 TON', chip:'1톤',
         desc:'1톤 소형 덤프 · 입문용 컴팩트 · 민첩한 기동 · 수익 0.7×'},
@@ -3396,7 +3396,7 @@ const DUMP_SPECS={
         desc:'5톤 중형 덤프 · 도심 건설 현장 단골 · 수익 0.85×'},
   dump_15t:{id:'dump_15t', ton:15, scale:0.92, pay:0.95, maxF:1.0, acc:1.06, brakeMul:1.0, steer:1.0, builder:'std', paint:0xf06a1f, decal:'15 TON', chip:'15톤',
         desc:'15톤 대형 덤프 · 묵직한 적재감 · 수익 0.95×'},
-  dump_premium:{id:'dump_premium', ton:25, scale:1.0, pay:1.15, maxF:1.06, acc:1.15, brakeMul:1.18, steer:1.0, builder:'std', chip:'25톤 프리미엄',
+  dump_premium:{id:'dump_premium', ton:25, scale:1.0, pay:1.15, maxF:1.06, acc:1.15, brakeMul:1.18, steer:1.0, builder:'std', chip:'프리미엄',
         desc:'25톤 프리미엄 덤프 · 수익 +15% · 듀얼 크롬 스택 · 루프 스포일러 · 가속·제동 향상'},
   dump_100t:{id:'dump_100t', ton:100, scale:1.18, pay:1.3, maxF:0.9, acc:0.72, brakeMul:1.05, steer:0.94, builder:'mining', tireR:1.12, grilleSlats:12, decal:'100 TON', chip:'100톤',
         paint:0xf2b233, cab:0xf2b233, accent:0x1a1e24, bed:0xf2b233,
@@ -3406,7 +3406,7 @@ const DUMP_SPECS={
         paint:0x94c93d, cab:0x94c93d, accent:0x1b1f16, bed:0x94c93d,
         axles:[{x:2.95, steer:true, zs:[-1.5,1.5]},{x:-1.15, zs:[-1.16,-1.72,1.16,1.72]},{x:-3.15, zs:[-1.16,-1.72,1.16,1.72]}],
         desc:'350톤 테렉스 33-19 타이탄 · 1973 클래식 연녹색 · 6×6 3축 구조 · 수익 1.75×'},
-  dump_t282c:{id:'dump_t282c', ton:360, scale:1.36, pay:1.85, maxF:0.72, acc:0.48, brakeMul:1.05, steer:0.96, builder:'mining', tireR:1.12, grilleSlats:6, decal:'LIEBHERR T 282C', chip:'T 282C',
+  dump_t282c:{id:'dump_t282c', ton:360, scale:1.36, pay:1.85, maxF:0.72, acc:0.48, brakeMul:1.05, steer:0.96, builder:'mining', tireR:1.12, grilleSlats:6, decal:'LIEBHERR T 282C', chip:'T282C',
         paint:0xf1f5f9, cab:0xf1f5f9, accent:0x12161b, bed:0xf1f5f9, truss:true, cabFlat:true,
         axles:[{x:2.95, steer:true, zs:[-1.5,1.5]},{x:-2.55, zs:[-1.16,-1.72,1.16,1.72]}],
         desc:'360톤 리브헤어 T 282C · 화이트/블랙 직선형 캐빈 · 특수 강재 프레임 · 수익 1.85×'},
@@ -3414,7 +3414,7 @@ const DUMP_SPECS={
         paint:0xf4b11c, cab:0xf4b11c, accent:0x171a1f, bed:0xf4b11c,
         axles:[{x:2.95, steer:true, zs:[-1.5,1.5]},{x:-2.55, zs:[-1.16,-1.72,1.16,1.72]}],
         desc:'363톤 캐터필러 797F · 노랑/검정 울트라 클래스 · 20기통 라디에이터 그릴 · 수익 1.9×'},
-  dump_75710:{id:'dump_75710', ton:450, scale:1.48, pay:2.3, maxF:0.62, acc:0.4, brakeMul:1.05, steer:0.98, builder:'mining', tireR:1.0, grilleSlats:10, decal:'BelAZ 75710', chip:'75710',
+  dump_75710:{id:'dump_75710', ton:450, scale:1.48, pay:2.3, maxF:0.62, acc:0.4, brakeMul:1.05, steer:0.98, builder:'mining', tireR:1.0, grilleSlats:10, decal:'BelAZ 75710', chip:'BelAZ',
         paint:0xf4f7fa, cab:0xf4f7fa, accent:0xf59e0b, bed:0x11151b,
         x4:true, mirror:{cx:4.15,my:3.95,wy:3.25,mz:1.95,wz:1.85,side:1.7,tail:-5.0},
         axles:[{x:3.2, steer:true, zs:[-1.5,1.5]},{x:0.9, steer:true, zs:[-1.5,1.5]},{x:-1.8, zs:[-1.5,1.5]},{x:-4.0, zs:[-1.5,1.5]}],
@@ -7885,6 +7885,8 @@ function renderShopPreviewUI(){
         vh+=`<button type="button" class="sp-vbtn ${PREVIEW.variant===id?'on':''} ${id==='dump_premium'?'prem':''}" data-sp-variant="${id}" aria-pressed="${PREVIEW.variant===id?'true':'false'}"><span>${nm}</span><small>${sub}</small></button>`;
       }
       variants.innerHTML=vh;
+      const selBtn=variants.querySelector('.sp-vbtn.on');
+      if(selBtn) variants.scrollLeft=Math.max(0, selBtn.offsetLeft-(variants.clientWidth-selBtn.offsetWidth)/2);   // v4.2 — 선택한 톤급 칩이 항상 보이게
     } else {
       variants.classList.remove('scroll');
       const premOwned=info.premId ? !!game.garageOwned[info.premId] : false;
