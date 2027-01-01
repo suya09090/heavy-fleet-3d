@@ -562,6 +562,19 @@ body.exam-on #gaugeBox{display:none !important;}
 .rec-code{margin-top:6px;padding:8px;border-radius:9px;background:rgba(2,6,23,.7);border:1px solid rgba(56,189,248,.28);
   font-family:ui-monospace,monospace;font-size:10.5px;color:#7DD3FC;word-break:break-all;line-height:1.4;}
 .rec-note{margin-top:9px;font-size:11px;color:var(--muted);font-weight:600;text-align:center;line-height:1.4;}
+/* ---------- v4.8.3 — 🌐 실시간 전체 순위표 (Google 시트 · Apps Script ?action=leaderboard) ---------- */
+.rec-lb-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 4px;padding-top:10px;border-top:1px solid rgba(255,255,255,.09);}
+.rec-lb-h .rec-lb-refresh{flex:none;min-width:0;min-height:34px;padding:0 10px;font-size:11.5px;border-radius:9px;background:#1a2838;color:#fff;border:1px solid rgba(255,255,255,.22);font-weight:800;}
+.rec-lb-meta{font-size:10.5px;font-weight:700;color:#94A3B8;margin:2px 0 6px;line-height:1.4;}
+.rec-lb-board{display:flex;flex-direction:column;gap:4px;}
+.rec-lb-row{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:3px 6px;padding:6px 8px;border-radius:9px;background:rgba(255,255,255,.05);font-size:12px;font-weight:700;}
+.rec-lb-row.me{background:rgba(251,191,36,.13);box-shadow:inset 0 0 0 1px rgba(251,191,36,.45);}
+.rec-lb-row.head{background:transparent;padding:0 8px 1px;font-size:10px;color:#94A3B8;font-weight:700;}
+.rec-lb-row .lb-rk{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:14px;font-weight:800;color:#7DD3FC;text-align:center;}
+.rec-lb-row .lb-nick{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;}
+.rec-lb-row .lb-time{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:15px;font-weight:800;color:var(--yellow);text-align:right;}
+.rec-lb-row .lb-sub{grid-column:2 / -1;display:flex;flex-wrap:wrap;gap:2px 9px;font-size:10.5px;font-weight:700;color:#94A3B8;letter-spacing:.01em;}
+.rec-lb-empty{padding:10px;border-radius:9px;background:rgba(255,255,255,.04);font-size:11.5px;font-weight:700;color:#94A3B8;line-height:1.5;text-align:center;}
 
 /* ---------- R 기어 자동 후방 카메라 (PiP) — v2.1: 좌상단 미션 카드 아래 · 불투명 배경 · ✕ 숨기기 ---------- */
 #rearCam{position:fixed;z-index:19;pointer-events:none;border-radius:12px;overflow:hidden;
@@ -1915,7 +1928,10 @@ body.moto-ui #wgBarSvg{display:block;}
       <button type="button" id="recCopy" class="btn yellow">📋 공유 코드 복사</button>
     </div>
     <div id="recCodeBox" class="rec-code" hidden></div>
-    <div class="rec-note">주행 5m 또는 플레이 10초만 움직여도 닉네임이 순위·기록에 자동 등록돼요 · 친구 코드로 순위 비교 · 실시간 글로벌 순위표(Google 시트 연동)는 추후 추가할 수 있어요</div>
+    <div class="rec-sec-h rec-lb-h"><span>🌐 실시간 전체 순위표</span><button type="button" id="recLbRefresh" class="btn rec-lb-refresh" aria-label="전체 순위표 새로고침">🔄 새로고침</button></div>
+    <div class="rec-lb-meta" id="recLbMeta">🌐 불러오는 중…</div>
+    <div class="rec-lb-board" id="recLbBoard" aria-live="polite"></div>
+    <div class="rec-note">주행 5m 또는 플레이 10초만 움직여도 닉네임이 순위·기록에 자동 등록돼요 · 친구 코드로 순위 비교 · 🌐 실시간 전체 순위표는 Google 시트에 기록된 모든 기사의 누적 플레이 시간 순위를 불러와요</div>
     <div class="card-btns"><button type="button" id="recClose2" class="btn">닫기</button></div>
   </div>
 </div>
@@ -9220,8 +9236,79 @@ function renderRecords(){
   const n=all.length; const rank=all.findIndex(e=>e.isMe)+1;
   box.dataset.rank=String(rank); box.dataset.total=String(n); box.dataset.registered=R.registered?'1':'0';
 }
-function openRecords(){ $('records').hidden=false; renderRecords(); sound.click(); }
+function openRecords(){ $('records').hidden=false; renderRecords(); loadLeaderboard(true); sound.click(); }
 function closeRecords(){ $('records').hidden=true; }
+/* ============================================================
+   v4.8.3 — 🌐 실시간 전체 순위표 (Google 시트 + Apps Script GET ?action=leaderboard)
+   - 순위·기록 창을 열 때마다 불러오고, 실패해도 게임·내 기록·친구 코드는 그대로 둔다.
+============================================================ */
+const LB={ loading:false, error:'', data:null, fetchedAt:0, ts:0 };
+function lbUrl(){
+  try{ if(window.HFStats && /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(window.HFStats.url||'')) return window.HFStats.url; }catch(e){}
+  return '';
+}
+function fmtLbPlay(sec){ sec=Math.max(0, Math.floor(Number(sec)||0)); return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'); }
+function fmtLbSeen(s){ const m=String(s||'').match(/^\d{4}-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/); return m ? (m[1]+'-'+m[2]+' '+m[3]+':'+m[4]) : String(s||''); }
+function renderLeaderboard(){
+  const board=$('recLbBoard'), meta=$('recLbMeta'); if(!board || !meta) return;
+  if(LB.loading && !LB.data){ meta.textContent='🌐 불러오는 중…'; return; }
+  if(!LB.data){
+    meta.textContent='연결 실패';
+    board.innerHTML='';
+    const d=document.createElement('div'); d.className='rec-lb-empty';
+    d.textContent='실시간 전체 순위표를 불러오지 못했어요'+(LB.error?' ('+LB.error+')':'')+' — 잠시 후 🔄 새로고침을 눌러 주세요.';
+    board.appendChild(d);
+    board.dataset.count='0'; board.dataset.updatedAt='';
+    return;
+  }
+  const data=LB.data;
+  const list=Array.isArray(data.leaders)?data.leaders:[];
+  const totalNicks=Math.round(Number(data.totalNicks!=null?data.totalNicks:list.length)||0);
+  meta.textContent='참여 기사 '+totalNicks+'명 · 최근 갱신 '+fmtLbSeen(data.updatedAt)+(LB.error?(' · 새로고침 실패('+LB.error+')'):'');
+  if(!list.length){
+    board.innerHTML='';
+    const d=document.createElement('div'); d.className='rec-lb-empty';
+    d.textContent='아직 순위표에 기록된 기사가 없어요 — 첫 번째 기사가 되어 보세요!';
+    board.appendChild(d);
+    board.dataset.count='0'; board.dataset.updatedAt=String(data.updatedAt||'');
+    return;
+  }
+  const myNick=String(game.records.nick||'').trim();
+  let h='<div class="rec-lb-row head"><span>순위</span><span>기사 · 방문 · 주력 모드</span><span style="text-align:right">누적 플레이</span></div>';
+  list.forEach((e,i)=>{
+    const rk=Math.round(Number(e.rank)||(i+1));
+    const medal=rk===1?'🥇':(rk===2?'🥈':(rk===3?'🥉':String(rk)));
+    const nick=String(e.nick||'');
+    const isMe=!!myNick && nick.trim()===myNick;
+    const sessions=Math.max(1, Math.round(Number(e.sessions)||1));
+    h+=`<div class="rec-lb-row ${isMe?'me':''}" data-rank="${rk}" data-nick="${escapeHtml(nick)}" data-total="${Math.max(0,Math.round(Number(e.totalSec)||0))}" data-sessions="${sessions}">`+
+      `<span class="lb-rk">${medal}</span>`+
+      `<span class="lb-nick">${escapeHtml(nick)}${isMe?' <span class="me-badge">나</span>':''}</span>`+
+      `<span class="lb-time">${fmtLbPlay(e.totalSec)}</span>`+
+      `<div class="lb-sub"><span>방문 ${sessions}회</span><span>주력 ${escapeHtml(e.topMode||'—')}</span><span>${escapeHtml(e.device||'기기')}</span><span>최근 ${escapeHtml(fmtLbSeen(e.lastSeen)||'—')}</span></div>`+
+      `</div>`;
+  });
+  board.innerHTML=h;
+  board.dataset.count=String(list.length);
+  board.dataset.updatedAt=String(data.updatedAt||'');
+}
+function loadLeaderboard(force){
+  const board=$('recLbBoard'); if(!board) return;
+  const url=lbUrl();
+  if(!url){ LB.error='주소 없음'; LB.data=null; renderLeaderboard(); return; }
+  if(LB.loading) return;
+  LB.loading=true; LB.error='';
+  const myTs=++LB.ts;
+  if((force || !LB.data) && $('recLbMeta')) $('recLbMeta').textContent='🌐 불러오는 중…';
+  let ctrl=null, timer=0;
+  try{
+    if(typeof AbortController!=='undefined'){ ctrl=new AbortController(); timer=setTimeout(()=>{ try{ ctrl.abort(); }catch(e){} }, 9000); }
+    fetch(url+'?action=leaderboard&_='+Date.now(), { method:'GET', cache:'no-store', signal: ctrl?ctrl.signal:undefined })
+      .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(j=>{ if(myTs!==LB.ts) return; if(!j || j.ok===false || !Array.isArray(j.leaders)) throw new Error((j&&j.error)?String(j.error):'응답 형식 오류'); LB.data=j; LB.fetchedAt=Date.now(); LB.error=''; LB.loading=false; clearTimeout(timer); renderLeaderboard(); })
+      .catch(e=>{ if(myTs!==LB.ts) return; LB.loading=false; clearTimeout(timer); LB.error=(e&&e.name==='AbortError')?'시간 초과':((e&&e.message)||'연결 실패'); renderLeaderboard(); });
+  }catch(e){ LB.loading=false; LB.error='연결 실패'; renderLeaderboard(); }
+}
 function saveNick(){
   const v=($('recNick').value||'').trim().slice(0,16);
   if(!v){ toast('닉네임을 1~16자로 입력해 주세요'); return; }
@@ -10117,7 +10204,17 @@ function switchTab(tab, silent){
 
 /* ---------- v3.0 — 업데이트 내역 탭 ---------- */
 const UPDATES=[
-  {v:'v4.8.2', date:'2027-01-01', now:true, title:'🫥 자동 반투명 시야 확보(OcclusionFader) · 🚫 원경 초록 언덕 침범 제거 + 야적·컨베이어·나무·바위·가로등·표지·대기장비 충돌 차단 + 범퍼·트레일러 꼬리 경계 클램프 · ♻️ 나가기/재시작 100% 초기화(b5 스폰·면허 표지 이동) · ⛰️ 성토장 3D 흙더미 쌓임 + 넓은 회차 로터리 도로 · 🔍 면허시험 3인칭 20~25% 줌인 · 🔄 4방향 시점 버튼(뒤→우→앞→좌)',
+  {v:'v4.8.3', date:'2027-01-01', now:true, title:'🌐 실시간 전체 순위표 — Google 시트 · Apps Script 연동 (누적 플레이 시간 순위 · 🥇🥈🥉 · 나 뱃지 · 🔄 새로고침)',
+   items:[
+    'Apps Script 웹 앱에 GET ?action=leaderboard 추가 — 「접속로그」의 모든 세션을 별명별로 집계해 누적 플레이 초 내림차순 상위 50명 반환 { ok, updatedAt, count, totalNicks, cached, leaders:[{rank, nick, sessions, totalSec, topMode, topModeKey, topModeSec, lastSeen, device}] }. 기존 ping · stats · POST(세션 저장) 동작 100% 그대로',
+    '집계 기준: 누적 플레이 시간 = 모드별 합계(타이틀 화면 제외) · 방문 횟수 = 세션 수 · 주력 모드 = 가장 오래 플레이한 모드(덤프트럭·트레일러·믹서·견인차·1종대형·대형견인·소형견인·기초반·상점·자유운행) · 기기·최근 접속 = 가장 최근 세션 기준',
+    '순위표 제외: 게스트 · 빈 별명 · QA·테스트·검수용 별명(QA*, selftest*, test*, Playwright*, 테스터, 라이브검사·라이브검수, 회귀 등) — 실제 기사만 표시',
+    'CacheService 45초 캐시로 빠르게 응답하고 세션이 저장(POST)되면 캐시를 즉시 비워 최신 순위 반영 · 시트가 날짜 셀로 돌려주는 최종갱신 값도 KST 그대로 표시(+9시간 밀림 수정)',
+    '🏆 순위·기록 창 아래 「🌐 실시간 전체 순위표」 섹션: 창을 열 때마다 자동으로 불러오고 순위(🥇/🥈/🥉/숫자) · 별명(내 별명이면 「나」 뱃지 강조) · 누적 플레이 시간(분:초) · 방문 횟수 · 주력 모드 · 기기 · 최근 접속 · 🔄 새로고침 버튼 · 최근 갱신 시각 표시',
+    '불러오기 실패·시간 초과(9초) 시에도 게임·내 기록·친구 코드는 그대로 — 순위표 자리에만 안내 문구를 표시',
+    '버전 hf-4.8.3 — 기존 hf_* 저장키·친구 코드·URL·v4.8.2 기능 회귀 0',
+   ] },
+  {v:'v4.8.2', date:'2027-01-01', now:false, title:'🫥 자동 반투명 시야 확보(OcclusionFader) · 🚫 원경 초록 언덕 침범 제거 + 야적·컨베이어·나무·바위·가로등·표지·대기장비 충돌 차단 + 범퍼·트레일러 꼬리 경계 클램프 · ♻️ 나가기/재시작 100% 초기화(b5 스폰·면허 표지 이동) · ⛰️ 성토장 3D 흙더미 쌓임 + 넓은 회차 로터리 도로 · 🔍 면허시험 3인칭 20~25% 줌인 · 🔄 4방향 시점 버튼(뒤→우→앞→좌)',
    items:[
     'OcclusionFader 공통 자동 반투명 모듈: 호퍼·컨베이어·갠트리·도크 건물·사무실·경유탱크·야적(컨테이너·파이프·빔·변압기)·타이어 더미·가로등·표지판·나무·바위·대기 장비·면허 표지를 레지스트리에 등록 — 매 프레임 ① 카메라가 그룹 bbox 내부이면 즉시 페이드 ② 카메라→차량 5점 레이로 시야를 가로막는 그룹을 자동 반투명(opacity 0.10~0.15, depthWrite=false, damp 9/s)하고 벗어나면 원복. 모든 차종(덤프·믹서·트레일러·견인·버스·면허) 적용 · 기존 호퍼 페이드 t>0.04 버그 제거',
     '원경 초록 언덕을 경계 밖으로 이동: 서쪽 #21 (-130,-40) → (-178,-40) · 동쪽 #23 (120,-70) → (168,-78) — 경계(±88/±64) 안 침범 1,287 m² + 1,140 m² → 0 m²',
@@ -10355,7 +10452,7 @@ const UPDATES=[
   {v:'v2.0', date:'2026-12-30', title:'레미콘 믹서트럭 · 야간/우천 · 1인칭 운전석 · 사운드',
    items:['레미콘 믹서트럭(충전·드럼 회전·타설)과 배차 6~10 추가','야간·우천 환경, 1인칭 운전석, R 기어 후방 카메라, WebAudio 사운드, 최단 기록']},
   {v:'soon', date:'예정', soon:true, title:'앞으로 추가될 기능',
-   items:['실시간 글로벌 순위표(Google 시트 연동)','추가 배차와 다양한 화물(컨테이너 종류·규격 확장)','차종·옵션 추가 콘텐츠와 일일 도전 배차']},
+   items:['추가 배차와 다양한 화물(컨테이너 종류·규격 확장)','차종·옵션 추가 콘텐츠와 일일 도전 배차']},
 ];
 function renderUpdates(){
   const root=$('updatesRoot'); if(!root) return;
@@ -15749,6 +15846,7 @@ $('tShare').addEventListener('click', ()=>{ sound.ensure(); sound.resume(); soun
 const _bsg=$('busShopGo'); if(_bsg) _bsg.addEventListener('click', ()=>{ sound.ensure(); sound.resume(); sound.click(); game.shopTab='bus'; switchTab('shop'); });   // v4.5 — 버스 탭 → 차고·상점 버스 서브탭
 $('recClose').addEventListener('click', closeRecords);
 $('recClose2').addEventListener('click', closeRecords);
+$('recLbRefresh').addEventListener('click', ()=>{ sound.click(); loadLeaderboard(true); });
 $('recNickSave').addEventListener('click', saveNick);
 $('recNick').addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); saveNick(); } });
 $('recCopy').addEventListener('click', ()=>{ sound.click(); copyShareCode(); });
@@ -16032,7 +16130,7 @@ window.__hf={
   },
   trailerHingeInfo(){
     const d=wrap(trailer.t - (trailer.bodyT||trailer.t));
-    return {version:'hf-4.8.2', hasBody:!!(trailer.model && trailer.model.bodyG), coupled:trailer.coupled,
+    return {version:'hf-4.8.3', hasBody:!!(trailer.model && trailer.model.bodyG), coupled:trailer.coupled,
       t:+trailer.t.toFixed(4), bodyT:+(trailer.bodyT||0).toFixed(4), hingeDeg:+(d*180/Math.PI).toFixed(2), absHingeDeg:+(Math.abs(d)*180/Math.PI).toFixed(2)};
   },
   rigInfo(){
@@ -16128,6 +16226,13 @@ window.__hf={
       rows:[...document.querySelectorAll('#recBoard .rec-row:not(.head)')].map(r=>({nick:r.dataset.nick, dist:Number(r.dataset.dist||0), time:Number(r.dataset.time||0), best:Number(r.dataset.best||0), isMe:r.classList.contains('me'), text:r.textContent.replace(/\s+/g,' ').trim()})),
       statsText:($('recStats')||{}).textContent||'',
       rank:box?Number(box.dataset.rank||0):0, total:box?Number(box.dataset.total||0):0, regFlag:box?box.dataset.registered:null, shareCode:buildShareCode(), codeBoxVisible:!!$('recCodeBox') && !$('recCodeBox').hidden}; },
+  leaderboardInfo(){ const b=$('recLbBoard'); const L=LB.data;
+    return { loading:LB.loading, error:LB.error, fetchedAt:LB.fetchedAt, url:lbUrl(),
+      updatedAt:L?L.updatedAt:null, totalNicks:L?Math.round(Number(L.totalNicks)||0):0, count:L&&Array.isArray(L.leaders)?L.leaders.length:0,
+      meta:($('recLbMeta')||{}).textContent||'',
+      boardCount:b?Number(b.dataset.count||0):0, boardUpdatedAt:b?(b.dataset.updatedAt||''):'',
+      rows:b?[...b.querySelectorAll('.rec-lb-row:not(.head)')].map(r=>({rank:Number(r.dataset.rank||0), nick:r.dataset.nick||'', totalSec:Number(r.dataset.total||0), sessions:Number(r.dataset.sessions||0), isMe:r.classList.contains('me'), text:r.textContent.replace(/\s+/g,' ').trim()})):[] }; },
+  loadLeaderboard(force){ loadLeaderboard(force!==false); return true; },
   shareCode(){ return buildShareCode(); },
   addFriendCode(code){ return addFriendCode(code, true); },
   setNick(n){ const v=String(n||'').trim().slice(0,16); if(v){ game.records.nick=v; store.set('hf_nick', v); if(!$('records').hidden) renderRecords(); } return game.records.nick; },
@@ -16235,7 +16340,7 @@ window.__hf={
   /* ---- v2.3 검증용: 보호 구역 좌표 + 카메라 오빗 상태 ---- */
   guardInfo(){ layoutTouchGuards();
     const rc=(el)=>{ if(!el) return null; const b=el.getBoundingClientRect(); return {l:Math.round(b.left), t:Math.round(b.top), r:Math.round(b.right), b:Math.round(b.bottom), w:Math.round(b.width), h:Math.round(b.height)}; };
-    return { version:'hf-4.8.2', marginWheel:GUARD.marginWheel, marginPedal:GUARD.marginPedal,
+    return { version:'hf-4.8.3', marginWheel:GUARD.marginWheel, marginPedal:GUARD.marginPedal,
       rects:GUARD.rects.map(r=>({l:r.l, t:r.t, r:r.r, b:r.b})),
       wheel:rc($('wheel')), pedalRow:rc($('pedalRow')), gearBox:rc($('gearBox')), brake:rc($('brakePedal')), accel:rc($('accelPedal')), actions:rc($('actions')),
       guardPtCount:GUARD.ptrs.size, camPtrCount:camPtrs.size,
@@ -16250,7 +16355,7 @@ window.__hf={
     return {active:game.titleTab, tabs, panels, docScrollW:document.documentElement.scrollWidth, innerW:innerWidth, docScrollH:document.documentElement.scrollHeight, innerH:innerHeight, scScrollW:sc?sc.scrollWidth:0, scClientW:sc?sc.clientWidth:0, scScrollTop:sc?sc.scrollTop:0, driver:($('tDriverName')||{}).textContent, recordsOpen:!$('records').hidden}; },
   shopTabs(){ const rc=(el)=>{ const b=el.getBoundingClientRect(); return {l:Math.round(b.left), t:Math.round(b.top), r:Math.round(b.right), b:Math.round(b.bottom), w:Math.round(b.width), h:Math.round(b.height)}; };
     const bar=document.querySelector('#shopRoot .shop-tabs');
-    return {version:'hf-4.8.2', active:shopActiveTab(), tab:game.shopTab, counts:shopCounts(),
+    return {version:'hf-4.8.3', active:shopActiveTab(), tab:game.shopTab, counts:shopCounts(),
       tabs:[...document.querySelectorAll('#shopRoot .shop-tab')].map(b=>({id:b.dataset.shopTab, text:b.textContent.trim(), on:b.classList.contains('on'), rect:rc(b), visible:b.getBoundingClientRect().width>1})),
       bar:bar?{rect:rc(bar), scrollW:bar.scrollWidth, clientW:bar.clientWidth, scrollable:bar.scrollWidth>bar.clientWidth+1}:null,
       cards:[...document.querySelectorAll('#shopRoot .shop-card')].map(c=>({cat:c.dataset.cat||null, veh:c.dataset.veh||null, opt:c.dataset.optcard||null})),
@@ -16292,7 +16397,7 @@ window.__hf={
     const mdl=(m)=>m?{rootVisible:!!(m.root&&m.root.visible), paint:hex(m.paint), premium:vis(m,'premium'), ledKit:vis(m,'ledKit'),
       head: (m.heads&&m.heads.lights&&m.heads.lights[0])?+m.heads.lights[0].intensity.toFixed(1):0,
       work: (m.heads&&m.heads.work)?+m.heads.work.intensity.toFixed(1):0, x:+m.root.position.x.toFixed(2), y:+m.root.position.y.toFixed(2), z:+m.root.position.z.toFixed(2)}:null;
-    return { version:'hf-4.8.2', active:!!PREVIEW.active, cat:PREVIEW.cat, variant:PREVIEW.variant, paintKey:PREVIEW.paintKey, led:!!PREVIEW.led, option:PREVIEW.option, action:PREVIEW.action,
+    return { version:'hf-4.8.3', active:!!PREVIEW.active, cat:PREVIEW.cat, variant:PREVIEW.variant, paintKey:PREVIEW.paintKey, led:!!PREVIEW.led, option:PREVIEW.option, action:PREVIEW.action,
       night:!!PREVIEW.night, headOn:!!PREVIEW.headOn, env:ENV.mode, savedEnv:PREVIEW.savedEnv, yaw:+PREVIEW.yaw.toFixed(3), pitch:+PREVIEW.pitch.toFixed(3), auto:!!PREVIEW.auto, dragging:!!PREVIEW.dragging,
       title:(($('spTitle')||{}).textContent||''), sub:(($('spSub')||{}).textContent||''), status:(($('spStatus')||{}).textContent||''),
       primary:(($('spPrimary')||{}).textContent||''), primaryDisabled:!!(($('spPrimary')||{}).disabled),
@@ -16313,7 +16418,7 @@ window.__hf={
   swInfo(){ const rc=(el)=>{ if(!el || el.hidden) return null; const b=el.getBoundingClientRect(); return {l:Math.round(b.left),t:Math.round(b.top),r:Math.round(b.right),b:Math.round(b.bottom),w:Math.round(b.width),h:Math.round(b.height)}; };
     const btns=[...document.querySelectorAll('#eqBar button, #actions button, #techPad button')].filter(b=>!b.hidden).map(b=>{ const r=b.getBoundingClientRect(); return {act:b.dataset.act||b.dataset.eq||b.id, id:b.id||null, l:Math.round(r.left), t:Math.round(r.top), w:Math.round(r.width), h:Math.round(r.height), disabled:!!b.disabled, on:b.classList.contains('on'), text:b.querySelector('.lbl')?b.querySelector('.lbl').textContent:(b.querySelector('.tb-lb')?b.querySelector('.tb-lb').textContent:''), svg:!!b.querySelector('svg'), dir:b.dataset.dir||null, lvl:b.dataset.lvl||null, ang:b.dataset.ang||null, coupled:b.dataset.coupled||null}; });
     const tip=$('swTip'); const ts=tip && !tip.hidden;
-    return { version:'hf-4.8.2', tab:(tut.tab||'basics'), practice:isPractice(), pTab:swPracticeTab(),
+    return { version:'hf-4.8.3', tab:(tut.tab||'basics'), practice:isPractice(), pTab:swPracticeTab(),
       ptoSw:!!TECH.ptoSw, ptoOn:!!TECH.ptoOn, hazardOn:!!game.hazardOn, drumMode:mixer.drumMode||'fwd', drumDir:mixer.drumDir, drumSpin:+mixer.drumSpin.toFixed(3),
       done:{ dump:swPracCount('dump'), trailer:swPracCount('trailer'), mixer:swPracCount('mixer'), tow:swPracCount('tow'), bus:swPracCount('bus'), small:swPracCount('small') },
       totals:{ dump:SW_TABS.dump.list.length, trailer:SW_TABS.trailer.list.length, mixer:SW_TABS.mixer.list.length, tow:SW_TABS.tow.list.length, bus:SW_TABS.bus.list.length, small:SW_TABS.small.list.length },
@@ -16366,7 +16471,7 @@ window.__hf={
     const toastEl=$('toast'), tr=toastEl?toastEl.getBoundingClientRect():null;
     const tpn=_hudRect('tutPanel');
     const ov=(a,b)=>{ if(!a||!b) return null; const w=Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left)); const h=Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)); return {w:Math.round(w),h:Math.round(h)}; };
-    return { version:'hf-4.8.2', active:!!tut.active, step:tut.step, tab:tut.tab||'basics',
+    return { version:'hf-4.8.3', active:!!tut.active, step:tut.step, tab:tut.tab||'basics',
       skipCount:document.querySelectorAll('#tutSkip, #tutTip button').length, skipById:!!document.getElementById('tutSkip'),
       tutActive:document.querySelectorAll('#tutTabs .tt-tab').length,
       spotHidden:spot?spot.hidden:null, spotBoxShadow:bsh, spotBorder:cs?cs.borderTopColor:null,
@@ -16378,7 +16483,7 @@ window.__hf={
   },
   brightInfo(){
     const cv=document.getElementById('scene'), sl=$('setBrightness');
-    return { version:'hf-4.8.2', value:game.brightness, slider:sl?sl.value:null, min:sl?sl.min:null, max:sl?sl.max:null,
+    return { version:'hf-4.8.3', value:game.brightness, slider:sl?sl.value:null, min:sl?sl.min:null, max:sl?sl.max:null,
       val:(($('setBrightVal')||{}).textContent||''), filter:cv?cv.style.filter:null, computed:cv?getComputedStyle(cv).filter:null,
       stored:store.get('hf_brightness',''), settingsOpen:!!settingsOpen, settingsVisible:!!($('settings') && !$('settings').hidden),
       sliderRect:(()=>{ if(!sl || $('settings').hidden) return null; const r=sl.getBoundingClientRect(); return {l:Math.round(r.left),t:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height)}; })() };
@@ -16397,7 +16502,7 @@ window.__hf={
     const wg=$('wheelGuide'), chip=$('wgChip');
     const ped=(pid,cid)=>{ const p=$(pid), ch=$(cid); return {cls:p?p.className:'', on:!!(p&&p.classList.contains('guide-on')), txt:ch?ch.textContent:null, visible:!!(ch&&!ch.hidden), rect:rc(ch), pedRect:rc(p)}; };
     const a0=EXA.chev[0];
-    return {version:'hf-4.8.2', on:!!game.guide, active:!!EXAM.active, done:!!EXAM.done, mode:EXAM.mode, stage:EXAM.stageIdx, course:c?c.key:null, phase:EXAM.phase, key:EXG.key,
+    return {version:'hf-4.8.3', on:!!game.guide, active:!!EXAM.active, done:!!EXAM.done, mode:EXAM.mode, stage:EXAM.stageIdx, course:c?c.key:null, phase:EXAM.phase, key:EXG.key,
       entry:ent?{w:ent.w||null, wc:ent.wc||EXG_WCHIP[ent.w]||'', a:ent.a||null, b:ent.b||null, stop:!!ent.stop}:null,
       wheel:{hidden:!!(wg&&wg.hidden), cls:wg?wg.className:'', chip:chip?chip.textContent:null, rect:rc(wg), wheelRect:rc($('wheel'))},
       pedals:{accel:ped('accelPedal','accelGuide'), brake:ped('brakePedal','brakeGuide'), motoThrottle:ped('motoThrottle','motoThrottleGuide'), motoBrake:ped('motoBrake','motoBrakeGuide')},
@@ -16410,7 +16515,7 @@ window.__hf={
     if(!def || def.eq!=='bus') return null;
     const seq=(def.stops||[]).concat(def.finish?[def.finish]:[]);
     const key=seq[Math.min(M.phase, seq.length-1)]; const st=key?BUS_STOPS[key]:null;
-    return {version:'hf-4.8.2', id:M.id, phase:M.phase, total:seq.length, rounds:def.rounds||null, stopT:+(M.stopT||0).toFixed(2), curKey:key||null,
+    return {version:'hf-4.8.3', id:M.id, phase:M.phase, total:seq.length, rounds:def.rounds||null, stopT:+(M.stopT||0).toFixed(2), curKey:key||null,
       cur:st?{x:st.x,z:st.z,name:st.name}:null, dist:st?+Math.hypot(bus.x-st.x, bus.z-st.z).toFixed(2):null, v:+bus.v.toFixed(2),
       done:!!M.done, variant:busDriveId(), modelBusId:bus.model?bus.model.__busId:null, modelVisible:!!(bus.model&&bus.model.root.visible),
       stopsVisible:!!(BUSSTOP.group&&BUSSTOP.group.visible), rings:BUSSTOP.items.map(it=>({key:it.key, visible:!!it.ring.visible, op:+it.mat.opacity.toFixed(2), color:'#'+it.mat.color.getHexString()})).filter(r=>r.visible),
@@ -16419,7 +16524,7 @@ window.__hf={
   hazardInfo(){
     const targets=hazardTargets();
     const infos=targets.map(m=>{ const hz=m.__hz; return hz?{lamps:hz.lamps.length, lit:hz.lit, color:'#'+hz.lamps[0].mat.color.getHexString(), glow:+(hz.sprites[0].material.opacity||0).toFixed(2), rootVisible:!!m.root.visible, box:hz.box}:null; }).filter(Boolean);
-    return {version:'hf-4.8.2', on:hazardOnNow(), exam:!!EXAM.active, mode:EXAM.mode||null, active:game.active, t:+HAZ.t.toFixed(2), phase:HAZ.phase, lit:!!HAZ.lit, count:HAZ.count, lampCount:HAZ.lampCount||0, targets:infos,
+    return {version:'hf-4.8.3', on:hazardOnNow(), exam:!!EXAM.active, mode:EXAM.mode||null, active:game.active, t:+HAZ.t.toFixed(2), phase:HAZ.phase, lit:!!HAZ.lit, count:HAZ.count, lampCount:HAZ.lampCount||0, targets:infos,
       ticks:(sound.stats&&sound.stats.hazardTicks)||0, dash:document.querySelectorAll('#cockpit .cp-lamp[data-lamp="hazard"].on').length, dashText:(document.querySelector('#cockpit .cp-lamp[data-lamp="hazard"] .cp-lamp-tx')||{}).textContent||null};
   },
   hazSet(t){ HAZ.t=Number(t)||0; return {t:HAZ.t, lit:HAZ.lit, phase:HAZ.phase}; },
@@ -16444,7 +16549,7 @@ window.__hf={
       return {id, name:v?v.name:GARAGE_BASE.dump.name, ton:sp.ton, price:v?v.price:0, scale:sp.scale, pay:sp.pay,
         owned:(id==='base')||!!game.garageOwned[id], equipped:vehicleEquipped('dump')===id, modelKey:key, cached:!!m, bbox:m?_box(m):null};
     });
-    return { version:'hf-4.8.2', equipped:vehicleEquipped('dump'), spec:{ton:spec.ton, scale:spec.scale, pay:spec.pay, builder:spec.builder||'std'},
+    return { version:'hf-4.8.3', equipped:vehicleEquipped('dump'), spec:{ton:spec.ton, scale:spec.scale, pay:spec.pay, builder:spec.builder||'std'},
       live: live? { key:live.__dumpKey||null, rootScale:+live.root.scale.x.toFixed(3), bbox:_box(live), visible:!!live.root.visible,
         bedAngle:+truck.bedAngle.toFixed(3), bedFront:live.bedPts?_pt(live.bedPts.front):null, bedRear:live.bedPts?_pt(live.bedPts.rear):null,
         cylGap: live.cyls && live.cyls[0] && live.cyls[0].dbg ? live.cyls[0].dbg.gap : null } : null,
@@ -16462,7 +16567,7 @@ window.__hf={
     let badges=0, words=0, visible=0; const list=[];
     scene.traverse(o=>{ if(o.isMesh && o.userData && o.userData.hyun){ badges++; const k=o.userData.hyun.kind; if(k==='plate') words++; let vis=o.visible,p=o.parent; while(p){ if(!p.visible){ vis=false; break; } p=p.parent; } if(vis) visible++;
       list.push({kind:k, name:o.name, visible:!!vis}); } });
-    return {version:'hf-4.8.2', cockpitTexts:texts, cockpitHasHyun:texts.filter(t=>t==='HYUN').length, hmGlyphs, badges:list.length, plates:list.filter(x=>x.kind==='plate').length, words:list.filter(x=>x.kind!=='plate').length, visibleBadges:visible};
+    return {version:'hf-4.8.3', cockpitTexts:texts, cockpitHasHyun:texts.filter(t=>t==='HYUN').length, hmGlyphs, badges:list.length, plates:list.filter(x=>x.kind==='plate').length, words:list.filter(x=>x.kind!=='plate').length, visibleBadges:visible};
   },
   examLeadinInfo(){
     const out=[]; const grp=world.examGroup;
@@ -16491,7 +16596,7 @@ window.__hf={
     const visTr=Object.keys(TRAILER_MODELS).filter(k=>TRAILER_MODELS[k].root.visible);
     const visTw=Object.keys(TOW_MODELS).filter(k=>TOW_MODELS[k].root.visible);
     const examModel=(EXAM.active||world.examGroup)?{mode:EXAM.mode||null, active:!!EXAM.active, trailerKey:(exRig.tsModel&&exRig.tsModel.__trKey)||null, towKey:(exRig.trModel&&exRig.trModel.__twKey)||null, trVisible:!!(exRig.tsRoot&&exRig.tsRoot.visible), towVisible:!!(exRig.trRoot&&exRig.trRoot.visible), equippedTrailer:vehicleEquipped('trailer'), equippedTow:vehicleEquipped('tow'), visibleTrailerModels:visTr, visibleTowModels:visTw}:null;
-    return {version:'hf-4.8.2', guides:out, tickCount:ticks, align:EXAM_ALIGN, half:EXAM_HALF, start, examModel, alignCheck};
+    return {version:'hf-4.8.3', guides:out, tickCount:ticks, align:EXAM_ALIGN, half:EXAM_HALF, start, examModel, alignCheck};
   },
   trailerLineupInfo(){
     const _box=(m)=>{ if(!m||!m.root) return null; try{ m.root.updateMatrixWorld(true); const b=new THREE.Box3(); const sz=new THREE.Vector3(); let n=0;
@@ -16500,7 +16605,7 @@ window.__hf={
     const items=TRAILER_TIER_ORDER.map(id=>{ const v=GARAGE_VEHICLES[id]||null, sp=trailerSpecOf(id), key=trailerModelKey(id), m=TRAILER_MODELS[key]||null;
       return {id, name:v?v.name:sp.name, price:v?v.price:0, pay:sp.pay, owned:(id==='base')||!!game.garageOwned[id], equipped:vehicleEquipped('trailer')===id, modelKey:key, cached:!!m, bbox:m?_box(m):null}; });
     const live=trailer.model;
-    return {version:'hf-4.8.2', equipped:vehicleEquipped('trailer'), spec:{pay:trailerSpecOf(vehicleEquipped('trailer')).pay},
+    return {version:'hf-4.8.3', equipped:vehicleEquipped('trailer'), spec:{pay:trailerSpecOf(vehicleEquipped('trailer')).pay},
       live: live?{key:live.__trKey||null, visible:!!live.root.visible, hasVtop:!!live.vtop, vtopVisible:live.vtop?!!live.vtop.visible:null, bbox:_box(live)}:null,
       items, cachedKeys:Object.keys(TRAILER_MODELS), payMul:SHOPFX.payMul.trailer,
       preview:{active:!!PREVIEW.active, cat:PREVIEW.cat, variant:PREVIEW.variant, modelKey:PREVIEW_TRAILER_MODEL?(PREVIEW_TRAILER_MODEL.__trKey||null):null, bbox:PREVIEW_TRAILER_MODEL?_box(PREVIEW_TRAILER_MODEL):null}};
@@ -16512,7 +16617,7 @@ window.__hf={
     const items=TOW_TIER_ORDER.map(id=>{ const v=GARAGE_VEHICLES[id]||null, sp=towSpecOf(id), key=towModelKey(id), m=TOW_MODELS[key]||null;
       return {id, name:v?v.name:sp.name, price:v?v.price:0, pay:sp.pay, sway:sp.sway, owned:(id==='base')||!!game.garageOwned[id], equipped:vehicleEquipped('tow')===id, modelKey:key, cached:!!m, bbox:m?_box(m):null}; });
     const live=towTruck.model;
-    return {version:'hf-4.8.2', equipped:vehicleEquipped('tow'), spec:{pay:towSpecOf(vehicleEquipped('tow')).pay, sway:towSpecOf(vehicleEquipped('tow')).sway},
+    return {version:'hf-4.8.3', equipped:vehicleEquipped('tow'), spec:{pay:towSpecOf(vehicleEquipped('tow')).pay, sway:towSpecOf(vehicleEquipped('tow')).sway},
       live: live?{key:live.__twKey||null, visible:!!live.root.visible, paint:'#'+live.paint.color.getHexString(), wheels:live.wheels.length, hasBoom:!!live.boomG, hasRot:!!live.rotG, bedCar:!!live.bedCar, bbox:_box(live)}:null,
       items, cachedKeys:Object.keys(TOW_MODELS), payMul:SHOPFX.payMul.tow, towSwayMul:SHOPFX.towSwayMul,
       preview:{active:!!PREVIEW.active, cat:PREVIEW.cat, variant:PREVIEW.variant, modelKey:PREVIEW_TOW_MODEL?(PREVIEW_TOW_MODEL.__twKey||null):null, bbox:PREVIEW_TOW_MODEL?_box(PREVIEW_TOW_MODEL):null}};
@@ -16526,7 +16631,7 @@ window.__hf={
       return {id, name:v?v.name:GARAGE_BASE.bus.name, price:v?v.price:0, owned:(id==='base')||!!game.garageOwned[id], equipped:vehicleEquipped('bus')===id, modelKey:key, cached:!!m,
         len:sp.len, wid:sp.wid, roof:sp.roof, wb:(sp.cfg||{}).wb, maxF:(sp.cfg||{}).maxF, paint:'#'+(sp.paint>>>0).toString(16).padStart(6,'0'), bbox:m?_box(m):null}; });
     const live=bus.model;
-    return {version:'hf-4.8.2', equipped:vehicleEquipped('bus'), driveId:busDriveId(), active:game.active,
+    return {version:'hf-4.8.3', equipped:vehicleEquipped('bus'), driveId:busDriveId(), active:game.active,
       live: live?{busId:live.__busId||null, key:live.__busKey||null, visible:!!live.root.visible, bbox:_box(live), hasArt:!!live.artCfg, wheels:live.wheels.length, rearWheels:(live.rearWheels||[]).length}:null,
       items, cachedKeys:Object.keys(BUS_MODELS),
       preview:{active:!!PREVIEW.active, cat:PREVIEW.cat, variant:PREVIEW.variant, busId:PREVIEW_BUS_MODEL?(PREVIEW_BUS_MODEL.__busId||null):null, bbox:PREVIEW_BUS_MODEL?_box(PREVIEW_BUS_MODEL):null},
@@ -16549,7 +16654,7 @@ window.__hf={
         rearGrotY:+(m.rearG?m.rearG.rotation.y:0).toFixed(3), bellowsRotY:+(m.bellowsG?m.bellowsG.rotation.y:0).toFixed(3),
         rearGpos:m.rearG?[+m.rearG.position.x.toFixed(2), +m.rearG.position.z.toFixed(2)]:null };
     }
-    return {version:'hf-4.8.2', active:game.active, missionId:game.mission?game.mission.id:null, exam:!!EXAM.active, driveId:busDriveId(), spec:busSpecOf(busDriveId()).id,
+    return {version:'hf-4.8.3', active:game.active, missionId:game.mission?game.mission.id:null, exam:!!EXAM.active, driveId:busDriveId(), spec:busSpecOf(busDriveId()).id,
       modelBusId:m?m.__busId:null, modelVisible:!!(m&&m.root.visible),
       x:+bus.x.toFixed(3), z:+bus.z.toFixed(3), y:+bus.y.toFixed(3), h:+bus.h.toFixed(4), v:+bus.v.toFixed(2), steer:+bus.steer.toFixed(3), spin:+bus.spin.toFixed(2), yawRate:+bus.yawRate.toFixed(3),
       cfg:{wb:+busCfgOf(busDriveId()).wb.toFixed(2), maxF:busCfgOf(busDriveId()).maxF, maxSteer:busCfgOf(busDriveId()).maxSteer},
@@ -16569,13 +16674,13 @@ window.__hf={
     return this.busFreeInfo();
   },
   rankInfo(){ const R=game.rank||{};
-    return {version:'hf-4.8.2', registered:!!R.registered, dist:+(R.dist||0).toFixed(2), time:+(R.time||0).toFixed(2), bestExam:R.bestExam||0,
+    return {version:'hf-4.8.3', registered:!!R.registered, dist:+(R.dist||0).toFixed(2), time:+(R.time||0).toFixed(2), bestExam:R.bestExam||0,
       sessionDist:+(R.sessionDist||0).toFixed(2), sessionTime:+(R.sessionTime||0).toFixed(2),
       stored:{dist:store.get('hf_dist_m',null), playSec:store.get('hf_play_sec',null), examBest:store.get('hf_exam_best',null), reg:store.get('hf_rank_reg',null), at:store.get('hf_rank_at',null)},
       records:this.recordsInfo() };
   },
   examTiresInfo(){
-    const out={version:'hf-4.8.2', lineHalf:LINE_HALF, contactTol:WHEEL_CONTACT_TOL, contactLimOf:(h)=>+wheelContactLim(h).toFixed(3), modes:[]};
+    const out={version:'hf-4.8.3', lineHalf:LINE_HALF, contactTol:WHEEL_CONTACT_TOL, contactLimOf:(h)=>+wheelContactLim(h).toFixed(3), modes:[]};
     const add=(mode, label, models, list)=>{
       const a=_hfTireAudit(label, models, list); out.modes.push({mode, label, rows:a.rows});
     };
@@ -16598,7 +16703,7 @@ window.__hf={
     const m=examSingleModels.class2_moto; let meshes=0, mats=new Set(); if(m && m.body){ m.body.traverse(o=>{ if(o.isMesh){ meshes++; } }); }
     const rgr=$('gearR'); const gd=$('gearD');
     const bar=document.getElementById('motoBarRot');
-    return { version:'hf-4.8.2', uiOn:document.body.classList.contains('moto-ui'), motoUIOn:motoUIOn(),
+    return { version:'hf-4.8.3', uiOn:document.body.classList.contains('moto-ui'), motoUIOn:motoUIOn(),
       gear:ctrl.gear, gearRDisplay:rgr?getComputedStyle(rgr).display:null, gearDlabel:gd?(gd.querySelector('i')||{}).textContent:null,
       gearNlabel:$('gearN')?($('gearN').querySelector('i')||{}).textContent:null,
       wheel:rc($('wheel')), barSvg:rc($('motoBarSvg')), wheelSvg:rc($('wheelSvg')), barTransform:bar?(bar.getAttribute('transform')||''):null,
@@ -16609,26 +16714,26 @@ window.__hf={
   /* ---- v4.8.2 검증용: 자동 반투명 · 성토 흙더미 · 4방향 시점 · 충돌 프록시 ---- */
   occlusionInfo(){ occRegisterStatic(); const gs=(OCC.groups||[]).map(g=>({key:g.key, cur:+g.cur.toFixed(3), want:+g.want.toFixed(3), applied:!!g.applied, inside:!!(g.box&&camera&&g.box.containsPoint(camera.position))}));
     const dyn=[]; try{ for(const g of occVehGroups()) dyn.push({key:g.key, cur:+g.cur.toFixed(3), want:+g.want.toFixed(3), applied:!!g.applied}); }catch(e){}
-    return {version:'hf-4.8.2', total:gs.length, dynamic:dyn, faded:gs.filter(g=>g.cur<0.985||g.applied).concat(dyn.filter(g=>g.cur<0.985||g.applied)),
+    return {version:'hf-4.8.3', total:gs.length, dynamic:dyn, faded:gs.filter(g=>g.cur<0.985||g.applied).concat(dyn.filter(g=>g.cur<0.985||g.applied)),
       cam:camera?{x:+camera.position.x.toFixed(2),y:+camera.position.y.toFixed(2),z:+camera.position.z.toFixed(2)}:null}; },
-  pileInfo(){ const P=world.pile; if(!P) return null; return {version:'hf-4.8.2', amount:+P.amount.toFixed(3), unloads:P.unloads, emb:+world.emb.toFixed(3),
+  pileInfo(){ const P=world.pile; if(!P) return null; return {version:'hf-4.8.3', amount:+P.amount.toFixed(3), unloads:P.unloads, emb:+world.emb.toFixed(3),
     layers:P.layers.map(it=>({p:+it.p.toFixed(3), visible:it.mesh.visible, sy:+it.mesh.scale.y.toFixed(3), topY:+(it.mesh.position.y+it.mesh.scale.y).toFixed(2)}))}; },
   view4Info(){ const b=$('btnView4'); let rect=null; if(b){ const r=b.getBoundingClientRect(); rect={l:Math.round(r.left),t:Math.round(r.top),r:Math.round(r.right),b:Math.round(r.bottom),w:Math.round(r.width),h:Math.round(r.height),label:($('view4Lbl')||{}).textContent}; }
-    return {version:'hf-4.8.2', orbitYaw:+cam.orbitYaw.toFixed(4), deg:+(view4Index()*90), index:view4Index(), label:VIEW4_NAMES[view4Index()], camMode:game.camMode, btn:rect}; },
+    return {version:'hf-4.8.3', orbitYaw:+cam.orbitYaw.toFixed(4), deg:+(view4Index()*90), index:view4Index(), label:VIEW4_NAMES[view4Index()], camMode:game.camMode, btn:rect}; },
   view4(){ cycleView4(); return this.view4Info(); },
   collisionInfo(x,z,r){ const q=pushOut(x,z,r===undefined?1.5:r); return {prox:PROX.length, obst:OBST.length, x,z, r:(r===undefined?1.5:r), px:+q[0].toFixed(3), pz:+q[1].toFixed(3), push:+Math.hypot(q[0],q[1]).toFixed(3)}; },
-  hillsInfo(){ return {version:'hf-4.8.2', hills:(world.hillDefs||[]).map((d,i)=>({i,x:d[0],z:d[1],rx:d[2],ry:d[3],rz:d[4]}))}; },
+  hillsInfo(){ return {version:'hf-4.8.3', hills:(world.hillDefs||[]).map((d,i)=>({i,x:d[0],z:d[1],rx:d[2],ry:d[3],rz:d[4]}))}; },
   setDump(o){ o=o||{}; if(typeof o.cargo==='number'){ truck.cargo=clamp(o.cargo,0,3); truck.loadProg=truck.cargo/3; } if(o.bedUp!==undefined) truck.bedUp=!!o.bedUp; if(typeof o.bedAngle==='number') truck.bedAngle=o.bedAngle; if(o.loading!==undefined) truck.loading=!!o.loading; updateHUD(true); return this.snap().truck; },
   hopperFadeInfo(){ return {cur:+HOPPER_FADE.cur.toFixed(3), target:HOPPER_FADE.target, blocked:!!HOPPER_FADE.blocked, applied:!!HOPPER_FADE.applied,
     mats:world.hopperFadeMats?world.hopperFadeMats.length:0, transparent:world.hopperFadeMats?world.hopperFadeMats.filter(x=>x.m.transparent).length:0,
     opacity:world.hopperFadeMats&&world.hopperFadeMats[0]?+world.hopperFadeMats[0].m.opacity.toFixed(3):null,
     cam:camera?{x:+camera.position.x.toFixed(2), y:+camera.position.y.toFixed(2), z:+camera.position.z.toFixed(2)}:null }; },
-  version:'hf-4.8.2',
+  version:'hf-4.8.3',
   /* ---- v3.1 검증용: 현장 1.5× 확장 · 도로망 · 과태료 ---- */
   siteInfo(){ const roads={};
     for(const k of ROAD_KEYS){ const r=world['road'+k]; if(!r) continue; roads[k]={len:+r.len.toFixed(2), width:ROAD_W[k], paveHalf:ROAD_PAVE[k], name:ROAD_NAMES[k], ctrl:W['road'+k], samples:roadPts[k].length}; }
     const pads=PADS_PAVED.map(p=>({name:p.name,x:p.x,z:p.z,w:p.w,d:p.d}));
-    return { version:'hf-4.8.2', scale:SITE_SCALE, roads, pads, unload:Object.assign({},W.unload), pour:Object.assign({},W.pour),
+    return { version:'hf-4.8.3', scale:SITE_SCALE, roads, pads, unload:Object.assign({},W.unload), pour:Object.assign({},W.pour),
       W:{ hopper:W.hopper, unload:W.unload, cargoBay:W.cargoBay, pour:W.pour, pad:W.pad, dockPark:W.dockPark, parking:W.parking, office:W.office, rampMark:W.rampMark,
           spawnTruck:W.spawnTruck, spawnRig:W.spawnRig, truckSpawnM5:W.truckSpawnM5, mixerSpawn:W.mixerSpawn, mixerIdle:W.mixerIdle, mound:W.mound, hill:W.hill,
           fenceX:W.fenceX, fenceZ:W.fenceZ, deckX0:W.deckX0, deckX1:W.deckX1, deckZ0:W.deckZ0, deckZ1:W.deckZ1, dockFaceX:W.dockFaceX,
@@ -16725,7 +16830,7 @@ window.__hf={
     const knobM=/translate\(\s*[-\d.]+\s*,\s*(-?[\d.]+)\)/.exec(knb?(knb.getAttribute('transform')||''):'');
     const rv=(v)=>(v===null||v===undefined)?null:+v.toFixed(2);
     const wdeg=rotOf(whl);
-    return { version:'hf-4.8.2', camMode:game.camMode, hidden:el.hidden, bodyClass:document.body.classList.contains('cockpit-on'),
+    return { version:'hf-4.8.3', camMode:game.camMode, hidden:el.hidden, bodyClass:document.body.classList.contains('cockpit-on'),
       blockers:{ truck:bl(truck.model), tractor:bl(tractor.model), trailer:bl(trailer.model), mixer:bl(mixer.model), tow:bl(towTruck.model), bus:bl(bus.model), exSmallTow:bl(exSmall.tow), active:bl(cur) },
       layout: wideShown?'wide':'mini', wideShown:wideShown,
       wheelDeg:+(wheel.deg||0).toFixed(1), steerWheelDeg:rv(wdeg), steerWheelTransform: whl?(whl.getAttribute('transform')||''):'',
