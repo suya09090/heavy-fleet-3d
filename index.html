@@ -169,6 +169,23 @@ h1,h2,h3{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;f
 .t-hero p{margin:6px 0 0;font-size:13.5px;font-weight:700;color:#ffe27a;text-shadow:0 2px 6px rgba(0,0,0,.7);letter-spacing:.01em;}
 .t-list{display:flex;flex-direction:column;gap:7px;flex:none;margin-top:4px;}
 .t-foot{margin-top:10px;text-align:center;font-size:11px;color:var(--muted);line-height:1.45;flex:none;}
+/* ---------- v4.8.4 — 🥒 피클 초대 링크 버튼 (타이틀 메뉴 · 결과 배너 전용, 주행 HUD 미노출) ---------- */
+.t-pickle{display:flex;align-items:center;gap:11px;width:100%;margin-top:8px;padding:9px 12px;min-height:56px;flex:none;
+  border-radius:15px;text-decoration:none;text-align:left;color:#ecfdf5;border:1px solid rgba(134,239,172,.34);
+  background:linear-gradient(135deg,rgba(22,101,52,.38),rgba(15,26,40,.94) 64%);box-shadow:0 6px 18px rgba(0,0,0,.28);
+  transition:transform .08s, border-color .15s;}
+.t-pickle:active{transform:scale(.985);}
+.t-pickle:hover{border-color:rgba(134,239,172,.62);}
+.t-pickle .tp-ico{flex:none;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:21px;
+  background:linear-gradient(180deg,rgba(134,239,172,.3),rgba(22,163,74,.22));border:1px solid rgba(134,239,172,.38);}
+.t-pickle .tp-body{flex:1;min-width:0;}
+.t-pickle .tp-main{display:block;font-size:13.5px;font-weight:800;line-height:1.3;color:#fff;word-break:keep-all;}
+.t-pickle .tp-sub{font-size:10.5px;font-weight:700;color:#a7f3d0;margin-top:2px;line-height:1.3;}
+.t-pickle .tp-go{flex:none;font-size:16px;font-weight:800;color:#86efac;}
+.bn-pickle{display:inline-flex;align-items:center;justify-content:center;gap:5px;margin-top:10px;padding:8px 12px;min-height:40px;border-radius:11px;
+  font-size:12px;font-weight:800;color:#a7f3d0;text-decoration:none;border:1px dashed rgba(134,239,172,.34);background:rgba(22,101,52,.16);line-height:1.3;word-break:keep-all;}
+.bn-pickle:active{transform:scale(.97);}
+@media (max-width:440px){.t-pickle{gap:9px;padding:8px 10px;}.t-pickle .tp-main{font-size:12.5px;}}
 .mc{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 11px;min-height:62px;
   border-radius:15px;border:1px solid rgba(255,255,255,.09);background:rgba(15,26,40,.9);
   box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .08s, border-color .15s;}
@@ -1106,7 +1123,7 @@ body.exam-rear #hudLeft{gap:0;}
   #missionCard{max-width:400px;}
   #hud{padding-left:max(16px,calc((100vw - 940px)/2));padding-right:max(16px,calc((100vw - 940px)/2));}
   .t-scroll{align-items:center;}
-  .t-top,.t-hero,.t-list,.t-foot,.t-rec-row,.t-tabs,.t-panels,.t-sub-h,.shop-top,.upd-card{width:min(620px,100%);}
+  .t-top,.t-hero,.t-list,.t-foot,.t-rec-row,.t-tabs,.t-panels,.t-pickle,.t-sub-h,.shop-top,.upd-card{width:min(620px,100%);}
   .t-hero{margin-top:min(7vh,64px);}
   .t-hero p{font-size:16px;}
   #toast{font-size:14px;}
@@ -1426,6 +1443,15 @@ body.moto-ui #wgBarSvg{display:block;}
       <button type="button" class="t-tab" id="tab-shop" data-tab="shop" role="tab" aria-selected="false" aria-controls="panel-shop"><span class="tab-ic">🏪</span><span class="tab-lb">차고·상점</span></button>
       <button type="button" class="t-tab" id="tab-updates" data-tab="updates" role="tab" aria-selected="false" aria-controls="panel-updates"><span class="tab-ic">📋</span><span class="tab-lb">업데이트</span></button>
     </div>
+    <!-- v4.8.4 — 🥒 피클 초대 링크 (타이틀 메뉴 전용 · 주행 HUD 미노출) -->
+    <a id="pickleInvite" class="t-pickle" href="https://pickle.com/i/WPDVK54HRB5N" target="_blank" rel="noopener noreferrer" aria-label="이 게임 만든 AI 비서 피클 초대 링크로 가입하기 (새 창)">
+      <span class="tp-ico" aria-hidden="true">🥒</span>
+      <span class="tp-body">
+        <span class="tp-main">이 게임 만든 AI 비서 '피클' 써보기</span>
+        <span class="tp-sub" style="display:block">초대 링크로 가입 · 무료로 시작</span>
+      </span>
+      <span class="tp-go" aria-hidden="true">→</span>
+    </a>
     <div class="t-panels">
       <div class="t-panel" id="panel-license" data-panel="license" role="tabpanel" aria-labelledby="tab-license">
         <div class="lic-head">
@@ -1946,6 +1972,8 @@ body.moto-ui #wgBarSvg{display:block;}
     <div id="bnSub"></div>
     <div class="bn-lines" id="bnLines"></div>
     <div class="card-btns" id="bnBtns"></div>
+    <!-- v4.8.4 — 결과 화면 전용 보조 피클 초대 링크 -->
+    <a id="bnPickle" class="bn-pickle" href="https://pickle.com/i/WPDVK54HRB5N" target="_blank" rel="noopener noreferrer">🥒 나도 피클 AI로 게임 만들기 →</a>
   </div>
 </div>
 
@@ -10204,7 +10232,14 @@ function switchTab(tab, silent){
 
 /* ---------- v3.0 — 업데이트 내역 탭 ---------- */
 const UPDATES=[
-  {v:'v4.8.3', date:'2027-01-01', now:true, title:'🌐 실시간 전체 순위표 — Google 시트 · Apps Script 연동 (누적 플레이 시간 순위 · 🥇🥈🥉 · 나 뱃지 · 🔄 새로고침)',
+  {v:'v4.8.4', date:'2027-01-02', now:true, title:'🥒 피클 초대 링크 버튼 — 타이틀 메뉴 · 결과 배너 전용 (주행 HUD 미노출) · 기능·물리·저장키 100% 보존',
+   items:[
+    '타이틀 메뉴(모드 탭 바로 아래)에 「🥒 이 게임 만든 AI 비서 \'피클\' 써보기 → · 초대 링크로 가입」 카드 버튼 추가 — https://pickle.com/i/WPDVK54HRB5N (새 창 · noopener noreferrer)',
+    '면허시험·미션 결과 배너(점수·다시 응시/다음 미션 버튼 아래)에 보조 링크 「🥒 나도 피클 AI로 게임 만들기 →」 추가 — 결과 창이 열릴 때만 표시',
+    '주행 중 HUD·차량·조작 버튼 위에는 표시하지 않음(차량 위 버튼 금지 원칙 유지) · 모바일 390×844 · 와이드 800×900 · 폴드 728×656 겹침·넘침 0',
+    '버전 hf-4.8.4 — 기존 hf_* 저장키·친구 코드·글로벌 순위표(Apps Script)·면허/배차 물리 회귀 0',
+   ] },
+  {v:'v4.8.3', date:'2027-01-01', now:false, title:'🌐 실시간 전체 순위표 — Google 시트 · Apps Script 연동 (누적 플레이 시간 순위 · 🥇🥈🥉 · 나 뱃지 · 🔄 새로고침)',
    items:[
     'Apps Script 웹 앱에 GET ?action=leaderboard 추가 — 「접속로그」의 모든 세션을 별명별로 집계해 누적 플레이 초 내림차순 상위 50명 반환 { ok, updatedAt, count, totalNicks, cached, leaders:[{rank, nick, sessions, totalSec, topMode, topModeKey, topModeSec, lastSeen, device}] }. 기존 ping · stats · POST(세션 저장) 동작 100% 그대로',
     '집계 기준: 누적 플레이 시간 = 모드별 합계(타이틀 화면 제외) · 방문 횟수 = 세션 수 · 주력 모드 = 가장 오래 플레이한 모드(덤프트럭·트레일러·믹서·견인차·1종대형·대형견인·소형견인·기초반·상점·자유운행) · 기기·최근 접속 = 가장 최근 세션 기준',
@@ -16130,7 +16165,7 @@ window.__hf={
   },
   trailerHingeInfo(){
     const d=wrap(trailer.t - (trailer.bodyT||trailer.t));
-    return {version:'hf-4.8.3', hasBody:!!(trailer.model && trailer.model.bodyG), coupled:trailer.coupled,
+    return {version:'hf-4.8.4', hasBody:!!(trailer.model && trailer.model.bodyG), coupled:trailer.coupled,
       t:+trailer.t.toFixed(4), bodyT:+(trailer.bodyT||0).toFixed(4), hingeDeg:+(d*180/Math.PI).toFixed(2), absHingeDeg:+(Math.abs(d)*180/Math.PI).toFixed(2)};
   },
   rigInfo(){
@@ -16340,7 +16375,7 @@ window.__hf={
   /* ---- v2.3 검증용: 보호 구역 좌표 + 카메라 오빗 상태 ---- */
   guardInfo(){ layoutTouchGuards();
     const rc=(el)=>{ if(!el) return null; const b=el.getBoundingClientRect(); return {l:Math.round(b.left), t:Math.round(b.top), r:Math.round(b.right), b:Math.round(b.bottom), w:Math.round(b.width), h:Math.round(b.height)}; };
-    return { version:'hf-4.8.3', marginWheel:GUARD.marginWheel, marginPedal:GUARD.marginPedal,
+    return { version:'hf-4.8.4', marginWheel:GUARD.marginWheel, marginPedal:GUARD.marginPedal,
       rects:GUARD.rects.map(r=>({l:r.l, t:r.t, r:r.r, b:r.b})),
       wheel:rc($('wheel')), pedalRow:rc($('pedalRow')), gearBox:rc($('gearBox')), brake:rc($('brakePedal')), accel:rc($('accelPedal')), actions:rc($('actions')),
       guardPtCount:GUARD.ptrs.size, camPtrCount:camPtrs.size,
@@ -16355,7 +16390,7 @@ window.__hf={
     return {active:game.titleTab, tabs, panels, docScrollW:document.documentElement.scrollWidth, innerW:innerWidth, docScrollH:document.documentElement.scrollHeight, innerH:innerHeight, scScrollW:sc?sc.scrollWidth:0, scClientW:sc?sc.clientWidth:0, scScrollTop:sc?sc.scrollTop:0, driver:($('tDriverName')||{}).textContent, recordsOpen:!$('records').hidden}; },
   shopTabs(){ const rc=(el)=>{ const b=el.getBoundingClientRect(); return {l:Math.round(b.left), t:Math.round(b.top), r:Math.round(b.right), b:Math.round(b.bottom), w:Math.round(b.width), h:Math.round(b.height)}; };
     const bar=document.querySelector('#shopRoot .shop-tabs');
-    return {version:'hf-4.8.3', active:shopActiveTab(), tab:game.shopTab, counts:shopCounts(),
+    return {version:'hf-4.8.4', active:shopActiveTab(), tab:game.shopTab, counts:shopCounts(),
       tabs:[...document.querySelectorAll('#shopRoot .shop-tab')].map(b=>({id:b.dataset.shopTab, text:b.textContent.trim(), on:b.classList.contains('on'), rect:rc(b), visible:b.getBoundingClientRect().width>1})),
       bar:bar?{rect:rc(bar), scrollW:bar.scrollWidth, clientW:bar.clientWidth, scrollable:bar.scrollWidth>bar.clientWidth+1}:null,
       cards:[...document.querySelectorAll('#shopRoot .shop-card')].map(c=>({cat:c.dataset.cat||null, veh:c.dataset.veh||null, opt:c.dataset.optcard||null})),
@@ -16397,7 +16432,7 @@ window.__hf={
     const mdl=(m)=>m?{rootVisible:!!(m.root&&m.root.visible), paint:hex(m.paint), premium:vis(m,'premium'), ledKit:vis(m,'ledKit'),
       head: (m.heads&&m.heads.lights&&m.heads.lights[0])?+m.heads.lights[0].intensity.toFixed(1):0,
       work: (m.heads&&m.heads.work)?+m.heads.work.intensity.toFixed(1):0, x:+m.root.position.x.toFixed(2), y:+m.root.position.y.toFixed(2), z:+m.root.position.z.toFixed(2)}:null;
-    return { version:'hf-4.8.3', active:!!PREVIEW.active, cat:PREVIEW.cat, variant:PREVIEW.variant, paintKey:PREVIEW.paintKey, led:!!PREVIEW.led, option:PREVIEW.option, action:PREVIEW.action,
+    return { version:'hf-4.8.4', active:!!PREVIEW.active, cat:PREVIEW.cat, variant:PREVIEW.variant, paintKey:PREVIEW.paintKey, led:!!PREVIEW.led, option:PREVIEW.option, action:PREVIEW.action,
       night:!!PREVIEW.night, headOn:!!PREVIEW.headOn, env:ENV.mode, savedEnv:PREVIEW.savedEnv, yaw:+PREVIEW.yaw.toFixed(3), pitch:+PREVIEW.pitch.toFixed(3), auto:!!PREVIEW.auto, dragging:!!PREVIEW.dragging,
       title:(($('spTitle')||{}).textContent||''), sub:(($('spSub')||{}).textContent||''), status:(($('spStatus')||{}).textContent||''),
       primary:(($('spPrimary')||{}).textContent||''), primaryDisabled:!!(($('spPrimary')||{}).disabled),
@@ -16418,7 +16453,7 @@ window.__hf={
   swInfo(){ const rc=(el)=>{ if(!el || el.hidden) return null; const b=el.getBoundingClientRect(); return {l:Math.round(b.left),t:Math.round(b.top),r:Math.round(b.right),b:Math.round(b.bottom),w:Math.round(b.width),h:Math.round(b.height)}; };
     const btns=[...document.querySelectorAll('#eqBar button, #actions button, #techPad button')].filter(b=>!b.hidden).map(b=>{ const r=b.getBoundingClientRect(); return {act:b.dataset.act||b.dataset.eq||b.id, id:b.id||null, l:Math.round(r.left), t:Math.round(r.top), w:Math.round(r.width), h:Math.round(r.height), disabled:!!b.disabled, on:b.classList.contains('on'), text:b.querySelector('.lbl')?b.querySelector('.lbl').textContent:(b.querySelector('.tb-lb')?b.querySelector('.tb-lb').textContent:''), svg:!!b.querySelector('svg'), dir:b.dataset.dir||null, lvl:b.dataset.lvl||null, ang:b.dataset.ang||null, coupled:b.dataset.coupled||null}; });
     const tip=$('swTip'); const ts=tip && !tip.hidden;
-    return { version:'hf-4.8.3', tab:(tut.tab||'basics'), practice:isPractice(), pTab:swPracticeTab(),
+    return { version:'hf-4.8.4', tab:(tut.tab||'basics'), practice:isPractice(), pTab:swPracticeTab(),
       ptoSw:!!TECH.ptoSw, ptoOn:!!TECH.ptoOn, hazardOn:!!game.hazardOn, drumMode:mixer.drumMode||'fwd', drumDir:mixer.drumDir, drumSpin:+mixer.drumSpin.toFixed(3),
       done:{ dump:swPracCount('dump'), trailer:swPracCount('trailer'), mixer:swPracCount('mixer'), tow:swPracCount('tow'), bus:swPracCount('bus'), small:swPracCount('small') },
       totals:{ dump:SW_TABS.dump.list.length, trailer:SW_TABS.trailer.list.length, mixer:SW_TABS.mixer.list.length, tow:SW_TABS.tow.list.length, bus:SW_TABS.bus.list.length, small:SW_TABS.small.list.length },
@@ -16471,7 +16506,7 @@ window.__hf={
     const toastEl=$('toast'), tr=toastEl?toastEl.getBoundingClientRect():null;
     const tpn=_hudRect('tutPanel');
     const ov=(a,b)=>{ if(!a||!b) return null; const w=Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left)); const h=Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)); return {w:Math.round(w),h:Math.round(h)}; };
-    return { version:'hf-4.8.3', active:!!tut.active, step:tut.step, tab:tut.tab||'basics',
+    return { version:'hf-4.8.4', active:!!tut.active, step:tut.step, tab:tut.tab||'basics',
       skipCount:document.querySelectorAll('#tutSkip, #tutTip button').length, skipById:!!document.getElementById('tutSkip'),
       tutActive:document.querySelectorAll('#tutTabs .tt-tab').length,
       spotHidden:spot?spot.hidden:null, spotBoxShadow:bsh, spotBorder:cs?cs.borderTopColor:null,
@@ -16483,7 +16518,7 @@ window.__hf={
   },
   brightInfo(){
     const cv=document.getElementById('scene'), sl=$('setBrightness');
-    return { version:'hf-4.8.3', value:game.brightness, slider:sl?sl.value:null, min:sl?sl.min:null, max:sl?sl.max:null,
+    return { version:'hf-4.8.4', value:game.brightness, slider:sl?sl.value:null, min:sl?sl.min:null, max:sl?sl.max:null,
       val:(($('setBrightVal')||{}).textContent||''), filter:cv?cv.style.filter:null, computed:cv?getComputedStyle(cv).filter:null,
       stored:store.get('hf_brightness',''), settingsOpen:!!settingsOpen, settingsVisible:!!($('settings') && !$('settings').hidden),
       sliderRect:(()=>{ if(!sl || $('settings').hidden) return null; const r=sl.getBoundingClientRect(); return {l:Math.round(r.left),t:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height)}; })() };
@@ -16502,7 +16537,7 @@ window.__hf={
     const wg=$('wheelGuide'), chip=$('wgChip');
     const ped=(pid,cid)=>{ const p=$(pid), ch=$(cid); return {cls:p?p.className:'', on:!!(p&&p.classList.contains('guide-on')), txt:ch?ch.textContent:null, visible:!!(ch&&!ch.hidden), rect:rc(ch), pedRect:rc(p)}; };
     const a0=EXA.chev[0];
-    return {version:'hf-4.8.3', on:!!game.guide, active:!!EXAM.active, done:!!EXAM.done, mode:EXAM.mode, stage:EXAM.stageIdx, course:c?c.key:null, phase:EXAM.phase, key:EXG.key,
+    return {version:'hf-4.8.4', on:!!game.guide, active:!!EXAM.active, done:!!EXAM.done, mode:EXAM.mode, stage:EXAM.stageIdx, course:c?c.key:null, phase:EXAM.phase, key:EXG.key,
       entry:ent?{w:ent.w||null, wc:ent.wc||EXG_WCHIP[ent.w]||'', a:ent.a||null, b:ent.b||null, stop:!!ent.stop}:null,
       wheel:{hidden:!!(wg&&wg.hidden), cls:wg?wg.className:'', chip:chip?chip.textContent:null, rect:rc(wg), wheelRect:rc($('wheel'))},
       pedals:{accel:ped('accelPedal','accelGuide'), brake:ped('brakePedal','brakeGuide'), motoThrottle:ped('motoThrottle','motoThrottleGuide'), motoBrake:ped('motoBrake','motoBrakeGuide')},
@@ -16515,7 +16550,7 @@ window.__hf={
     if(!def || def.eq!=='bus') return null;
     const seq=(def.stops||[]).concat(def.finish?[def.finish]:[]);
     const key=seq[Math.min(M.phase, seq.length-1)]; const st=key?BUS_STOPS[key]:null;
-    return {version:'hf-4.8.3', id:M.id, phase:M.phase, total:seq.length, rounds:def.rounds||null, stopT:+(M.stopT||0).toFixed(2), curKey:key||null,
+    return {version:'hf-4.8.4', id:M.id, phase:M.phase, total:seq.length, rounds:def.rounds||null, stopT:+(M.stopT||0).toFixed(2), curKey:key||null,
       cur:st?{x:st.x,z:st.z,name:st.name}:null, dist:st?+Math.hypot(bus.x-st.x, bus.z-st.z).toFixed(2):null, v:+bus.v.toFixed(2),
       done:!!M.done, variant:busDriveId(), modelBusId:bus.model?bus.model.__busId:null, modelVisible:!!(bus.model&&bus.model.root.visible),
       stopsVisible:!!(BUSSTOP.group&&BUSSTOP.group.visible), rings:BUSSTOP.items.map(it=>({key:it.key, visible:!!it.ring.visible, op:+it.mat.opacity.toFixed(2), color:'#'+it.mat.color.getHexString()})).filter(r=>r.visible),
@@ -16524,7 +16559,7 @@ window.__hf={
   hazardInfo(){
     const targets=hazardTargets();
     const infos=targets.map(m=>{ const hz=m.__hz; return hz?{lamps:hz.lamps.length, lit:hz.lit, color:'#'+hz.lamps[0].mat.color.getHexString(), glow:+(hz.sprites[0].material.opacity||0).toFixed(2), rootVisible:!!m.root.visible, box:hz.box}:null; }).filter(Boolean);
-    return {version:'hf-4.8.3', on:hazardOnNow(), exam:!!EXAM.active, mode:EXAM.mode||null, active:game.active, t:+HAZ.t.toFixed(2), phase:HAZ.phase, lit:!!HAZ.lit, count:HAZ.count, lampCount:HAZ.lampCount||0, targets:infos,
+    return {version:'hf-4.8.4', on:hazardOnNow(), exam:!!EXAM.active, mode:EXAM.mode||null, active:game.active, t:+HAZ.t.toFixed(2), phase:HAZ.phase, lit:!!HAZ.lit, count:HAZ.count, lampCount:HAZ.lampCount||0, targets:infos,
       ticks:(sound.stats&&sound.stats.hazardTicks)||0, dash:document.querySelectorAll('#cockpit .cp-lamp[data-lamp="hazard"].on').length, dashText:(document.querySelector('#cockpit .cp-lamp[data-lamp="hazard"] .cp-lamp-tx')||{}).textContent||null};
   },
   hazSet(t){ HAZ.t=Number(t)||0; return {t:HAZ.t, lit:HAZ.lit, phase:HAZ.phase}; },
@@ -16549,7 +16584,7 @@ window.__hf={
       return {id, name:v?v.name:GARAGE_BASE.dump.name, ton:sp.ton, price:v?v.price:0, scale:sp.scale, pay:sp.pay,
         owned:(id==='base')||!!game.garageOwned[id], equipped:vehicleEquipped('dump')===id, modelKey:key, cached:!!m, bbox:m?_box(m):null};
     });
-    return { version:'hf-4.8.3', equipped:vehicleEquipped('dump'), spec:{ton:spec.ton, scale:spec.scale, pay:spec.pay, builder:spec.builder||'std'},
+    return { version:'hf-4.8.4', equipped:vehicleEquipped('dump'), spec:{ton:spec.ton, scale:spec.scale, pay:spec.pay, builder:spec.builder||'std'},
       live: live? { key:live.__dumpKey||null, rootScale:+live.root.scale.x.toFixed(3), bbox:_box(live), visible:!!live.root.visible,
         bedAngle:+truck.bedAngle.toFixed(3), bedFront:live.bedPts?_pt(live.bedPts.front):null, bedRear:live.bedPts?_pt(live.bedPts.rear):null,
         cylGap: live.cyls && live.cyls[0] && live.cyls[0].dbg ? live.cyls[0].dbg.gap : null } : null,
@@ -16567,7 +16602,7 @@ window.__hf={
     let badges=0, words=0, visible=0; const list=[];
     scene.traverse(o=>{ if(o.isMesh && o.userData && o.userData.hyun){ badges++; const k=o.userData.hyun.kind; if(k==='plate') words++; let vis=o.visible,p=o.parent; while(p){ if(!p.visible){ vis=false; break; } p=p.parent; } if(vis) visible++;
       list.push({kind:k, name:o.name, visible:!!vis}); } });
-    return {version:'hf-4.8.3', cockpitTexts:texts, cockpitHasHyun:texts.filter(t=>t==='HYUN').length, hmGlyphs, badges:list.length, plates:list.filter(x=>x.kind==='plate').length, words:list.filter(x=>x.kind!=='plate').length, visibleBadges:visible};
+    return {version:'hf-4.8.4', cockpitTexts:texts, cockpitHasHyun:texts.filter(t=>t==='HYUN').length, hmGlyphs, badges:list.length, plates:list.filter(x=>x.kind==='plate').length, words:list.filter(x=>x.kind!=='plate').length, visibleBadges:visible};
   },
   examLeadinInfo(){
     const out=[]; const grp=world.examGroup;
@@ -16596,7 +16631,7 @@ window.__hf={
     const visTr=Object.keys(TRAILER_MODELS).filter(k=>TRAILER_MODELS[k].root.visible);
     const visTw=Object.keys(TOW_MODELS).filter(k=>TOW_MODELS[k].root.visible);
     const examModel=(EXAM.active||world.examGroup)?{mode:EXAM.mode||null, active:!!EXAM.active, trailerKey:(exRig.tsModel&&exRig.tsModel.__trKey)||null, towKey:(exRig.trModel&&exRig.trModel.__twKey)||null, trVisible:!!(exRig.tsRoot&&exRig.tsRoot.visible), towVisible:!!(exRig.trRoot&&exRig.trRoot.visible), equippedTrailer:vehicleEquipped('trailer'), equippedTow:vehicleEquipped('tow'), visibleTrailerModels:visTr, visibleTowModels:visTw}:null;
-    return {version:'hf-4.8.3', guides:out, tickCount:ticks, align:EXAM_ALIGN, half:EXAM_HALF, start, examModel, alignCheck};
+    return {version:'hf-4.8.4', guides:out, tickCount:ticks, align:EXAM_ALIGN, half:EXAM_HALF, start, examModel, alignCheck};
   },
   trailerLineupInfo(){
     const _box=(m)=>{ if(!m||!m.root) return null; try{ m.root.updateMatrixWorld(true); const b=new THREE.Box3(); const sz=new THREE.Vector3(); let n=0;
@@ -16605,7 +16640,7 @@ window.__hf={
     const items=TRAILER_TIER_ORDER.map(id=>{ const v=GARAGE_VEHICLES[id]||null, sp=trailerSpecOf(id), key=trailerModelKey(id), m=TRAILER_MODELS[key]||null;
       return {id, name:v?v.name:sp.name, price:v?v.price:0, pay:sp.pay, owned:(id==='base')||!!game.garageOwned[id], equipped:vehicleEquipped('trailer')===id, modelKey:key, cached:!!m, bbox:m?_box(m):null}; });
     const live=trailer.model;
-    return {version:'hf-4.8.3', equipped:vehicleEquipped('trailer'), spec:{pay:trailerSpecOf(vehicleEquipped('trailer')).pay},
+    return {version:'hf-4.8.4', equipped:vehicleEquipped('trailer'), spec:{pay:trailerSpecOf(vehicleEquipped('trailer')).pay},
       live: live?{key:live.__trKey||null, visible:!!live.root.visible, hasVtop:!!live.vtop, vtopVisible:live.vtop?!!live.vtop.visible:null, bbox:_box(live)}:null,
       items, cachedKeys:Object.keys(TRAILER_MODELS), payMul:SHOPFX.payMul.trailer,
       preview:{active:!!PREVIEW.active, cat:PREVIEW.cat, variant:PREVIEW.variant, modelKey:PREVIEW_TRAILER_MODEL?(PREVIEW_TRAILER_MODEL.__trKey||null):null, bbox:PREVIEW_TRAILER_MODEL?_box(PREVIEW_TRAILER_MODEL):null}};
@@ -16617,7 +16652,7 @@ window.__hf={
     const items=TOW_TIER_ORDER.map(id=>{ const v=GARAGE_VEHICLES[id]||null, sp=towSpecOf(id), key=towModelKey(id), m=TOW_MODELS[key]||null;
       return {id, name:v?v.name:sp.name, price:v?v.price:0, pay:sp.pay, sway:sp.sway, owned:(id==='base')||!!game.garageOwned[id], equipped:vehicleEquipped('tow')===id, modelKey:key, cached:!!m, bbox:m?_box(m):null}; });
     const live=towTruck.model;
-    return {version:'hf-4.8.3', equipped:vehicleEquipped('tow'), spec:{pay:towSpecOf(vehicleEquipped('tow')).pay, sway:towSpecOf(vehicleEquipped('tow')).sway},
+    return {version:'hf-4.8.4', equipped:vehicleEquipped('tow'), spec:{pay:towSpecOf(vehicleEquipped('tow')).pay, sway:towSpecOf(vehicleEquipped('tow')).sway},
       live: live?{key:live.__twKey||null, visible:!!live.root.visible, paint:'#'+live.paint.color.getHexString(), wheels:live.wheels.length, hasBoom:!!live.boomG, hasRot:!!live.rotG, bedCar:!!live.bedCar, bbox:_box(live)}:null,
       items, cachedKeys:Object.keys(TOW_MODELS), payMul:SHOPFX.payMul.tow, towSwayMul:SHOPFX.towSwayMul,
       preview:{active:!!PREVIEW.active, cat:PREVIEW.cat, variant:PREVIEW.variant, modelKey:PREVIEW_TOW_MODEL?(PREVIEW_TOW_MODEL.__twKey||null):null, bbox:PREVIEW_TOW_MODEL?_box(PREVIEW_TOW_MODEL):null}};
@@ -16631,7 +16666,7 @@ window.__hf={
       return {id, name:v?v.name:GARAGE_BASE.bus.name, price:v?v.price:0, owned:(id==='base')||!!game.garageOwned[id], equipped:vehicleEquipped('bus')===id, modelKey:key, cached:!!m,
         len:sp.len, wid:sp.wid, roof:sp.roof, wb:(sp.cfg||{}).wb, maxF:(sp.cfg||{}).maxF, paint:'#'+(sp.paint>>>0).toString(16).padStart(6,'0'), bbox:m?_box(m):null}; });
     const live=bus.model;
-    return {version:'hf-4.8.3', equipped:vehicleEquipped('bus'), driveId:busDriveId(), active:game.active,
+    return {version:'hf-4.8.4', equipped:vehicleEquipped('bus'), driveId:busDriveId(), active:game.active,
       live: live?{busId:live.__busId||null, key:live.__busKey||null, visible:!!live.root.visible, bbox:_box(live), hasArt:!!live.artCfg, wheels:live.wheels.length, rearWheels:(live.rearWheels||[]).length}:null,
       items, cachedKeys:Object.keys(BUS_MODELS),
       preview:{active:!!PREVIEW.active, cat:PREVIEW.cat, variant:PREVIEW.variant, busId:PREVIEW_BUS_MODEL?(PREVIEW_BUS_MODEL.__busId||null):null, bbox:PREVIEW_BUS_MODEL?_box(PREVIEW_BUS_MODEL):null},
@@ -16654,7 +16689,7 @@ window.__hf={
         rearGrotY:+(m.rearG?m.rearG.rotation.y:0).toFixed(3), bellowsRotY:+(m.bellowsG?m.bellowsG.rotation.y:0).toFixed(3),
         rearGpos:m.rearG?[+m.rearG.position.x.toFixed(2), +m.rearG.position.z.toFixed(2)]:null };
     }
-    return {version:'hf-4.8.3', active:game.active, missionId:game.mission?game.mission.id:null, exam:!!EXAM.active, driveId:busDriveId(), spec:busSpecOf(busDriveId()).id,
+    return {version:'hf-4.8.4', active:game.active, missionId:game.mission?game.mission.id:null, exam:!!EXAM.active, driveId:busDriveId(), spec:busSpecOf(busDriveId()).id,
       modelBusId:m?m.__busId:null, modelVisible:!!(m&&m.root.visible),
       x:+bus.x.toFixed(3), z:+bus.z.toFixed(3), y:+bus.y.toFixed(3), h:+bus.h.toFixed(4), v:+bus.v.toFixed(2), steer:+bus.steer.toFixed(3), spin:+bus.spin.toFixed(2), yawRate:+bus.yawRate.toFixed(3),
       cfg:{wb:+busCfgOf(busDriveId()).wb.toFixed(2), maxF:busCfgOf(busDriveId()).maxF, maxSteer:busCfgOf(busDriveId()).maxSteer},
@@ -16674,13 +16709,13 @@ window.__hf={
     return this.busFreeInfo();
   },
   rankInfo(){ const R=game.rank||{};
-    return {version:'hf-4.8.3', registered:!!R.registered, dist:+(R.dist||0).toFixed(2), time:+(R.time||0).toFixed(2), bestExam:R.bestExam||0,
+    return {version:'hf-4.8.4', registered:!!R.registered, dist:+(R.dist||0).toFixed(2), time:+(R.time||0).toFixed(2), bestExam:R.bestExam||0,
       sessionDist:+(R.sessionDist||0).toFixed(2), sessionTime:+(R.sessionTime||0).toFixed(2),
       stored:{dist:store.get('hf_dist_m',null), playSec:store.get('hf_play_sec',null), examBest:store.get('hf_exam_best',null), reg:store.get('hf_rank_reg',null), at:store.get('hf_rank_at',null)},
       records:this.recordsInfo() };
   },
   examTiresInfo(){
-    const out={version:'hf-4.8.3', lineHalf:LINE_HALF, contactTol:WHEEL_CONTACT_TOL, contactLimOf:(h)=>+wheelContactLim(h).toFixed(3), modes:[]};
+    const out={version:'hf-4.8.4', lineHalf:LINE_HALF, contactTol:WHEEL_CONTACT_TOL, contactLimOf:(h)=>+wheelContactLim(h).toFixed(3), modes:[]};
     const add=(mode, label, models, list)=>{
       const a=_hfTireAudit(label, models, list); out.modes.push({mode, label, rows:a.rows});
     };
@@ -16703,7 +16738,7 @@ window.__hf={
     const m=examSingleModels.class2_moto; let meshes=0, mats=new Set(); if(m && m.body){ m.body.traverse(o=>{ if(o.isMesh){ meshes++; } }); }
     const rgr=$('gearR'); const gd=$('gearD');
     const bar=document.getElementById('motoBarRot');
-    return { version:'hf-4.8.3', uiOn:document.body.classList.contains('moto-ui'), motoUIOn:motoUIOn(),
+    return { version:'hf-4.8.4', uiOn:document.body.classList.contains('moto-ui'), motoUIOn:motoUIOn(),
       gear:ctrl.gear, gearRDisplay:rgr?getComputedStyle(rgr).display:null, gearDlabel:gd?(gd.querySelector('i')||{}).textContent:null,
       gearNlabel:$('gearN')?($('gearN').querySelector('i')||{}).textContent:null,
       wheel:rc($('wheel')), barSvg:rc($('motoBarSvg')), wheelSvg:rc($('wheelSvg')), barTransform:bar?(bar.getAttribute('transform')||''):null,
@@ -16714,26 +16749,26 @@ window.__hf={
   /* ---- v4.8.2 검증용: 자동 반투명 · 성토 흙더미 · 4방향 시점 · 충돌 프록시 ---- */
   occlusionInfo(){ occRegisterStatic(); const gs=(OCC.groups||[]).map(g=>({key:g.key, cur:+g.cur.toFixed(3), want:+g.want.toFixed(3), applied:!!g.applied, inside:!!(g.box&&camera&&g.box.containsPoint(camera.position))}));
     const dyn=[]; try{ for(const g of occVehGroups()) dyn.push({key:g.key, cur:+g.cur.toFixed(3), want:+g.want.toFixed(3), applied:!!g.applied}); }catch(e){}
-    return {version:'hf-4.8.3', total:gs.length, dynamic:dyn, faded:gs.filter(g=>g.cur<0.985||g.applied).concat(dyn.filter(g=>g.cur<0.985||g.applied)),
+    return {version:'hf-4.8.4', total:gs.length, dynamic:dyn, faded:gs.filter(g=>g.cur<0.985||g.applied).concat(dyn.filter(g=>g.cur<0.985||g.applied)),
       cam:camera?{x:+camera.position.x.toFixed(2),y:+camera.position.y.toFixed(2),z:+camera.position.z.toFixed(2)}:null}; },
-  pileInfo(){ const P=world.pile; if(!P) return null; return {version:'hf-4.8.3', amount:+P.amount.toFixed(3), unloads:P.unloads, emb:+world.emb.toFixed(3),
+  pileInfo(){ const P=world.pile; if(!P) return null; return {version:'hf-4.8.4', amount:+P.amount.toFixed(3), unloads:P.unloads, emb:+world.emb.toFixed(3),
     layers:P.layers.map(it=>({p:+it.p.toFixed(3), visible:it.mesh.visible, sy:+it.mesh.scale.y.toFixed(3), topY:+(it.mesh.position.y+it.mesh.scale.y).toFixed(2)}))}; },
   view4Info(){ const b=$('btnView4'); let rect=null; if(b){ const r=b.getBoundingClientRect(); rect={l:Math.round(r.left),t:Math.round(r.top),r:Math.round(r.right),b:Math.round(r.bottom),w:Math.round(r.width),h:Math.round(r.height),label:($('view4Lbl')||{}).textContent}; }
-    return {version:'hf-4.8.3', orbitYaw:+cam.orbitYaw.toFixed(4), deg:+(view4Index()*90), index:view4Index(), label:VIEW4_NAMES[view4Index()], camMode:game.camMode, btn:rect}; },
+    return {version:'hf-4.8.4', orbitYaw:+cam.orbitYaw.toFixed(4), deg:+(view4Index()*90), index:view4Index(), label:VIEW4_NAMES[view4Index()], camMode:game.camMode, btn:rect}; },
   view4(){ cycleView4(); return this.view4Info(); },
   collisionInfo(x,z,r){ const q=pushOut(x,z,r===undefined?1.5:r); return {prox:PROX.length, obst:OBST.length, x,z, r:(r===undefined?1.5:r), px:+q[0].toFixed(3), pz:+q[1].toFixed(3), push:+Math.hypot(q[0],q[1]).toFixed(3)}; },
-  hillsInfo(){ return {version:'hf-4.8.3', hills:(world.hillDefs||[]).map((d,i)=>({i,x:d[0],z:d[1],rx:d[2],ry:d[3],rz:d[4]}))}; },
+  hillsInfo(){ return {version:'hf-4.8.4', hills:(world.hillDefs||[]).map((d,i)=>({i,x:d[0],z:d[1],rx:d[2],ry:d[3],rz:d[4]}))}; },
   setDump(o){ o=o||{}; if(typeof o.cargo==='number'){ truck.cargo=clamp(o.cargo,0,3); truck.loadProg=truck.cargo/3; } if(o.bedUp!==undefined) truck.bedUp=!!o.bedUp; if(typeof o.bedAngle==='number') truck.bedAngle=o.bedAngle; if(o.loading!==undefined) truck.loading=!!o.loading; updateHUD(true); return this.snap().truck; },
   hopperFadeInfo(){ return {cur:+HOPPER_FADE.cur.toFixed(3), target:HOPPER_FADE.target, blocked:!!HOPPER_FADE.blocked, applied:!!HOPPER_FADE.applied,
     mats:world.hopperFadeMats?world.hopperFadeMats.length:0, transparent:world.hopperFadeMats?world.hopperFadeMats.filter(x=>x.m.transparent).length:0,
     opacity:world.hopperFadeMats&&world.hopperFadeMats[0]?+world.hopperFadeMats[0].m.opacity.toFixed(3):null,
     cam:camera?{x:+camera.position.x.toFixed(2), y:+camera.position.y.toFixed(2), z:+camera.position.z.toFixed(2)}:null }; },
-  version:'hf-4.8.3',
+  version:'hf-4.8.4',
   /* ---- v3.1 검증용: 현장 1.5× 확장 · 도로망 · 과태료 ---- */
   siteInfo(){ const roads={};
     for(const k of ROAD_KEYS){ const r=world['road'+k]; if(!r) continue; roads[k]={len:+r.len.toFixed(2), width:ROAD_W[k], paveHalf:ROAD_PAVE[k], name:ROAD_NAMES[k], ctrl:W['road'+k], samples:roadPts[k].length}; }
     const pads=PADS_PAVED.map(p=>({name:p.name,x:p.x,z:p.z,w:p.w,d:p.d}));
-    return { version:'hf-4.8.3', scale:SITE_SCALE, roads, pads, unload:Object.assign({},W.unload), pour:Object.assign({},W.pour),
+    return { version:'hf-4.8.4', scale:SITE_SCALE, roads, pads, unload:Object.assign({},W.unload), pour:Object.assign({},W.pour),
       W:{ hopper:W.hopper, unload:W.unload, cargoBay:W.cargoBay, pour:W.pour, pad:W.pad, dockPark:W.dockPark, parking:W.parking, office:W.office, rampMark:W.rampMark,
           spawnTruck:W.spawnTruck, spawnRig:W.spawnRig, truckSpawnM5:W.truckSpawnM5, mixerSpawn:W.mixerSpawn, mixerIdle:W.mixerIdle, mound:W.mound, hill:W.hill,
           fenceX:W.fenceX, fenceZ:W.fenceZ, deckX0:W.deckX0, deckX1:W.deckX1, deckZ0:W.deckZ0, deckZ1:W.deckZ1, dockFaceX:W.dockFaceX,
@@ -16830,7 +16865,7 @@ window.__hf={
     const knobM=/translate\(\s*[-\d.]+\s*,\s*(-?[\d.]+)\)/.exec(knb?(knb.getAttribute('transform')||''):'');
     const rv=(v)=>(v===null||v===undefined)?null:+v.toFixed(2);
     const wdeg=rotOf(whl);
-    return { version:'hf-4.8.3', camMode:game.camMode, hidden:el.hidden, bodyClass:document.body.classList.contains('cockpit-on'),
+    return { version:'hf-4.8.4', camMode:game.camMode, hidden:el.hidden, bodyClass:document.body.classList.contains('cockpit-on'),
       blockers:{ truck:bl(truck.model), tractor:bl(tractor.model), trailer:bl(trailer.model), mixer:bl(mixer.model), tow:bl(towTruck.model), bus:bl(bus.model), exSmallTow:bl(exSmall.tow), active:bl(cur) },
       layout: wideShown?'wide':'mini', wideShown:wideShown,
       wheelDeg:+(wheel.deg||0).toFixed(1), steerWheelDeg:rv(wdeg), steerWheelTransform: whl?(whl.getAttribute('transform')||''):'',
